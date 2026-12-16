@@ -5,11 +5,11 @@
 ## Install
 
 ```powershell
-python -m pip install ngram-dynamics==0.1.1
+python -m pip install ngram-dynamics==0.1.2
 usage-frequency --help
 ```
 
-The project is hosted at [Computational-social-science/ngram-dynamics](https://github.com/Computational-social-science/ngram-dynamics). The same distribution includes the `temporal-rank` and `trd` commands. Install the optional trend dependencies with `python -m pip install "ngram-dynamics[trend]==0.1.1"` when using trend analysis.
+The project is hosted at [Computational-social-science/ngram-dynamics](https://github.com/Computational-social-science/ngram-dynamics). The same distribution includes the `temporal-rank` and `trd` commands. Install the optional trend dependencies with `python -m pip install "ngram-dynamics[trend]==0.1.2"` when using trend analysis.
 
 ## Retrieve and verify
 
@@ -54,4 +54,6 @@ Set `USAGE_FREQUENCY_CACHE` or `--cache` to choose cache storage. Restart an int
 
 The `v3` command reads selected local Google Books Ngram dataset shards and verifies supplied file pins. Use the [official v3 indexes](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) to locate source files. The manifest declares each file, order, compressed digest and corresponding totals digest. Corpus and release identifiers are declarations that must be checked against the index. A scan of selected shards does not establish corpus-wide absence. The English v3 totals end in 2019. Do not pad later years with zeros.
 
-The `align` command accepts CSV or JSONL observations with source, canonical key, variant form, variant type, year and integer match count. It distinguishes unobserved keys, unreported years, returned zeros and years beyond the declared release. For incomplete years, inspect the lower and upper bounds across active variants. Count certification is appropriate only for mutually exclusive events from one compatible counting universe. Do not use it with Viewer fractions, independently normalized orders or overlapping book counts. Synthetic sample data are illustrative.
+The `align` command accepts CSV or JSONL observations with source, canonical key, variant form, variant type, year and integer match count. It distinguishes missing, unavailable, explicit zero and positive observations. A missing, null or empty status is inferred from the count. An invalid status causes an input error. For incomplete years, inspect the lower and upper bounds across active variants.
+
+Use `--assume-compatible-exclusive-counts` only for mutually exclusive events in one counting universe. In Python, set `assume_compatible_exclusive_counts=True` under the same condition. A complete year with a positive total then yields each form's share of that total. For example, one occurrence in a trillion gives `1e-12`. Preserve the original integer counts as the exact reference. Leave certification off for Viewer fractions, independently normalized orders and overlapping book counts.

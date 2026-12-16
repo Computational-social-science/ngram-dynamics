@@ -21,7 +21,7 @@ def acquire(args):
                     raise ValueError("One of family_id or term must identify rows in the CSV")
                 field = keys.pop()
                 for r in rows:
-                    if None in r or not r[field]:
+                    if None in r or None in r.values() or not r[field]:
                         raise ValueError(f"Invalid field in row {rows.line_num}")
                     (families if field == "family_id" else terms).append(r[field])
             else:

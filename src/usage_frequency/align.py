@@ -69,8 +69,9 @@ def observation(row):
         raise ValueError(f"Year {year} outside {START_YEAR}–{END_YEAR}")
     count = optional_count(row["match_count"], "match_count")
     volume = optional_count(row.get("volume_count"), "volume_count")
-    status = row.get("observation_status") or ("missing" if count is None else
-                                                "explicit_zero" if count == 0 else "observed")
+    status = row.get("observation_status")
+    if status is None or (isinstance(status, str) and status == ""):
+        status = "missing" if count is None else "explicit_zero" if count == 0 else "observed"
     consistent = {
         "observed": count is not None and count > 0,
         "explicit_zero": count == 0,
@@ -124,6 +125,8 @@ def align_trivariant_series(rows, start_year=START_YEAR, end_year=END_YEAR, *,
                            assume_compatible_exclusive_counts=False,
                            available_start_year=START_YEAR, available_end_year=END_YEAR):
     """Align each source, corpus, release and family to the requested year grid."""
+    if type(assume_compatible_exclusive_counts) is not bool:
+        raise ValueError("Count compatibility requires a boolean certification")
     for first, last in ((start_year, end_year), (available_start_year, available_end_year)):
         if type(first) is not int or type(last) is not int or not START_YEAR <= first <= last <= END_YEAR:
             raise ValueError(f"Invalid year interval [{first}, {last}]")
@@ -192,7 +195,11 @@ def align_year(group, year, indexed, forms, available, compatible):
         compatible_exclusive_counts=int(compatible),
     )
     for variant in VARIANT_TYPES:
-        output[f"{variant}_share"] = round(counts[variant] / total, 6) if total else None
+        # These are ratios of certified counts. Keep display rounding out of the data.
+        share = counts[variant] / total if total else None
+        if share == 0 and counts[variant]:
+            raise ValueError("Positive count share is smaller than the floating-point range")
+        output[f"{variant}_share"] = share
     return output
 
 

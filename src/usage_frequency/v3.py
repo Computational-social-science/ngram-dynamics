@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import time
+import zlib
 
 START_YEAR, END_YEAR = 1800, 2022
 
@@ -131,19 +132,22 @@ def scan(path, metadata, target_keys, found, timeout):
     line_count = 0
     with path.open("rb") as source:
         compressed = DigestReader(source, check_md5="md5" in pins)
-        with gzip.GzipFile(fileobj=compressed, mode="rb") as stream:
-            for line_count, line in enumerate(stream, 1):
-                split = line.find(b"\t")
-                key_bytes = line[:split] if split >= 0 else line.rstrip(b"\r\n")
-                if key_bytes in encoded_keys:
-                    key, yearly = parse_compact(line)
-                    require(key not in found, f"Duplicate raw n-gram row: {key!r}")
-                    found[key] = (
-                        yearly, {"file": metadata["file"], "line": line_count,
-                                 "row_sha256": hashlib.sha256(line).hexdigest()}
-                    )
-                if line_count % 100_000 == 0 and time.monotonic() - started > timeout:
-                    raise TimeoutError(f"Shard scan exceeded {timeout} s: {path.name}")
+        try:
+            with gzip.GzipFile(fileobj=compressed, mode="rb") as stream:
+                for line_count, line in enumerate(stream, 1):
+                    split = line.find(b"\t")
+                    key_bytes = line[:split] if split >= 0 else line.rstrip(b"\r\n")
+                    if key_bytes in encoded_keys:
+                        key, yearly = parse_compact(line)
+                        require(key not in found, f"Duplicate raw n-gram row: {key!r}")
+                        found[key] = (
+                            yearly, {"file": metadata["file"], "line": line_count,
+                                     "row_sha256": hashlib.sha256(line).hexdigest()}
+                        )
+                    if line_count % 100_000 == 0 and time.monotonic() - started > timeout:
+                        raise TimeoutError(f"Shard scan exceeded {timeout} s: {path.name}")
+        except (gzip.BadGzipFile, EOFError, zlib.error) as exc:
+            raise ValueError(f"Invalid gzip shard: {path.name}") from exc
     if time.monotonic() - started > timeout:
         raise TimeoutError(f"Shard scan exceeded {timeout} s: {path.name}")
     actual = {name: digest.hexdigest() for name, digest in compressed.digests.items()}
@@ -156,9 +160,11 @@ def scan(path, metadata, target_keys, found, timeout):
 
 def yearly_rows(key, order, entry, totals, years):
     recorded = entry[0] if entry else {}
-    for year, (count, _) in recorded.items():
+    for year, (count, volumes) in recorded.items():
         require(year in totals and 0 <= count <= totals[year][0] and totals[year][0] > 0,
                 f"Invalid order-specific denominator for {key!r} in {year}")
+        require(volumes <= totals[year][1],
+                f"Target exceeds total volume count for {key!r} in {year}")
     first, last = min(totals), max(totals)
     for year in years:
         denominator = totals[year][0] if year in totals else None

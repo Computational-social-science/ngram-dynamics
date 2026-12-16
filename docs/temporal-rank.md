@@ -5,7 +5,7 @@ Temporal Rank Dynamics (TRD) analyzes annual variant frequencies. It reports yea
 ## Install and run
 
 ```powershell
-python -m pip install ngram-dynamics==0.1.1
+python -m pip install ngram-dynamics==0.1.2
 trd --version
 trd examples/variants.csv --endpoint 2004 --lags 1 2 --diagnostics
 ```
@@ -79,7 +79,7 @@ The example uses a synthetic minimum of 10⁻¹². Supply the actual annual valu
 
 ## Optional trend method
 
-Install the optional dependencies with `python -m pip install "ngram-dynamics[trend]==0.1.1"` and select `--method trend`. This fits a local linear trend to jointly positive log ratios. It uses exact diffuse initialization, pointwise 95% smoothed-level intervals and a separate [Benjamini–Yekutieli](https://doi.org/10.1214/aos/1013699998) screen at the endpoint. Inference depends on the model, fitted variances and co-positive observations. Nonrandom zeros, sparse support and unknown sampling error limit interpretation. The interval estimates a latent level. It cannot date a historical crossing exactly. The cited method is [Bigler and Bugmann (2018), equations 5–8](https://www.nature.com/articles/s41598-018-27893-1).
+Install the optional dependencies with `python -m pip install "ngram-dynamics[trend]==0.1.2"` and select `--method trend`. This fits a local linear trend to jointly positive log ratios. It uses exact diffuse initialization, pointwise 95% smoothed-level intervals and a separate [Benjamini–Yekutieli](https://doi.org/10.1214/aos/1013699998) screen at the endpoint. Inference depends on the model, fitted variances and co-positive observations. Nonrandom zeros, sparse support and unknown sampling error limit interpretation. The interval estimates a latent level. It cannot date a historical crossing exactly. The cited method is [Bigler and Bugmann (2018), equations 5–8](https://www.nature.com/articles/s41598-018-27893-1).
 
 ## Related calculations
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-16
+
+- Preserve small positive shares of compatible, mutually exclusive counts. A count of one in a trillion now exports as `1e-12` instead of rounding to zero. The Python alignment API requires an explicit boolean for count compatibility.
+- Reject malformed observation statuses, truncated input tables and target volume counts above the yearly total. Report corrupt compressed shards without writing a partial result.
+- Check the rank and zero policies against 1,671 enumerated cases involving ties, missing years, reversals, lag windows and membership changes.
+
 ## 0.1.1 — 2026-12-16
 
 - Keep distinct Viewer decimals separate in the annual export, rank order and observed trend direction. Preserve tiny positive values and compute descriptive means with 34-digit decimal arithmetic.
