@@ -7,7 +7,7 @@ python -m pip install -e ".[test]"
 python -m pytest -q
 ```
 
-Keep examples synthetic and tests offline. Use an injected transport to exercise acquisition and response verification. Keep actual requests, user caches, private text and raw responses out of issues and pull requests. When reporting a bug, include a minimal synthetic input, operating system, Python version, distribution version, command, expected result and observed result.
+Keep tests offline. Use synthetic inputs by default. A public example drawn from real data needs a source, retrieval date and precise reproduction steps. Use an injected transport to exercise acquisition and response verification. Keep actual requests, user caches, private text and raw responses out of issues and pull requests. When reporting a bug, include a minimal synthetic input, operating system, Python version, distribution version, command, expected result and observed result.
 
 ## Compatibility
 

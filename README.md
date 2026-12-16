@@ -1,9 +1,24 @@
 # Ngram Dynamics
 
 [![Tests](https://github.com/Computational-social-science/ngram-dynamics/actions/workflows/ci.yml/badge.svg)](https://github.com/Computational-social-science/ngram-dynamics/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://github.com/Computational-social-science/ngram-dynamics/blob/main/pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Computational-social-science/ngram-dynamics/blob/main/LICENSE)
 
-Which spelling led in a particular year? When did the order reverse? **Ngram Dynamics** combines two Python tools that can also run independently.
+**When did *overcorrection* overtake *over-correction*?** In this ten-year window, it happened twice. The closed spelling took the lead in 1957, lost it in 1959 and regained it in 1960.
+
+![Annual Google Books ranks for overcorrection, over-correction and over correction. The lead changes in 1957, 1959 and 1960.](https://raw.githubusercontent.com/Computational-social-science/ngram-dynamics/v0.1.0/docs/media/ranks.gif)
+
+[Static figure](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/media/ranks.png) · [30 annual observations](https://github.com/Computational-social-science/ngram-dynamics/blob/main/examples/overcorrection.csv) · [Reproduce the figure](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/case-study.md) · [Cite the software](#cite)
+
+**Ngram Dynamics** turns Google Books time series into annual rankings you can inspect, reproduce and compare. Use it to study spelling conventions, follow competing terms, or supply your own frequency data.
+
+## Why track ranks?
+
+A ten-year average hides all three reversals. Even a ranking that changes often can have stable membership. With all three forms visible, **zero** items enter or leave. With only the leader visible, **three of nine** transitions replace it. The list boundary changes the scientific question.
+
+The figure uses annual English Viewer fractions scaled by 10⁹. Each n-gram order has its own denominator. These are descriptive results for this example. They do not establish when the language as a whole changed.
+
+## Two tools, one installation
 
 | Tool | Input | Output |
 | --- | --- | --- |
@@ -22,7 +37,16 @@ python -m pip install https://github.com/Computational-social-science/ngram-dyna
 
 Once the release appears on [PyPI](https://pypi.org/project/ngram-dynamics/), the equivalent command is `python -m pip install ngram-dynamics==0.1.0`. Use a fresh environment if you have installed standalone copies of `usage_frequency` or `temporal_rank`.
 
-## See a reversal offline
+## Replay the case offline
+
+From a checkout, compare the full ranking with the leader alone. Both commands use the same saved annual fractions and print JSON.
+
+```sh
+trd examples/overcorrection.csv --endpoint 1964 --diagnostics
+trd examples/overcorrection.csv --endpoint 1964 --top-k 1 --diagnostics
+```
+
+## Try it in Python
 
 ```python
 from ngram_dynamics import analyze
@@ -65,6 +89,14 @@ print(diagnose(report)["groups"][0]["leader_changes"])
 - A returned zero, a missing observation and a positive value have distinct meanings. The default comparison requires unequal positive values. `--compare-zeros` adds a secondary ordering in which an observed zero falls below a positive fraction. Missing observations stay unordered.
 - `--log-floor` reports half the smallest positive fraction in the available panel for the selected corpus, snapshot and years. A minimum of 10⁻¹² gives ε = 5 × 10⁻¹³. The optional log input leaves all positive values and raw data intact. With no positive observations, ε is undefined.
 - The Viewer web endpoint can change. Keep the manifest and raw records with the study, check the [Viewer documentation](https://books.google.com/ngrams/info) and respect rate limits. For bulk work use [dated releases](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html). This project is independent of Google.
+
+## Research applications
+
+| Question | What to inspect |
+| --- | --- |
+| Did the same form lead throughout the window? | Read annual ranks and unbroken leader runs. Check for missing years before counting switches. |
+| Are the same items moving, or are new items entering? | Compare rank changes and displacement with flux and turnover. State the list boundary. |
+| How much does a rare spelling affect the result? | Inspect coverage, then compare positive-only ordering with the separate observed-zero analysis. |
 
 ## Cite
 
