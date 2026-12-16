@@ -30,6 +30,20 @@ A ten-year average hides all three reversals. Even a ranking that changes often 
 
 The figure uses annual English Viewer fractions scaled by 10⁹. Each n-gram order has its own denominator. These are descriptive results for this example. They do not establish when the language as a whole changed.
 
+### Check the mathematics
+
+The [ranking guide](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/ranking-mathematics.md) connects the paper, its supplement and the authors’ Farranks code. See why three spellings can yield top-half inertia of **0.25 or 0.875** on the same observations, and how to check a fitted rate on a small list. The [replication skill](https://github.com/Computational-social-science/ngram-dynamics/blob/main/.agents/skills/ranking-replication/SKILL.md) includes controls and the recorded English parameter discrepancy.
+
+```python
+from ngram_dynamics import finite_observables
+
+pair = finite_observables(n0=2, n=2, tau=1, nu=0)
+print(pair["mean_flux"])                      # 0.0
+print(pair["by_rank"][0]["position_change"])  # 0.5
+```
+
+This example predicts what a two-slot model would do under specified probabilities. The annual ranks above come directly from the observations.
+
 ## Two tools, one installation
 
 | Tool | Input | Output |
@@ -47,7 +61,7 @@ Install from [PyPI](https://pypi.org/project/ngram-dynamics/) with Python 3.11 o
 python -m pip install ngram-dynamics
 ```
 
-To reproduce this release, pin `ngram-dynamics==0.1.2`. The [GitHub release](https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.2) includes the same wheel and source archive with SHA-256 checksums. Use a fresh environment if you have installed standalone copies of `usage_frequency` or `temporal_rank`.
+To reproduce this release, pin `ngram-dynamics==0.2.0`. The [GitHub release](https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.0) includes the same wheel and source archive with SHA-256 checksums. Use a fresh environment if you have installed standalone copies of `usage_frequency` or `temporal_rank`.
 
 ## Replay the case offline
 
@@ -112,7 +126,7 @@ print(diagnose(report)["groups"][0]["leader_changes"])
 
 ## Cite
 
-Hu, Z. (2026). *Ngram Dynamics* (Version 0.1.2) [Computer software]. GitHub. https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.2
+Hu, Z. (2026). *Ngram Dynamics* (Version 0.2.0) [Computer software]. GitHub. https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.0
 
 [Download BibTeX](https://github.com/Computational-social-science/ngram-dynamics/blob/main/CITATION.bib) · [Citation File Format](https://github.com/Computational-social-science/ngram-dynamics/blob/main/CITATION.cff)
 

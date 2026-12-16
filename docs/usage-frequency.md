@@ -5,11 +5,11 @@
 ## Install
 
 ```powershell
-python -m pip install ngram-dynamics==0.1.2
+python -m pip install ngram-dynamics==0.2.0
 usage-frequency --help
 ```
 
-The project is hosted at [Computational-social-science/ngram-dynamics](https://github.com/Computational-social-science/ngram-dynamics). The same distribution includes the `temporal-rank` and `trd` commands. Install the optional trend dependencies with `python -m pip install "ngram-dynamics[trend]==0.1.2"` when using trend analysis.
+The project is hosted at [Computational-social-science/ngram-dynamics](https://github.com/Computational-social-science/ngram-dynamics). The same distribution includes the `temporal-rank` and `trd` commands. Install the optional trend dependencies with `python -m pip install "ngram-dynamics[trend]==0.2.0"` when using trend analysis.
 
 ## Retrieve and verify
 

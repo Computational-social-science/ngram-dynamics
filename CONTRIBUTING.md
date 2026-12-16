@@ -9,6 +9,10 @@ python -m pytest -q
 
 Keep tests offline. Use synthetic inputs by default. A public example drawn from real data needs a source, retrieval date and precise reproduction steps. Use an injected transport to exercise acquisition and response verification. Keep actual requests, user caches, private text and raw responses out of issues and pull requests. When reporting a bug, include a minimal synthetic input, operating system, Python version, distribution version, command, expected result and observed result.
 
+## Reproducing published methods
+
+Follow the [ranking replication skill](.agents/skills/ranking-replication/SKILL.md) before changing measurement or model code. Use [the source comparison](docs/ranking-mathematics.md#checks-against-farranks) to distinguish a regression from a documented disagreement. Record the exact reference, denominator and tolerance. Retain previous failures.
+
 ## Compatibility
 
 The distribution version is available from `importlib.metadata.version("ngram-dynamics")`. The command-line version strings identify the individual operators. A change to a response format, cache identity or rank convention needs an explicit compatibility note and a regression test. Test missing data, a tie, a measured zero and a very small positive value whenever a change affects ordering.

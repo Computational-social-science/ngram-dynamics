@@ -31,52 +31,78 @@ def _inertia(p, tau, nu, c, lag=1):
 def _long_run_turnover(p, tau, nu):
     if nu == 0:
         return 0.0
-    return nu*(nu+tau)/(nu+p*tau)
+    scale = max(nu, tau)
+    n, u = nu/scale, tau/scale
+    return (nu/(n+p*u))*(n+u)
 
 
 def _turnover(p, tau, nu, lag):
-    # S38, including its no-dynamics limit.
-    rate = nu+p*tau
-    if rate == 0:
-        return 1.0
-    return (1+nu*lag)*(1 - (1-p)*tau/rate*math.expm1(-rate*lag))
+    # Keep the S38 growth rate separately so it survives rounding of o_t to 1.
+    decay = (nu+p*tau)*lag
+    average_survival = -math.expm1(-decay)/decay if decay else 1.0
+    arrival_rate = (1-p)*tau*average_survival
+    mean_rate = nu + (1+nu*lag)*arrival_rate
+    return 1+mean_rate*lag, mean_rate
 
 
 def _closed_tau(inertia, threshold):
+    if inertia == 1:
+        return 0.0, None
     if inertia <= threshold:
         return None, "inertia_outside_S46_domain"
-    tau = -math.log((inertia-threshold)/(1-threshold))
+    if inertia == _inertia(1, 1, 0, threshold):
+        return 1.0, None
+    loss = (1-inertia)/(1-threshold)
+    tau = -math.log1p(-loss) if loss < .5 else -math.log((inertia-threshold)/(1-threshold))
     if not 0 <= tau <= 1:
         return tau, "tau_outside_probability_domain"
     return tau, None
 
 
 def _open_fit(p, flux, rate):
-    # Invert S40 as a quadratic for nu at a given tau. The two expressions
-    # below give the same positive root and avoid subtracting near equals.
+    # Normalize the S40 quadratic before forming its discriminant. The
+    # rationalized branch avoids cancellation when tau is larger than rate.
     def nu_for(tau):
-        d = tau-rate
-        discriminant = math.sqrt(d*d+4*p*rate*tau)
-        return (discriminant-d)/2 if d < 0 else (2*p*rate*tau)/(discriminant+d)
+        scale = max(tau, rate)
+        u, r = tau/scale, rate/scale
+        d = u-r
+        discriminant = math.hypot(d, 2*math.sqrt(p)*math.sqrt(u)*math.sqrt(r))
+        if d < 0:
+            return scale*((discriminant-d)/2)
+        return rate*((2*p*u)/(discriminant+d))
 
-    def mismatch(tau):
-        return _flux(p,tau,nu_for(tau))-flux
+    def model_flux(tau):
+        return _flux(p, tau, nu_for(tau))
 
     lo, hi = 0.0, 1.0
-    f_lo, f_hi = mismatch(lo), mismatch(hi)
-    if abs(f_lo) <= 1e-14:
-        return lo, nu_for(lo)
-    if abs(f_hi) <= 1e-14:
-        return hi, nu_for(hi)
-    if f_lo > 0 or f_hi < 0:
+    # At tau=0, model flux is strictly smaller than empirical turnover.
+    # A rounded equality at that endpoint does not identify a positive root.
+    maximum = model_flux(hi)
+    if flux <= model_flux(lo) or flux > maximum:
         return None
-    for _ in range(70):
-        mid = (lo+hi)/2
-        if mismatch(mid) < 0:
+    if flux == maximum:
+        return hi, nu_for(hi)
+
+    # F >= (1-p)(1-e^-tau) bounds tau on the scale of even very small F.
+    ratio = flux/(1-p)
+    if ratio < 1:
+        bound = min(hi, -math.log1p(-ratio))
+        if model_flux(bound) >= flux:
+            hi = bound
+    for _ in range(90):
+        mid = lo+(hi-lo)/2
+        if mid in (lo, hi):
+            break
+        value = model_flux(mid)
+        if value == flux:
+            return mid, nu_for(mid)
+        if value < flux:
             lo = mid
         else:
             hi = mid
-    tau = (lo+hi)/2
+    tau = min((lo, hi), key=lambda candidate: abs(model_flux(candidate)-flux))
+    if tau == 0:
+        return None
     return tau, nu_for(tau)
 
 
@@ -121,14 +147,25 @@ def fit_model(n0, distinct, mean_flux, turnover_rate, inertia, *, c=.5):
             return dict(result,reason=invalid,tau_unclipped=tau)
         nu = 0.0
     else:
-        if mean_flux == 0 or turnover_rate == 0 or turnover_rate > mean_flux + 1e-14:
+        if not 0 < p < 1:
+            return dict(result, reason="open_fraction_outside_numeric_resolution")
+        if (mean_flux == 0 or turnover_rate == 0 or
+                (turnover_rate > mean_flux and not math.isclose(turnover_rate, mean_flux, rel_tol=2e-15))):
             return dict(result,reason="inconsistent_open_flux_and_turnover")
         solution = _open_fit(p,mean_flux,turnover_rate)
         if solution is None:
             return dict(result,reason="no_S45_root_in_probability_domain")
         tau, nu = solution
-        rescaled_tau = tau/(p*(1-p)*turnover_rate)
-        rescaled_nu = (nu-p*turnover_rate)/turnover_rate
+        if nu == 0:
+            return dict(result, reason="open_parameters_outside_numeric_resolution")
+        scaled_tau, relative_nu = tau/turnover_rate, nu/turnover_rate
+        rescaled_tau = (scaled_tau/p)/(1-p)
+        # Recover y-p from S45a when y is close to p.
+        rescaled_nu = (relative_nu*(1-relative_nu)/scaled_tau
+                       if relative_nu <= (1+p)/2 else relative_nu-p)
+        if not (math.isfinite(rescaled_tau) and rescaled_tau > 0
+                and math.isfinite(rescaled_nu) and rescaled_nu > 0):
+            return dict(result, reason="open_parameters_outside_numeric_resolution")
         result["rescaled"] = dict(tau_r=rescaled_tau,nu_r=rescaled_nu,
                                   universal_curve_difference=rescaled_tau*rescaled_nu-1)
     predicted = dict(mean_flux=_flux(p,tau,nu),turnover_rate=_long_run_turnover(p,tau,nu),
@@ -137,7 +174,7 @@ def fit_model(n0, distinct, mean_flux, turnover_rate, inertia, *, c=.5):
         predicted["inertia_effective_threshold"] = _inertia(p,tau,nu,top_size/n0)
     residuals = {k:predicted[k]-v for k,v in observed.items() if v is not None}
     fit_fields = ("mean_flux","turnover_rate") if branch == "open" else ("inertia",)
-    if any(abs(residuals[key]) > 1e-10 for key in fit_fields):
+    if any(not math.isclose(predicted[key], observed[key], rel_tol=1e-10) for key in fit_fields):
         return dict(result,reason="fit_equation_residual",residuals=residuals)
     weights = dict(levy=-math.exp(-nu)*math.expm1(-tau),diffusion=math.exp(-nu-tau),
                    replacement=-math.expm1(-nu))
@@ -178,13 +215,42 @@ def subsample(fit,k,*,intervals=1):
         raise ValueError("k and intervals must be positive integers")
     if fit["status"] != "fitted":
         return dict(status="indeterminate",reason="original_fit_indeterminate")
+
+    def effective(probability):
+        if k == 1 or probability in (0, 1):
+            return probability
+        return -math.expm1(k*math.log1p(-probability))
+
     p, c = fit["p"], fit["c"]
-    tau = 1-(1-fit["tau"])**k
-    nu = 1-(1-fit["nu"])**k
-    turnover = _turnover(p,tau,nu,intervals)
+    try:
+        tau, nu = effective(fit["tau"]), effective(fit["nu"])
+        turnover, turnover_rate = _turnover(p,tau,nu,intervals)
+    except OverflowError:
+        return dict(status="indeterminate", reason="subsample_outside_numeric_resolution")
+    if not math.isfinite(turnover):
+        return dict(status="indeterminate", reason="subsample_outside_numeric_resolution")
     return dict(status="predicted",approximation="S53",k=k,intervals=intervals,tau=tau,nu=nu,
                 mean_flux=_flux(p,tau,nu),turnover=turnover,
-                turnover_rate=(turnover-1)/intervals,inertia=_inertia(p,tau,nu,c))
+                turnover_rate=turnover_rate,inertia=_inertia(p,tau,nu,c))
+
+
+def _survival_exponent(n, nu, lag):
+    if nu == 0 or lag == 0:
+        return 0.0
+    hazard = nu/n
+    if hazard == 1:
+        return -math.inf
+    correction = -math.log1p(-hazard)/hazard if hazard else 1.0
+    try:
+        exposure = nu*lag
+    except OverflowError:
+        # Scale an integer larger than float's range before conversion.
+        shift = lag.bit_length()-53
+        try:
+            exposure = math.ldexp(nu*(lag >> shift), shift)
+        except OverflowError:
+            return -math.inf
+    return -exposure*correction
 
 
 def finite_transition(n,tau,nu,*,lag=1):
@@ -199,7 +265,11 @@ def finite_transition(n,tau,nu,*,lag=1):
         raise ValueError("expected positive N and nonnegative integer lag")
     _finite_unit(tau,"tau")
     _finite_unit(nu,"nu")
-    survive = 1-nu/n
+    survival = math.exp(_survival_exponent(n, nu, lag))
+    identity = [[float(i == j) for j in range(n)] for i in range(n)]
+    if lag == 0 or tau == 0 or n == 1 or survival == 0:
+        return [[survival*v for v in row] for row in identity]
+
     base = []
     for r in range(1,n+1):
         row = [tau/(n*n)]*n
@@ -208,12 +278,18 @@ def finite_transition(n,tau,nu,*,lag=1):
             row[r-2] += tau*(r-1)*(n-r+1)/(n*n)
         if r<n:
             row[r] += tau*r*(n-r)/(n*n)
-        base.append([survive*v for v in row])
-    powered = [[float(i == j) for j in range(n)] for i in range(n)]
+        base.append(row)
 
     def multiply(a,b):
-        return [[math.fsum(x*y for x,y in zip(row,col)) for col in zip(*b)] for row in a]
+        columns = list(zip(*b))
+        result = []
+        for row in a:
+            values = [math.fsum(x*y for x,y in zip(row,col)) for col in columns]
+            total = math.fsum(values)
+            result.append([v/total for v in values])
+        return result
 
+    powered = identity
     steps = n*lag
     while steps:
         if steps % 2:
@@ -221,4 +297,4 @@ def finite_transition(n,tau,nu,*,lag=1):
         steps //= 2
         if steps:
             base = multiply(base,base)
-    return powered
+    return [[survival*v for v in row] for row in powered]

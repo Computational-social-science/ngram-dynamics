@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-12-16
+
+- Add `finite_observables` to both Python entry points. It separates visible moves, hidden survivors and replacement in a small finite system. It reports top inertia, position changes and lag-one flux.
+- Stabilize small rates in open-list inversion, long-lag survival and S53 subsampling. Preserve tiny turnover growth and report fits outside numeric resolution.
+- Publish the [mathematical guide](docs/ranking-mathematics.md) and [project skill](.agents/skills/ranking-replication/SKILL.md). The tests retain disagreement with the English Table S2 estimate and agreement for Cities (GB). The suite also checks the two top-region conventions and enumerates finite trajectories.
+- Bundle TRD 0.3.0 with Usage Frequency 1.0.2. Empirical rank defaults and Viewer archive formats are unchanged.
+
 ## 0.1.2 — 2026-12-16
 
 - Preserve small positive shares of compatible, mutually exclusive counts. A count of one in a trillion now exports as `1e-12` instead of rounding to zero. The Python alignment API requires an explicit boolean for count compatibility.
