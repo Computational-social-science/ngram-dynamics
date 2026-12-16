@@ -1,5 +1,7 @@
 # Ngram Dynamics
 
+[![PyPI](https://img.shields.io/pypi/v/ngram-dynamics.svg)](https://pypi.org/project/ngram-dynamics/)
+
 [![Tests](https://github.com/Computational-social-science/ngram-dynamics/actions/workflows/ci.yml/badge.svg)](https://github.com/Computational-social-science/ngram-dynamics/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://github.com/Computational-social-science/ngram-dynamics/blob/main/pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Computational-social-science/ngram-dynamics/blob/main/LICENSE)
@@ -39,13 +41,13 @@ The core package runs on Python 3.11 or later with the standard library. Its def
 
 ## Install
 
-Install the [versioned wheel](https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.0) directly from GitHub.
+Install from [PyPI](https://pypi.org/project/ngram-dynamics/) with Python 3.11 or later.
 
 ```sh
-python -m pip install https://github.com/Computational-social-science/ngram-dynamics/releases/download/v0.1.0/ngram_dynamics-0.1.0-py3-none-any.whl
+python -m pip install ngram-dynamics
 ```
 
-Once the release appears on [PyPI](https://pypi.org/project/ngram-dynamics/), the equivalent command is `python -m pip install ngram-dynamics==0.1.0`. Use a fresh environment if you have installed standalone copies of `usage_frequency` or `temporal_rank`.
+To reproduce this release, pin `ngram-dynamics==0.1.1`. The [GitHub release](https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.1) includes the same wheel and source archive with SHA-256 checksums. Use a fresh environment if you have installed standalone copies of `usage_frequency` or `temporal_rank`.
 
 ## Replay the case offline
 
@@ -110,7 +112,7 @@ print(diagnose(report)["groups"][0]["leader_changes"])
 
 ## Cite
 
-Hu, Z. (2026). *Ngram Dynamics* (Version 0.1.0) [Computer software]. GitHub. https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.0
+Hu, Z. (2026). *Ngram Dynamics* (Version 0.1.1) [Computer software]. GitHub. https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.1
 
 [Download BibTeX](https://github.com/Computational-social-science/ngram-dynamics/blob/main/CITATION.bib) · [Citation File Format](https://github.com/Computational-social-science/ngram-dynamics/blob/main/CITATION.cff)
 

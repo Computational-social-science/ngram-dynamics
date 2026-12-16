@@ -168,4 +168,4 @@ def test_dependency_free_cli_from_unrelated_directory(tmp_path, isolated_rank_en
     assert "--diagnostics requires --method dynamics" in trend.stderr
     version = subprocess.run([*cmd[:5], "--version"], cwd=tmp_path, env=isolated_rank_env,
                              capture_output=True, text=True, check=True)
-    assert version.stdout.strip() == "Temporal Rank Dynamics (TRD) 0.2.0"
+    assert version.stdout.strip() == "Temporal Rank Dynamics (TRD) 0.2.1"

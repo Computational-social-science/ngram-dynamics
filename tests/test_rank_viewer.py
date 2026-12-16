@@ -71,3 +71,24 @@ def test_viewer_cli_explains_missing_dependency(monkeypatch, capsys):
         main(["unused", "--viewer-family", "over+correction", "--endpoint", "2002"])
     assert error.value.code == 2
     assert "requires the usage-frequency package" in capsys.readouterr().err
+
+
+def test_viewer_ranking_preserves_nearly_equal_provider_decimals(tmp_path):
+    from usage_frequency import fetch
+
+    class PrecisionViewer:
+        def get(self, url):
+            raw = (b'[{"type":"NGRAM","ngram":"icecream","timeseries":[0.123456789012345679]},'
+                   b'{"type":"NGRAM","ngram":"ice - cream","timeseries":[0.123456789012345678]},'
+                   b'{"type":"NGRAM","ngram":"ice cream","timeseries":[1e-400]},'
+                   b'{"type":"NGRAM","ngram":"the","timeseries":[0.02]}]')
+            return raw, dict(url=url, sha256=hashlib.sha256(raw).hexdigest(),
+                             utc="2026-12-15T00:00:00Z", cached=False, attempts=1)
+
+    run = tmp_path / "run"
+    fetch(run, families=["ice+cream"], start_year=2022, transport=PrecisionViewer())
+    report = analyze_viewer(run, family="ice+cream", endpoint=2022)
+    year, = report["groups"][0]["years"]
+    assert year["status"] == "ranked"
+    assert [row["variant"] for row in year["ranks"]] == ["icecream", "ice-cream", "ice cream"]
+    assert year["fractions"]["ice cream"] == "1E-400"

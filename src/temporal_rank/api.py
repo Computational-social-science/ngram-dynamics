@@ -1,6 +1,7 @@
 """Validate annual inputs and report pairwise state estimates and rank evidence."""
 
 from collections import defaultdict
+from decimal import Context, localcontext
 from itertools import combinations
 import math
 
@@ -29,17 +30,26 @@ def _numeric(exact):
     return converted
 
 
-def _estimate(core, group, variants, series, years):
+def _estimate(core, group, variants, series, exact_series, years):
     first, second = variants
     lhs, rhs = (series[variant] for variant in variants)
-    observations = [pair_state(a, b) for a, b in zip(lhs, rhs, strict=True)]
-    result, fit_status = core.fit(core.log_ratio(lhs, rhs))
+    exact_lhs, exact_rhs = (exact_series[variant] for variant in variants)
+    exact_pairs = list(zip(exact_lhs, exact_rhs, strict=True))
+    observations = [pair_state(a, b) for a, b in exact_pairs]
+    response = core.log_ratio(lhs, rhs)
+    for i, ((a, b), status) in enumerate(zip(exact_pairs, observations, strict=True)):
+        if status == "positive_unequal" and response[i] == 0:
+            # The two raw values rounded to the same float. Preserve their
+            # small relative difference when the log ratio can represent it.
+            with localcontext(Context(prec=34)):
+                response[i] = math.log1p(float((a-b)/b))
+    result, fit_status = core.fit(response)
     trajectory = []
     estimates = [None] * len(years)
     if result is not None:
         means, variances = core.states(result)
         estimates = list(zip(means, variances, strict=True))
-    for year, a, b, observed, est in zip(years, lhs, rhs, observations, estimates, strict=True):
+    for year, a, b, exact, observed, est in zip(years, lhs, rhs, exact_pairs, observations, estimates, strict=True):
         high = low = mean = se = bounds = p = None
         rank_status = observed
         if est is not None:
@@ -63,8 +73,10 @@ def _estimate(core, group, variants, series, years):
             rank_status = fit_status
         observed_high = observed_low = None
         if observed == "positive_unequal":
-            observed_high, observed_low = (first, second) if a > b else (second, first)
+            observed_high, observed_low = (first, second) if exact[0] > exact[1] else (second, first)
         trajectory.append(dict(year=year, frequencies={first: a, second: b},
+                               fractions={form: str(value) if value is not None else None
+                                          for form, value in zip(variants, exact, strict=True)},
                                observation=observed, observed_higher=observed_high,
                                observed_lower=observed_low, log_ratio=mean, standard_error=se,
                                confidence_95=bounds, higher=high, lower=low,
@@ -119,7 +131,7 @@ def fit_trend(records, *, endpoint, start_year=None, alpha=0.05):
     for group, forms in groups.items():
         series = {variant: [_numeric(value) for value in values] for variant, values in forms.items()}
         for variants in combinations(series, 2):
-            results.append(_estimate(core, group, variants, series, years))
+            results.append(_estimate(core, group, variants, series, forms, years))
 
     historical = defaultdict(list)
     for row in results:

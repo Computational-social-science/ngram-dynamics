@@ -4,6 +4,7 @@ from collections import Counter
 import math
 import unittest
 
+from temporal_rank import analyze as analyze_measures
 from temporal_rank.dynamics import analyze
 from temporal_rank.model import finite_transition, fit_model, from_group, subsample
 
@@ -91,6 +92,21 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(fit["observed"]["mean_flux"],0)
         gapped = analyze([r for r in records if r["year"]!=2005],endpoint=2009)["groups"][0]
         self.assertEqual(from_group(gapped)["reason"],"requires_gap_free_regular_observations")
+
+    def test_model_uses_the_same_decimal_top_boundary_as_measures(self):
+        first = list(range(50,0,-1))
+        second = first.copy()
+        second[28], second[29] = second[29], second[28]
+        records = [
+            dict(group="example",variant=f"v{i}",year=year,frequency=value/50)
+            for year, values in ((2021,first),(2022,second)) for i, value in enumerate(values)
+        ]
+        group, = analyze_measures(records,endpoint=2022,c=.58)["groups"]
+        metric, = group["measures"]["inertia"]
+        fit = from_group(group,c=.58)
+        self.assertEqual(fit["top_size"],29)
+        self.assertEqual(fit["observed"]["inertia"],metric["value"])
+        self.assertEqual(metric["value"],28/29)
 
 
 if __name__ == "__main__":

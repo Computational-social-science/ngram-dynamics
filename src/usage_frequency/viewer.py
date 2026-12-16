@@ -9,12 +9,15 @@ from pathlib import Path
 import re
 import tempfile
 import urllib.parse
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
+from datetime import datetime
+from decimal import Context, Decimal, InvalidOperation, MIN_EMIN, localcontext
 
-from .transport import Transport
+from .transport import Transport, _reject_constant, _unique_object
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 ENDPOINT = "https://books.google.com/ngrams/json"
+CORPORA = ("en", "en-US", "en-GB", "en-fiction", "fr", "de", "es", "it", "ru", "iw", "zh")
 COLUMNS = ("key", "channel", "expression", "label", "corpus", "year",
            "status", "fraction", "per_billion", "response_sha256")
 
@@ -61,6 +64,7 @@ def queries(*, terms=(), families=()):
         label = term.replace("-", " - ")
         out.append(Query(term, "term", "[" + label + "]" if "-" in term else term, label))
     for key in families:
+        check(isinstance(key, str), f"Expected a string family key: {key!r}")
         parts = key.split("+")
         check(len(parts) == 2 and all(p.isalnum() for p in parts) and len(key) <= 160,
               f"Expected two unspaced components joined by +: {key!r}")
@@ -74,8 +78,7 @@ def queries(*, terms=(), families=()):
 
 
 def options(corpus, first, last, control, size):
-    check(isinstance(corpus, str) and re.fullmatch("[a-z]{2}(?:-[A-Za-z]+)?", corpus),
-          "Use a current Viewer corpus ID, without an archive suffix")
+    check(corpus in CORPORA, "Use a supported current Viewer corpus code")
     check(type(first) is int and type(last) is int and 1800 <= first <= last <= 2022, "Invalid calendar")
     check(isinstance(control, str) and control.isalnum(), "Supply a one-word positive control")
     check(type(size) is int and 1 <= size <= 10, "Choose 1 to 10 queries per batch")
@@ -84,8 +87,11 @@ def options(corpus, first, last, control, size):
 def plan(requests, corpus, first, last, control, batch_size):
     options(corpus, first, last, control, batch_size)
     # Do not double-request a spelling shared by multiple family keys.
-    targets = list(dict.fromkeys((q.expression, q.label) for q in requests if q.expression != control))
-    check(len({label for _, label in targets}) == len(targets), "Ambiguous response labels")
+    pairs = list(dict.fromkeys((q.expression, q.label) for q in requests))
+    pairs = list(dict.fromkeys([*pairs, (control, control)]))
+    check(len({label for _, label in pairs}) == len({expr for expr, _ in pairs}) == len(pairs),
+          "Ambiguous request expressions or response labels")
+    targets = [pair for pair in pairs if pair != (control, control)]
     for i in range(0, max(1, len(targets)), batch_size):
         group = targets[i:i+batch_size] + [(control, control)]
         params = dict(content=",".join(x for x, _ in group), year_start=first,
@@ -95,39 +101,87 @@ def plan(requests, corpus, first, last, control, batch_size):
         yield uri, [label for _, label in group]
 
 
-def decode(blob, labels, first=1800, last=2022):
+def decode(blob, labels, first=1800, last=2022, *, exact=False):
     """Validate an unsmoothed Viewer payload by label, never by row order."""
+    check(type(first) is int and type(last) is int and 1800 <= first <= last <= 2022, "Invalid calendar")
     result = {}
-    data = json.loads(blob)
+    try:
+        data = json.loads(blob, parse_float=Decimal, parse_constant=_reject_constant,
+                          object_pairs_hook=_unique_object)
+    except InvalidOperation as exc:
+        raise ValueError("Invalid frequency") from exc
     check(isinstance(data, list), "Expected an array of returned series")
     for obj in data:
         check(isinstance(obj, dict) and obj.get("type") == "NGRAM" and not obj.get("parent"),
               "Unexpected expression or subseries")
         label, values = obj.get("ngram"), obj.get("timeseries")
-        check(label in labels and label not in result, f"Duplicate or unmapped Viewer label {label!r}")
+        check(isinstance(label, str) and label in labels and label not in result,
+              f"Duplicate or unmapped Viewer label {label!r}")
         check(isinstance(values, list) and len(values) == last-first+1, "Incomplete annual series")
-        check(all(type(v) in (int, float) and 0 <= v <= 1 and math.isfinite(v) for v in values),
+        check(all(type(v) in (int, Decimal) and 0 <= v <= 1 for v in values),
               "Invalid frequency")
-        result[label] = values
+        result[label] = values if exact else [decimal_output(v) for v in values]
     return result
+
+
+def validate_batch(blob, labels, first, last, control, sentinel):
+    values = decode(blob, labels, first, last, exact=True)
+    check(control in values and any(values[control]), "Missing or flat positive control")
+    check(sentinel is None or values[control] == sentinel, "Control changed between batches. Use one fresh snapshot.")
+    return values
+
+
+def check_request(record):
+    try:
+        stamp = datetime.fromisoformat(record["utc"])
+        cached, attempts = record["cached"], record["attempts"]
+        valid = (stamp.utcoffset() is not None and type(cached) is bool and type(attempts) is int
+                 and (attempts == 0 if cached else attempts >= 1))
+    except (TypeError, ValueError, KeyError):
+        valid = False
+    check(valid, "Invalid request metadata")
+
+
+def decimal_output(value):
+    # Retain historical numeric spelling when it already preserves the value.
+    if isinstance(value, Decimal) and Decimal(str(float(value))) == value:
+        return float(value)
+    return value
+
+
+def annual_fields(value):
+    if value is None:
+        return "", ""
+    published = decimal_output(value)
+    if isinstance(value, Decimal) and value:
+        sign, digits, exponent = value.as_tuple()
+        scaled = Decimal((sign, digits, exponent + 9))
+        if isinstance(published, Decimal) or Decimal(str(published * 1e9)) != scaled:
+            return published, scaled
+    return published, published * 1e9
 
 
 def render(config, payloads):
     qs = queries(terms=config["terms"], families=config["families"])
     first, last, control = config["start_year"], config["end_year"], config["control"]
     corpus = config["corpus"]
-    check(config["smoothing"] == 0 and config["units"] == "fraction_by_query_order", "Invalid scale")
+    check(type(config["smoothing"]) is int and config["smoothing"] == 0
+          and config["units"] == "fraction_by_query_order", "Invalid scale")
+    encoding = config.get("fraction_encoding")
+    check(encoding in (None, "decimal"), "Unknown fraction encoding")
+    exact = encoding == "decimal"
     lookup, refs, sentinel = {}, {}, None
     batches = plan(qs, corpus, first, last, control, config["batch_size"])
     for (uri, labels), (rec, blob) in zip(batches, payloads, strict=True):
         check(uri == rec["url"] and digest(blob) == rec["sha256"], "URL or response digest mismatch")
-        values = decode(blob, labels, first, last)
-        check(control in values and any(values[control]), "Missing or flat positive control")
-        if sentinel is not None:
-            check(values[control] == sentinel, "Control changed between batches. Use one fresh snapshot.")
+        check_request(rec)
+        values = validate_batch(blob, labels, first, last, control, sentinel)
         sentinel = values[control]
         for label in labels:
-            lookup[label] = values.get(label)
+            seq = values.get(label)
+            lookup[label] = (
+                [float(v) if isinstance(v, Decimal) else v for v in seq] if seq is not None and not exact else seq
+            )
             refs[label] = rec["sha256"]
     annual = io.StringIO()
     writer = csv.writer(annual, lineterminator="\n")
@@ -141,14 +195,20 @@ def render(config, payloads):
         seq = lookup[q.label]
         if seq is not None:
             returned += 1
-        report.writerow(base + (["unavailable", "", ""] if seq is None else
-                        ["returned" if any(seq) else "flat_return", sum(x > 0 for x in seq),
-                         math.fsum(seq)/len(seq)]))
+        if seq is None:
+            report.writerow(base + ["unavailable", "", ""])
+        else:
+            if exact:
+                with localcontext(Context(prec=34, Emin=MIN_EMIN)):
+                    mean = sum(seq, Decimal(0)) / len(seq)
+            else:
+                mean = math.fsum(seq) / len(seq)
+            report.writerow(base + ["returned" if any(seq) else "flat_return", sum(x > 0 for x in seq), mean])
         for year in range(first, last+1):
             value = seq[year-first] if seq is not None else None
             status = "unavailable" if value is None else "returned_zero" if value == 0 else "positive"
-            writer.writerow(base + [year, status, "" if value is None else value,
-                                    "" if value is None else value*1e9, refs[q.label]])
+            fraction, scaled = annual_fields(value)
+            writer.writerow(base + [year, status, fraction, scaled, refs[q.label]])
     return ({"annual.csv": annual.getvalue().encode(), "series.csv": summary.getvalue().encode()},
             dict(channels=len(qs), returned=returned, unavailable=len(qs)-returned,
                  years=last-first+1, rows=len(qs)*(last-first+1)))
@@ -157,14 +217,16 @@ def render(config, payloads):
 def verify(directory):
     """Offline replay. No network or cache is required after a run has been exported."""
     directory = Path(directory)
-    meta = json.loads((directory/"manifest.json").read_bytes())
-    check(meta["schema"] == "usage-frequency/viewer/1" and meta["version"] in ("1.0.0", VERSION),
+    meta = json.loads((directory/"manifest.json").read_bytes(), object_pairs_hook=_unique_object)
+    check(meta["schema"] == "usage-frequency/viewer/1" and meta["version"] in ("1.0.0", "1.0.1", VERSION),
           "Unknown schema or operator release")
+    check(meta["config"].get("fraction_encoding") == ("decimal" if meta["version"] == VERSION else None),
+          "Frequency encoding does not match the operator release")
     log = (directory/"requests.jsonl").read_bytes()
     check(digest(log) == meta["sha256"]["requests.jsonl"], "Request ledger changed")
     def payloads():
         for line in log.splitlines():
-            record = json.loads(line)
+            record = json.loads(line, object_pairs_hook=_unique_object)
             key = record["sha256"]
             check(re.fullmatch("[a-f0-9]{64}", key), "Invalid blob ID")
             yield record, (directory/"raw"/(key+".json")).read_bytes()
@@ -193,12 +255,9 @@ def fetch(output, *, terms=(), families=(), start_year=1800, end_year=2022, corp
     if control is None:
         check(corpus in ("en", "en-US", "en-GB", "en-fiction"), "Specify a control in the corpus language")
         control = "the"
-    # Unknown corpus selectors can silently return the default English data.
-    check(corpus in ("en", "en-US", "en-GB", "en-fiction", "fr", "de", "es", "it",
-                     "ru", "iw", "zh"), "Use a supported current Viewer corpus code")
     cfg = dict(terms=terms, families=families, start_year=start_year, end_year=end_year,
                corpus=corpus, control=control, batch_size=batch_size, smoothing=0,
-               units="fraction_by_query_order")
+               units="fraction_by_query_order", fraction_encoding="decimal")
     batches = list(plan(queries(terms=terms, families=families), corpus, start_year,
                         end_year, control, batch_size))
     client = transport if transport is not None else Transport(
@@ -210,8 +269,16 @@ def fetch(output, *, terms=(), families=(), start_year=1800, end_year=2022, corp
         (stage/"raw").mkdir(parents=True)
         ledger = []
         def payloads():
-            for uri, _ in batches:
-                blob, record = client.get(uri)
+            sentinel = None
+            for uri, labels in batches:
+                def validate(blob):
+                    nonlocal sentinel
+                    sentinel = validate_batch(blob, labels, start_year, end_year, control, sentinel)[control]
+
+                if isinstance(client, Transport):
+                    blob, record = client.get(uri, validate=validate)
+                else:
+                    blob, record = client.get(uri)
                 check(digest(blob) == record["sha256"], "Bad transport digest")
                 (stage/"raw"/(record["sha256"]+".json")).write_bytes(blob)
                 ledger.append(record)

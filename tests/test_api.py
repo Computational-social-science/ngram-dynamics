@@ -1,6 +1,6 @@
 import csv
 import json
-from math import exp
+from math import exp, isfinite, log1p, nextafter
 import subprocess
 import sys
 
@@ -74,6 +74,33 @@ def test_constant_tie_and_unobserved_endpoint_withhold():
     assert pair["years"][0]["status"] == "constant"
     assert all(row["higher"] is None for row in pair["years"])
     assert pair["endpoint"]["status"] == "missing"
+
+
+def test_trend_observed_order_uses_exact_frequencies(monkeypatch):
+    data = [
+        dict(group="g", year=2022, variant=form, frequency=value)
+        for form, value in (("a", "0.5000000000000000000000000001"), ("b", "0.5"))
+    ]
+    original_fit = core.fit
+
+    def check_response(response):
+        assert response[0] == pytest.approx(2e-28, rel=1e-15, abs=0)
+        return original_fit(response)
+
+    monkeypatch.setattr(core, "fit", check_response)
+    pair, = fit_trend(data, endpoint=2022)["pairs"]
+    endpoint = pair["endpoint"]
+    assert endpoint["observation"] == "positive_unequal"
+    assert (endpoint["observed_higher"], endpoint["observed_lower"]) == ("a", "b")
+    assert endpoint["fractions"] == {"a": "0.5000000000000000000000000001", "b": "0.5"}
+    assert endpoint["status"] == "too_few_observations"
+
+
+def test_log_ratio_preserves_close_changes_and_handles_extreme_pairs():
+    first = nextafter(1e-100, 1.)
+    close, extreme = core.log_ratio([first, nextafter(0., 1.)], [1e-100, 1.])
+    assert close == log1p((first-1e-100)/1e-100) > 0
+    assert isfinite(extreme) and extreme < -700
 
 
 def test_cycle_filter_withholds_only_edges_in_directed_cycles():

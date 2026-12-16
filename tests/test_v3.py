@@ -76,6 +76,7 @@ def test_exact_keys_223_years_and_separate_denominators(tmp_path):
     (b"foo\t1800,101,1\n", "Invalid order-specific denominator"),
     (b"foo\t1803,1,1\n", "Invalid order-specific denominator"),
     (b"foo\t1800,0,0\nfoo\t1802,1,1\n", "Duplicate raw"),
+    (b"foo\nother\t1802,1,1\n", "no year cells"),
 ])
 def test_invalid_source_does_not_write_artifact(tmp_path, data, error):
     parsed = args(tmp_path, build(tmp_path, first=data), ["foo"])

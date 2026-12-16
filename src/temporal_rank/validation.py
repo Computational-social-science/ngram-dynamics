@@ -4,7 +4,7 @@ import math
 from random import Random
 from statistics import fmean
 
-from .model import fit_model
+from .model import _top_size, fit_model
 
 
 def _check_work(n, observations, repetitions, limit):
@@ -30,7 +30,7 @@ def simulate(n0,n,tau,nu,observations,*,c=.5,seed=0,max_microsteps=20_000_000):
     rng = Random(seed)
     deck = list(range(n))
     new_identity = n
-    top_size = math.floor(c*n0)
+    top_size = _top_size(c,n0)
     old, old_top = set(deck[:n0]), set(deck[:top_size])
     seen = old.copy()
     exits = retention = 0

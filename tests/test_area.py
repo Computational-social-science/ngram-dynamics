@@ -1,3 +1,5 @@
+from math import nextafter
+
 import pytest
 
 from temporal_rank import integrate
@@ -44,6 +46,17 @@ def test_zero_duration_and_complete_returned_zeros_differ():
     equal = integrate([2000, 2001], [0, .4], [0, .4])
     assert equal["signal_status"] == "equal" and equal["gross"] == 0
     assert equal["leader_intervals"][0]["leader"] == "tie"
+
+
+def test_subnormal_areas_keep_observed_direction_and_accumulate_before_rounding():
+    smallest = nextafter(0., 1.)
+    one_interval = integrate([2020, 2021], [0., smallest], [0., 0.])
+    assert one_interval["signal_status"] == "different"
+    assert one_interval["positive_magnitude"] == 0
+    two_intervals = integrate([2020, 2021, 2022], [0., smallest, 0.], [0., 0., 0.])
+    assert two_intervals["first_auc"] == two_intervals["net"] == two_intervals["gross"] == smallest
+    leader, = two_intervals["leader_intervals"]
+    assert leader["leader"] == "first" and leader["magnitude"] == smallest
 
 
 def test_swapping_series_negates_net_and_preserves_coverage_and_gross():

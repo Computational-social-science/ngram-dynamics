@@ -7,7 +7,7 @@ from .diagnostics import diagnose
 
 OPERATOR_NAME = "Temporal Rank Dynamics"
 OPERATOR_ABBREVIATION = "TRD"
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 __all__ = ["analyze", "diagnose", "fit_trend", "integrate", "from_group",
            "OPERATOR_NAME", "OPERATOR_ABBREVIATION", "__version__"]

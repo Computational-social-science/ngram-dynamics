@@ -61,8 +61,15 @@ def _reject_constant(value):
     raise ValueError(f"Invalid JSON constant: {value}")
 
 
+def _unique_object(items):
+    obj = dict(items)
+    if len(obj) != len(items):
+        raise ValueError("Duplicate JSON field")
+    return obj
+
+
 def _validate_body(raw):
-    value = json.loads(raw, parse_constant=_reject_constant)
+    value = json.loads(raw, parse_constant=_reject_constant, object_pairs_hook=_unique_object)
     if not isinstance(value, list):
         raise ValueError("Expected a JSON array")
 
@@ -130,7 +137,7 @@ class Transport:
         except OSError as exc:
             raise CacheCorruption("URL index cannot be read") from exc
         try:
-            meta = json.loads(pointer)
+            meta = json.loads(pointer, object_pairs_hook=_unique_object)
             sha = meta["sha256"]
             timestamp = datetime.fromisoformat(meta["utc"])
             if meta["url"] != url or not re.fullmatch(r"[0-9a-f]{64}", sha) or timestamp.utcoffset() is None:
@@ -179,15 +186,20 @@ class Transport:
             backoff = 2 ** min(attempt - 1, 4)
             self._ready_at = max(self._ready_at, time.monotonic() + max(backoff, retry_after or 0))
 
-    def get(self, url: str) -> tuple[bytes, dict]:
+    def get(self, url: str, *, validate=None) -> tuple[bytes, dict]:
+        """Retrieve bytes, checking application semantics before publishing a new cache entry."""
         _validate_url(url)
         index = self.cache / "urls" / f"{_sha(url.encode('ascii'))}.json"
         existing = self._cached(index, url)
         if existing is not None and not self.refresh:
+            if validate is not None:
+                validate(existing[0])
             return existing
         if self.offline:
             raise OfflineMiss("No cached response for the requested Google Books URL")
         raw, attempts = self._fetch(url)
+        if validate is not None:
+            validate(raw)
         sha = _sha(raw)
         obj = self._object(sha)
         try:

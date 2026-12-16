@@ -125,7 +125,7 @@ class DigestReader:
 
 def scan(path, metadata, target_keys, found, timeout):
     """Scan all rows and retain exact matches, then validate compressed digests."""
-    prefixes = tuple(key.encode("utf-8") + b"\t" for key in target_keys)
+    encoded_keys = {key.encode("utf-8") for key in target_keys}
     started = time.monotonic()
     pins = metadata["digest_pins"]
     line_count = 0
@@ -133,7 +133,9 @@ def scan(path, metadata, target_keys, found, timeout):
         compressed = DigestReader(source, check_md5="md5" in pins)
         with gzip.GzipFile(fileobj=compressed, mode="rb") as stream:
             for line_count, line in enumerate(stream, 1):
-                if line.startswith(prefixes):
+                split = line.find(b"\t")
+                key_bytes = line[:split] if split >= 0 else line.rstrip(b"\r\n")
+                if key_bytes in encoded_keys:
                     key, yearly = parse_compact(line)
                     require(key not in found, f"Duplicate raw n-gram row: {key!r}")
                     found[key] = (

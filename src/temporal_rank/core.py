@@ -22,7 +22,15 @@ def log_ratio(first, second):
         raise ValueError("Viewer frequencies must be fractions in [0, 1] or missing")
     values = np.full(first.shape, np.nan)
     observed = np.isfinite(first) & np.isfinite(second) & (first > 0) & (second > 0)
-    values[observed] = np.log(first[observed]) - np.log(second[observed])
+    a, b = first[observed], second[observed]
+    # Nearby positive floats have an exact difference. Avoid subtracting two
+    # rounded logarithms there, and avoid forming a potentially overflowing
+    # or underflowing ratio for widely separated inputs.
+    close = np.abs(a-b) <= np.minimum(a,b)
+    ratios = np.empty_like(a)
+    ratios[close] = np.log1p((a[close]-b[close])/b[close])
+    ratios[~close] = np.log(a[~close]) - np.log(b[~close])
+    values[observed] = ratios
     return values
 
 

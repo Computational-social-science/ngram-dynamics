@@ -19,6 +19,11 @@ class ValidationTests(unittest.TestCase):
         self.assertGreater(finite["mean_flux"],0)
         self.assertGreaterEqual(finite["mean_flux"],finite["turnover_rate"])
 
+    def test_simulation_uses_the_decimal_top_boundary(self):
+        # With seed 0, 21 of the original top 29 remain after 50 microsteps.
+        result = simulate(50,50,1,0,2,c=.58,seed=0)
+        self.assertEqual(result["inertia"],21/29)
+
     def test_bootstrap_includes_unfittable_simulations(self):
         fit = fit_model(2,2,0,0,.7)
         self.assertEqual(fit["status"],"fitted")

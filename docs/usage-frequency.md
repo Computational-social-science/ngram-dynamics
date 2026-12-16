@@ -5,13 +5,17 @@
 ## Install
 
 ```powershell
-python -m pip install https://github.com/Computational-social-science/ngram-dynamics/releases/download/v0.1.0/ngram_dynamics-0.1.0-py3-none-any.whl
+python -m pip install ngram-dynamics==0.1.1
 usage-frequency --help
 ```
 
-The project is hosted at [Computational-social-science/ngram-dynamics](https://github.com/Computational-social-science/ngram-dynamics). The same distribution includes the `temporal-rank` and `trd` commands. Install the optional trend dependencies with `python -m pip install "ngram-dynamics[trend]==0.1.0"` when using trend analysis.
+The project is hosted at [Computational-social-science/ngram-dynamics](https://github.com/Computational-social-science/ngram-dynamics). The same distribution includes the `temporal-rank` and `trd` commands. Install the optional trend dependencies with `python -m pip install "ngram-dynamics[trend]==0.1.1"` when using trend analysis.
 
 ## Retrieve and verify
+
+Usage Frequency 1.0.2 writes decimal fractions and identifies their encoding in the manifest. A positive response stays positive even below the range of a binary float. Two distinct decimal fractions retain their order. The display rate scales each fraction by one billion. Descriptive means use 34-digit decimal arithmetic. The verifier replays earlier 1.0.0 and 1.0.1 tables using their original float encoding.
+
+Each new response must pass label, length, numeric range and positive-control checks before it can replace the cached entry for that URL. A failed refresh preserves the previous valid response. Cache entries are independent across URLs. Keep the exported run and its manifest for a reproducible analysis.
 
 ```powershell
 usage-frequency fetch --family over+correction --family film+maker --output books-run
@@ -42,7 +46,7 @@ A Viewer run contains `annual.csv`, `series.csv`, `manifest.json`, `requests.jso
 
 A returned zero is an observed value supplied by the index. An unavailable series has blank values. Do not convert missing observations to zero. A returned flat series is flagged for confirmation. The [Viewer documentation](https://books.google.com/ngrams/info) describes limitations involving rare strings, tokenization and temporary flat responses.
 
-The operator uses the public Viewer endpoint with smoothing set to zero. The endpoint can change. Treat retrieval time, exact request and response digest as the observation identity. A corpus parameter does not establish an immutable release. Agreement of positive controls across batches is diagnostic and does not guarantee a fixed release. Requests are serial, with at most eight target expressions plus a positive control per batch and a 2.1-second pause. HTTP 429 stops retrieval. Wait for service recovery and avoid concurrent clients for the same workload. For large studies, consider the versioned export route.
+The operator uses the public Viewer endpoint with smoothing set to zero. The endpoint can change. Treat retrieval time, exact request and response digest as the observation identity. A corpus parameter does not establish an immutable release. Agreement of positive controls across batches is diagnostic and does not guarantee a fixed release. Requests are serial, by default with eight or fewer target expressions plus a positive control per batch and a 2.1-second pause. HTTP 429 stops retrieval. Wait for service recovery and avoid concurrent clients for the same workload. For large studies, consider the versioned export route.
 
 Set `USAGE_FREQUENCY_CACHE` or `--cache` to choose cache storage. Restart an interrupted command with the same options to reuse successful batches. `--offline` requires verified cached responses for every batch. `--refresh` requests current data. Existing runs are preserved. The verifier replays saved responses without network access. Preserve the manifest hash separately when tamper evidence is needed.
 

@@ -4,6 +4,7 @@ The empirical rank measures and the model diagnostics are separate. The
 paper's asymptotic formulas do not identify a real mechanism in a small list.
 """
 
+from fractions import Fraction
 import math
 
 
@@ -13,6 +14,10 @@ DOI = "10.1038/s41467-022-29256-x"
 def _finite_unit(value, name):
     if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 1:
         raise ValueError(f"{name} must be a finite number in [0, 1]")
+
+
+def _top_size(c, n0):
+    return math.floor(Fraction(str(c))*n0)
 
 
 def _flux(p, tau, nu):
@@ -92,7 +97,7 @@ def fit_model(n0, distinct, mean_flux, turnover_rate, inertia, *, c=.5):
     if not 0 < c < 1:
         raise ValueError("the top threshold must lie strictly between zero and one")
     p = n0/distinct
-    top_size = math.floor(c*n0)
+    top_size = _top_size(c,n0)
     observed = dict(mean_flux=mean_flux,turnover_rate=turnover_rate,inertia=inertia)
     branch = "closed" if n0 == distinct else "open"
     result = dict(status="indeterminate",branch=branch,reason=None,N0=n0,N=distinct,p=p,
@@ -155,7 +160,7 @@ def from_group(group, *, c=.5):
         raise ValueError("inconsistent rank-list length or duplicate members")
     distinct = len(set().union(*map(set,lists)))
     _finite_unit(c,"threshold")
-    top_size = math.floor(c*n0)
+    top_size = _top_size(c,n0)
     tops = [set(values[:top_size]) for values in lists]
     inertia = (sum(len(a&b) for a,b in zip(tops,tops[1:]))/((len(rows)-1)*top_size)
                if top_size else None)

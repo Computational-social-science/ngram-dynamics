@@ -102,6 +102,23 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(client.get(URL)[0], b"[]")
         self.assertEqual(len(list((self.cache / "objects").iterdir())), 2)
 
+    def test_application_validation_does_not_replace_a_good_cache_entry(self):
+        client = transport.Transport(self.cache)
+        with patch.object(client._opener, "open", return_value=Response()):
+            _, initial = client.get(URL)
+        refresh = transport.Transport(self.cache, refresh=True)
+
+        def validate(raw):
+            if raw != BODY:
+                raise ValueError("Wrong series label")
+
+        with patch.object(refresh._opener, "open", return_value=Response(b"[]")):
+            with self.assertRaisesRegex(ValueError, "Wrong series label"):
+                refresh.get(URL, validate=validate)
+        offline = transport.Transport(self.cache, offline=True)
+        self.assertEqual(offline.get(URL, validate=validate)[1]["sha256"], initial["sha256"])
+        self.assertEqual(len(list((self.cache / "objects").iterdir())), 1)
+
     def test_retry_after_and_retry_bound(self):
         unavailable = HTTPError(URL, 503, "Busy", {"Retry-After": "8"}, None)
         client = transport.Transport(self.cache)
