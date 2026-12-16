@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When did the hyphen lose its lead? · Ngram Dynamics</title>
+  <meta name="description" content="Compare the annual Google Books frequencies and ranks of three spellings from 1800 to 2022. Explore changes of leader, rank coverage and membership flux.">
+  <link rel="stylesheet" href="explorer.css">
+  <script src="observations.js" defer></script>
+  <script src="explorer.js" defer></script>
+  <script src="examples.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to explorer</a>
+<nav class="wrap" aria-label="Main">
+  <a class="brand" href="./"><svg width="40" height="26" viewBox="0 0 40 26" fill="none" aria-hidden="true">
+    <path d="M2 21 14 5 26 21 38 5" stroke="#096987" stroke-width="3.5"/><path d="M2 5 14 21 26 5 38 21" stroke="#b34c1a" stroke-width="3.5" stroke-dasharray="7 2"/>
+  </svg>Ngram Dynamics</a>
+  <a href="#reproduce">Python &amp; CLI</a><a href="#cite">Cite</a>
+  <a class="repo" href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+</nav>
+<main class="wrap">
+  <header>
+    <div class="kicker">Google Books &nbsp; / &nbsp; English &nbsp; / &nbsp; 1800–2022</div>
+    <h1>When did the hyphen lose its lead?</h1>
+    <p>In 1959, <b>over-correction</b> narrowly led <b>overcorrection</b>. A year later they switched places. Move the shared cursor to compare the original frequencies with the ranks below.</p>
+  </header>
+  <section id="explore" data-view="both" aria-label="Interactive annual data">
+    <noscript>This explorer requires JavaScript. See the <a href="media/compare.png">static figure</a> or <a href="observations.csv">annual data</a>.</noscript>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Measure">
+        <button data-mode="both" aria-pressed="true">Compare</button><button data-mode="frequency" aria-pressed="false">Frequency</button><button data-mode="rank" aria-pressed="false">Rank</button>
+      </div>
+      <div class="windows" role="group" aria-label="Calendar window">
+        <button data-window="1955:1964" aria-pressed="true">1955–1964</button>
+        <button data-window="1900:1970" aria-pressed="false">1900–1970</button>
+        <button data-window="1800:2022" aria-pressed="false">1800–2022</button>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="plotArea">
+        <div id="rawPanel">
+          <div class="chartTop"><span class="axis">Viewer fraction × 10⁹</span><span>Annual · No smoothing</span></div>
+          <svg id="rawPlot" role="img" aria-label="Unsmoothed annual Viewer fractions for the three spellings, scaled by one billion." aria-describedby="legend"></svg>
+        </div>
+        <div id="rankPanel">
+          <div class="chartTop"><span id="axis">Rank</span><span id="coverage"></span></div>
+        <svg id="plot" role="img" aria-label="Annual observations for three spellings. Use the year slider below to hear each reading." aria-describedby="legend"></svg>
+        </div>
+        <ul id="legend"><li><i class="symbol s0"></i>overcorrection</li><li><i class="symbol s1"></i>over-correction</li><li><i class="symbol s2"></i>over correction</li></ul>
+        <div class="runner">
+          <button id="play">Play</button>
+          <label class="sr" for="year">Selected year</label>
+          <input id="year" type="range" min="1955" max="1964" value="1960" step="1">
+          <button id="previous" aria-label="Previous change of leader" title="Previous change of leader">←</button>
+          <button id="next" aria-label="Next change of leader" title="Next change of leader">→</button>
+        </div>
+        <small class="hint">Drag to inspect a year. The arrow buttons jump between changes of leader.</small>
+      </div>
+      <aside aria-label="Selected annual reading">
+        <div class="yearHead"><output id="picked" for="year">1960</output><button id="swap">1959 ⇄ 1960</button><button id="latest">2022</button></div>
+        <table>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Spelling</th><th scope="col">Fraction × 10⁹</th></tr></thead>
+          <tbody id="order"></tbody>
+        </table>
+        <p id="movement" aria-live="polite" aria-atomic="true"></p>
+        <small>Values use each query’s own n-gram denominator. Ranks use unrounded fractions.</small>
+      </aside>
+    </div>
+    <div class="readout">
+      <div class="toggle">
+        <div class="segment" role="group" aria-label="Displayed list boundary">
+          <button data-depth="3" aria-pressed="true">All three</button><button data-depth="1" aria-pressed="false">Leader only</button>
+        </div>
+        <label><input type="checkbox" id="zeros"> Include observed zeros</label>
+      </div>
+      <dl><div><dt>Leader changes</dt><dd id="changes">—</dd></div>
+          <div><dt>Comparable year pairs</dt><dd id="comparisons">—</dd></div>
+          <div><dt>Mean membership flux</dt><dd id="flux">—</dd></div></dl>
+    </div>
+  </section>
+  <section class="learn" aria-labelledby="try">
+    <div>
+      <div class="kicker">Try it yourself</div>
+      <h2 id="try">What changes when only the leader counts?</h2>
+      <p>In 1955–1964 the leader changed three times in nine transitions. All three forms stayed on the list. Select <b>Leader only</b> and each switch becomes an exit and an entry. Mean flux rises from 0% to 33.3%.</p>
+      <button class="jump" id="contrast">Show the leader alone →</button>
+    </div>
+    <div>
+      <div class="kicker">Read the gaps</div>
+      <h2>How much history can we actually rank?</h2>
+      <p>Across all 223 years, the default rule can compare 137 of the 222 adjacent year pairs. A zero can interrupt an otherwise complete rank trajectory. Inspect 1830, then toggle <b>Include observed zeros</b>. The ranks change while the unsmoothed curves stay fixed.</p>
+      <button class="jump" id="history">Inspect 1830 in the full record →</button>
+    </div>
+  </section>
+  <details>
+    <summary>How were the observations and ranks calculated?</summary>
+    <p>The Usage Frequency operator queried English Google Books on 16 December 2026 with case preserved and smoothing set to 0. The three primary expressions were <code>overcorrection</code>, <code>[over - correction]</code> and <code>over correction</code>. Values are annual Viewer fractions. Multiplication by 10⁹ only changes their display scale.</p>
+    <p>Temporal Rank Dynamics orders the three values from highest to lowest each year. The default requires all three to be positive and distinct. The optional zero rule places a measured zero below positive values. Ties and missing observations still interrupt full ranks. Only two consecutive ranked years contribute to a transition. Flux is the share of the visible list that exits, averaged across those transitions.</p>
+    <p>These plots use the observed fractions directly. An optional calibration for finite logarithms uses half the smallest strictly positive fraction in the available panel for one corpus, snapshot and interval. It leaves the raw values unchanged.</p>
+    <p><a href="observations.csv" download>Download the 669 observations</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/case-study.md">Source and reproduction</a> · <a href="media/compare.png">Static figure</a></p>
+  </details>
+  <section id="reproduce">
+    <div class="kicker">Reproduce the example</div>
+    <h2>From annual frequencies to ranks</h2>
+    <p>Install the <a href="https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.0">Python package</a> in Python 3.11 or later. The first step sends the public queries to Google. Verification and ranking work offline on the resulting files.</p>
+    <div class="code-head"><div role="group" class="segment" aria-label="Example language"><button id="cli" aria-pressed="true">Command line</button><button id="python" aria-pressed="false">Python</button></div><button id="copy">Copy code</button></div>
+    <pre><code id="snippet">usage-frequency fetch --family over+correction --output books-run
+usage-frequency verify books-run
+trd books-run --viewer-family over+correction --start-year 1955 --endpoint 1964 --diagnostics</code></pre>
+    <small>For an offline comparison, download the <a href="observations.csv">CSV</a> and run <code>trd observations.csv --endpoint 2022 --diagnostics</code>.</small>
+  </section>
+  <section id="cite">
+    <div class="kicker">Citation</div>
+    <p>Hu, Z. (2026). <i>Ngram Dynamics</i> (Version 0.1.0) [Computer software]. <a href="https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.0">GitHub</a>. &nbsp; <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/CITATION.bib">BibTeX ↗</a></p>
+    <p>For the empirical rank measures, cite Iñiguez et al. (2022), <a href="https://doi.org/10.1038/s41467-022-29256-x">Dynamics of ranking</a>. The example illustrates observed changes in the <a href="https://books.google.com/ngrams/info">Google Books Ngram Viewer</a>. It cannot identify a cause of language change.</p>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Zhiwen Hu · MIT</span><a href="https://github.com/Computational-social-science/ngram-dynamics">Source code ↗</a></footer>
+</body>
+</html>

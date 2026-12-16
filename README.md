@@ -6,11 +6,21 @@
 
 **When did *overcorrection* overtake *over-correction*?** In this ten-year window, it happened twice. The closed spelling took the lead in 1957, lost it in 1959 and regained it in 1960.
 
-![Annual Google Books ranks for overcorrection, over-correction and over correction. The lead changes in 1957, 1959 and 1960.](https://raw.githubusercontent.com/Computational-social-science/ngram-dynamics/v0.1.0/docs/media/ranks.gif)
+**[Open the interactive explorer ↗](https://computational-social-science.github.io/ngram-dynamics/)** &nbsp; Follow 223 years of spelling changes in your browser. No installation required.
 
-[Static figure](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/media/ranks.png) · [30 annual observations](https://github.com/Computational-social-science/ngram-dynamics/blob/main/examples/overcorrection.csv) · [Reproduce the figure](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/case-study.md) · [Cite the software](#cite)
+[![Unsmoothed Viewer frequencies above and the corresponding ranks below. The same cursor highlights three changes of leader between 1955 and 1964.](https://raw.githubusercontent.com/Computational-social-science/ngram-dynamics/main/docs/media/compare.gif)](https://computational-social-science.github.io/ngram-dynamics/)
+
+[Static figure](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/media/compare.png) · [Rank animation](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/media/ranks.gif) · [30 annual observations](https://github.com/Computational-social-science/ngram-dynamics/blob/main/examples/overcorrection.csv) · [Reproduce the figure](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/case-study.md) · [Cite the software](#cite)
 
 **Ngram Dynamics** turns Google Books time series into annual rankings you can inspect, reproduce and compare. Use it to study spelling conventions, follow competing terms, or supply your own frequency data.
+
+## Three things to try in the [live demo](https://computational-social-science.github.io/ngram-dynamics/)
+
+1. **Move from 1959 to 1960.** The unsmoothed annual curves above and the ranks below share one time axis. Move the cursor over either chart to compare the same year.
+2. **Select Leader only.** Watch the same nine transitions produce a different membership flux as the list boundary changes.
+3. **Go to 1830.** One spelling has a recorded zero. Toggle the zero rule to see what becomes rankable without changing any observation.
+
+[Download all 669 observations](https://computational-social-science.github.io/ngram-dynamics/observations.csv) · [Inspect the method](https://computational-social-science.github.io/ngram-dynamics/#reproduce)
 
 ## Why track ranks?
 
