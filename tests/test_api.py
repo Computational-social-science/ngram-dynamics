@@ -1,0 +1,152 @@
+import csv
+import json
+from math import exp
+import subprocess
+import sys
+
+import pytest
+
+from temporal_rank import core, fit_trend
+from temporal_rank.api import _without_cycles
+
+
+def planted(group="Usage / café", variants=("first form", "other+form")):
+    first, other = variants
+    rows = []
+    for index, center in enumerate([.8]*10 + [-.8]*10 + [.8]*10):
+        year = 2000 + index
+        ratio = center + (index % 3 - 1)*.03
+        rows.extend((dict(group=group, year=year, variant=first, frequency=.01*exp(ratio)),
+                     dict(group=group, year=year, variant=other, frequency=.01)))
+    return rows
+
+
+def test_fit_recovers_reversal_and_return():
+    data = planted()
+    report = fit_trend(data, endpoint=2029)
+    pair, = report["pairs"]
+    assert pair["supported_years"] == 30
+    assert pair["fit_status"] in {"lbfgs", "powell"}
+    for year, leader in [(2004, "first form"), (2014, "other+form"), (2024, "first form")]:
+        row = pair["years"][year-2000]
+        assert row["higher"] == leader
+        assert row["year"] == year
+        assert row["standard_error"] > 0
+    assert pair["endpoint"]["higher"] == "first form"
+    assert pair["endpoint"]["adjusted_p_value"] == pair["endpoint"]["p_value"]
+    assert pair["endpoint"]["passes_by"] is True
+    assert fit_trend(reversed(data), endpoint=2029) == report
+    # A valid future record may introduce another group and does not change the fit or family.
+    assert fit_trend([*data, dict(group="later", year=2030, variant="later form", frequency=.4)],
+                   endpoint=2029) == report
+
+
+def test_gap_observed_zero_and_positive_tie_remain_distinct():
+    data = [r for r in planted() if r["year"] != 2007]
+    for row in data:
+        if row["variant"] == "first form":
+            if row["year"] == 2008:
+                row["frequency"] = " "
+            elif row["year"] in (2009, 2029):
+                row["frequency"] = 0
+            elif row["year"] == 2010:
+                row["frequency"] = .01
+    pair, = fit_trend(data, endpoint=2029)["pairs"]
+    for index in (7, 8):
+        row = pair["years"][index]
+        assert row["observation"] == "missing"
+        assert row["higher"] is None
+        assert row["log_ratio"] is not None
+    one_zero, tie = pair["years"][9:11]
+    assert one_zero["observation"] == "one_zero" and one_zero["higher"] is None
+    assert tie["observation"] == "positive_tie" and tie["observed_higher"] is None
+    assert pair["endpoint"]["observation"] == "one_zero"
+    assert pair["endpoint"]["higher"] is pair["endpoint"]["adjusted_p_value"] is None
+
+
+def test_constant_tie_and_unobserved_endpoint_withhold():
+    data = [
+        dict(group="all ties", year=year, variant=variant, frequency=.1)
+        for year in range(2010, 2020) for variant in ("a", "b")
+    ]
+    pair, = fit_trend(data, endpoint=2020)["pairs"]
+    assert pair["years"][0]["observation"] == "positive_tie"
+    assert pair["years"][0]["status"] == "constant"
+    assert all(row["higher"] is None for row in pair["years"])
+    assert pair["endpoint"]["status"] == "missing"
+
+
+def test_cycle_filter_withholds_only_edges_in_directed_cycles():
+    def edge(a, b):
+        return dict(higher=a, lower=b, status="ordered")
+    loop = [edge("a", "b"), edge("b", "c"), edge("c", "a")]
+    outside = edge("a", "d")
+    separate = edge("a", "b")
+    assert _without_cycles([*(("x", row) for row in loop+[outside]), ("y", separate)]) == 3
+    assert all(row == dict(higher=None, lower=None, status="cycle_withheld") for row in loop)
+    assert outside == edge("a", "d") and separate == edge("a", "b")
+
+
+def test_family_includes_pairs_without_endpoint_support():
+    records = [*planted(), *[dict(row, group="unconfirmed", frequency=None) for row in planted()]]
+    report = fit_trend(records, endpoint=2029)
+    assert report["endpoint_adjustment"]["hypotheses"] == 2
+    constant = next(p for p in report["pairs"] if p["group"] == "unconfirmed")
+    assert constant["endpoint"]["p_value"] is None
+    assert constant["endpoint"]["passes_by"] is False
+
+
+def test_pointwise_bounds_and_endpoint_by_are_separate(monkeypatch):
+    # One converged trajectory with a planted uncertain state followed by a
+    # pointwise positive state whose p-value exceeds the two-pair BY cutoff.
+    marker = object()
+    fits = iter(((marker, "planted"), (None, "too_few_observations")))
+    monkeypatch.setattr(core, "fit", lambda _: next(fits))
+    monkeypatch.setattr(core, "states", lambda _: ([.1, 2.1], [1, 1]))
+    data = [
+        dict(group=group, variant=variant, year=year, frequency=value)
+        for group, value in (("g1", .2), ("g2", None)) for variant in ("a", "b")
+        for year in (2021, 2022)
+    ]
+    first, second = fit_trend(data, endpoint=2022)["pairs"]
+    uncertain, directed = first["years"]
+    assert uncertain["confidence_95"][0] < 0 < uncertain["confidence_95"][1]
+    assert uncertain["higher"] is None and uncertain["status"] == "interval_includes_zero"
+    assert directed["higher"] == "a" and directed["observation"] == "positive_tie"
+    assert first["endpoint"]["higher"] is None and first["endpoint"]["status"] == "by_not_rejected"
+    assert first["endpoint"]["adjusted_p_value"] > .05
+    assert second["endpoint"]["status"] == "missing"
+
+
+@pytest.mark.parametrize("value", [True, "-.01", "1.1", "1e-5000", "NaN", "Infinity", "invalid"])
+def test_rejects_corrupt_frequencies(value):
+    data = planted()
+    data[0]["frequency"] = value
+    with pytest.raises(ValueError, match="[Ff]requency|fraction"):
+        fit_trend(data, endpoint=2029)
+
+
+def test_rejects_duplicate_year_and_impossible_window():
+    data = planted()
+    with pytest.raises(ValueError, match="Duplicate"):
+        fit_trend([*data, dict(data[0], year="2000")], endpoint=2029)
+    with pytest.raises(ValueError, match="integer year"):
+        fit_trend([dict(data[0], year="2000.5")], endpoint=2029)
+    with pytest.raises(ValueError, match="start_year"):
+        fit_trend(data, endpoint=2029, start_year=2030)
+
+
+def test_cli_from_unrelated_directory(tmp_path):
+    file = tmp_path/"frequencies.csv"
+    data = planted()
+    with file.open("w", newline="", encoding="utf8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(data[0]))
+        writer.writeheader()
+        writer.writerows(data)
+    cmd = [sys.executable, "-B", "-m", "temporal_rank", str(file), "--endpoint", "2029", "--method", "trend"]
+    process = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True, check=True)
+    assert json.loads(process.stdout) == fit_trend(data, endpoint=2029)
+    file.write_text("group,year,variant,frequency\ng,2029,x\n", encoding="utf8")
+    corrupt = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True)
+    assert corrupt.returncode == 2
+    assert "Incomplete or overlong CSV row" in corrupt.stderr

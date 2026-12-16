@@ -1,0 +1,150 @@
+"""Validate annual inputs and report pairwise state estimates and rank evidence."""
+
+from collections import defaultdict
+from itertools import combinations
+import math
+
+from .area import integrate
+from .dynamics import analyze as _analyze
+from .inputs import panel, pair_state
+from .measures import from_group
+
+
+def analyze(records, *, endpoint, start_year=None, top_k=None, c=.5, lags=(1,), stride=1):
+    """Compare observed ranks and compute the empirical SI measures by group."""
+    result = _analyze(records, endpoint=endpoint, start_year=start_year, top_k=top_k)
+    lags = tuple(lags) if hasattr(lags, "__iter__") else lags
+    for group in result["groups"]:
+        group["measures"] = from_group(group, c=c, lags=lags, stride=stride)
+    result["measure_scope"] = "Dynamics of ranking SI §§S1, S3.1–S3.6 and S5.3"
+    return result
+
+
+def _numeric(exact):
+    if exact is None:
+        return None
+    converted = float(exact)
+    if exact > 0 and converted == 0:
+        raise ValueError(f"Positive frequency underflows the numerical model: {exact!r}")
+    return converted
+
+
+def _estimate(core, group, variants, series, years):
+    first, second = variants
+    lhs, rhs = (series[variant] for variant in variants)
+    observations = [pair_state(a, b) for a, b in zip(lhs, rhs, strict=True)]
+    result, fit_status = core.fit(core.log_ratio(lhs, rhs))
+    trajectory = []
+    estimates = [None] * len(years)
+    if result is not None:
+        means, variances = core.states(result)
+        estimates = list(zip(means, variances, strict=True))
+    for year, a, b, observed, est in zip(years, lhs, rhs, observations, estimates, strict=True):
+        high = low = mean = se = bounds = p = None
+        rank_status = observed
+        if est is not None:
+            mean, variance = map(float, est)
+            if math.isfinite(mean) and math.isfinite(variance) and variance >= 0:
+                se = math.sqrt(variance)
+                lower, upper, direction = core.interval(mean, se)
+                bounds = [float(lower), float(upper)]
+                if observed in ("positive_unequal", "positive_tie"):
+                    p = float(core.pvalue(mean, se))
+                    if direction:
+                        high, low = (first, second) if direction > 0 else (second, first)
+                        rank_status = "ordered"
+                    else:
+                        rank_status = "interval_includes_zero" if se > 0 else "degenerate_uncertainty"
+            else:
+                mean = None
+                if observed in ("positive_unequal", "positive_tie"):
+                    rank_status = "invalid_state_estimate"
+        elif observed in ("positive_unequal", "positive_tie"):
+            rank_status = fit_status
+        observed_high = observed_low = None
+        if observed == "positive_unequal":
+            observed_high, observed_low = (first, second) if a > b else (second, first)
+        trajectory.append(dict(year=year, frequencies={first: a, second: b},
+                               observation=observed, observed_higher=observed_high,
+                               observed_lower=observed_low, log_ratio=mean, standard_error=se,
+                               confidence_95=bounds, higher=high, lower=low,
+                               status=rank_status, p_value=p))
+    endpoint = trajectory[-1]
+    return dict(group=group, first=first, second=second, fit_status=fit_status,
+                supported_years=sum(o.startswith("positive") for o in observations),
+                years=trajectory, endpoint=dict(endpoint), area=integrate(years, lhs, rhs))
+
+
+def _without_cycles(rows):
+    """Withhold each supported edge for which a directed return path exists."""
+    graphs = defaultdict(lambda: defaultdict(set))
+    for group, row in rows:
+        if row["higher"] is not None:
+            graphs[group][row["higher"]].add(row["lower"])
+
+    def reachable(graph, source, target):
+        visited, frontier = set(), [source]
+        while frontier:
+            node = frontier.pop()
+            if node == target:
+                return True
+            if node not in visited:
+                visited.add(node)
+                frontier.extend(graph.get(node, ()))
+        return False
+
+    rejected = [(group, row) for group, row in rows
+                if row["higher"] is not None and reachable(graphs[group], row["lower"], row["higher"])]
+    for _, row in rejected:
+        row.update(higher=None, lower=None, status="cycle_withheld")
+    return len(rejected)
+
+
+def fit_trend(records, *, endpoint, start_year=None, alpha=0.05):
+    """Fit local linear trends to pairwise log ratios through an inclusive endpoint.
+
+    Records have group, year, variant and frequency fields. Blank or None
+    frequencies remain missing. Returned zeros are kept as observations but do
+    not supply a log ratio. Observations after the endpoint and before the start
+    do not enter the fit or hypothesis family. Each group can supply any number
+    of variants. Results give pointwise state evidence and separately report the
+    endpoint call after Benjamini–Yekutieli correction over all supplied pairs.
+    """
+    from . import core
+
+    if type(alpha) not in (int, float) or not math.isfinite(alpha) or not 0 < alpha < 1:
+        raise ValueError("alpha must be a finite number between zero and one")
+    years, groups = panel(records, start_year, endpoint)
+    results = []
+    for group, forms in groups.items():
+        series = {variant: [_numeric(value) for value in values] for variant, values in forms.items()}
+        for variants in combinations(series, 2):
+            results.append(_estimate(core, group, variants, series, years))
+
+    historical = defaultdict(list)
+    for row in results:
+        for annual in row["years"]:
+            historical[annual["year"]].append((row["group"], annual))
+    cycle_year_edges = sum(_without_cycles(at_year) for at_year in historical.values())
+
+    p_values = [row["endpoint"]["p_value"] if row["endpoint"]["p_value"] is not None else 1.0
+                for row in results]
+    if p_values:
+        rejected, adjusted = core.adjust(p_values, alpha)
+        for row, reject, p_adj in zip(results, rejected, adjusted, strict=True):
+            end = row["endpoint"]
+            end["adjusted_p_value"] = float(p_adj) if end["p_value"] is not None else None
+            end["passes_by"] = bool(reject)
+            if end["higher"] is not None and not reject:
+                end.update(higher=None, lower=None, status="by_not_rejected")
+    cycle_endpoint_edges = _without_cycles([(row["group"], row["endpoint"]) for row in results])
+    return dict(method="local linear trend on paired log frequency ratios",
+                start_year=years.start, endpoint=years.stop-1, confidence_level=0.95,
+                historical_scope="Retrospective smoothed estimates conditional on data through the endpoint",
+                orientation_fields=dict(observed="observed_higher and observed_lower compare raw fractions",
+                                        model="higher and lower use the conditional smoothed log-ratio interval"),
+                endpoint_adjustment=dict(method="Benjamini–Yekutieli", alpha=alpha, hypotheses=len(results),
+                                         unavailable_p_values_count_as_one=True),
+                cycle_withheld=dict(annual_edges=cycle_year_edges, endpoint_edges=cycle_endpoint_edges),
+                groups=[dict(group=group, variants=list(forms)) for group, forms in groups.items()],
+                pairs=results)

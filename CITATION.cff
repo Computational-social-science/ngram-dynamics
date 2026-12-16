@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the version you used. Cite the data source and rank methods separately."
+type: software
+title: "Ngram Dynamics"
+authors:
+  - family-names: Hu
+    given-names: Zhiwen
+version: "0.1.0"
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/Computational-social-science/ngram-dynamics"
+url: "https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.1.0"
+keywords:
+  - n-grams
+  - diachronic linguistics
+  - temporal rank dynamics
+  - Google Books

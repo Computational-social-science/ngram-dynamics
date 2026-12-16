@@ -1,0 +1,11 @@
+group,year,variant,frequency
+example,2000,A,0.000003
+example,2000,B,0.000001
+example,2001,A,0.000002
+example,2001,B,0.000004
+example,2002,A,0.000005
+example,2002,B,0.000002
+example,2003,A,
+example,2003,B,0.000003
+example,2004,A,0.000001
+example,2004,B,0.000003

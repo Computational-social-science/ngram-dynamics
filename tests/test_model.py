@@ -1,0 +1,97 @@
+"""Controls for the analytical and exact finite rank model."""
+
+from collections import Counter
+import math
+import unittest
+
+from temporal_rank.dynamics import analyze
+from temporal_rank.model import finite_transition, fit_model, from_group, subsample
+
+
+class ModelTests(unittest.TestCase):
+    def test_open_planted(self):
+        n0, n, tau, nu = 40, 100, .35, .12
+        p = n0/n
+        flux = 1-math.exp(-nu)*(p+(1-p)*math.exp(-tau))
+        turnover = nu*(nu+tau)/(nu+p*tau)
+        result = fit_model(n0,n,flux,turnover,None)
+        self.assertEqual(result["status"],"fitted")
+        self.assertAlmostEqual(result["tau"],tau,places=12)
+        self.assertAlmostEqual(result["nu"],nu,places=12)
+        self.assertAlmostEqual(sum(result["weights"].values()),1)
+        self.assertAlmostEqual(result["rescaled"]["universal_curve_difference"],
+                               result["rescaled"]["tau_r"]*result["rescaled"]["nu_r"]-1)
+        self.assertEqual(result["regime"],"diffusion")
+        sampled = subsample(result,3,intervals=6)
+        self.assertAlmostEqual(sampled["tau"],1-(1-tau)**3)
+        self.assertAlmostEqual(sampled["nu"],1-(1-nu)**3)
+        self.assertAlmostEqual(sampled["turnover_rate"],(sampled["turnover"]-1)/6)
+        self.assertGreater(sampled["mean_flux"],flux)
+
+    def test_table_s2(self):
+        # The PDF combined pp. 10 and 36 identify these two rows. Reported
+        # empirical inputs are rounded to four decimal places.
+        scientists = fit_model(1041,2614,.1578,.0343,.8083)
+        self.assertAlmostEqual(scientists["tau"],.2767,delta=.001)
+        self.assertAlmostEqual(scientists["nu"],.0147,delta=.0002)
+        london = fit_model(636,636,0,0,.9207)
+        self.assertAlmostEqual(london["tau"],.1728,delta=.0002)
+        self.assertEqual(london["nu"],0)
+
+    def test_closed_odd_and_abstentions(self):
+        closed = fit_model(3,3,0,0,.9)
+        self.assertEqual(closed["c_effective"],1/3)
+        self.assertAlmostEqual(closed["tau"],math.log(.5/.4))
+        self.assertAlmostEqual(closed["threshold_sensitivity"]["tau"],math.log((2/3)/(.9-1/3)))
+        for result in [fit_model(2,2,0,0,.6),fit_model(3,3,0,0,.4),
+                       fit_model(2,9,.99,.10,None),fit_model(2,9,.1,.15,None),
+                       fit_model(2,2,.1,.1,.85),fit_model(1,1,0,0,None)]:
+            self.assertEqual(result["status"],"indeterminate")
+            self.assertIsNone(result["tau"])
+        self.assertGreater(fit_model(2,2,0,0,.6)["tau_unclipped"],1)
+        with self.assertRaises(ValueError):
+            fit_model(2,3,float("nan"),.01,.9)
+        with self.assertRaises(ValueError):
+            fit_model(3,2,0,0,.9)
+
+    def test_finite_against_exhaustive_microsteps(self):
+        # Independent enumeration of all (old position, new position) pairs.
+        for n in (2,3):
+            tau, nu = .6, .2
+            actual = finite_transition(n,tau,nu)
+            for r in range(n):
+                probabilities = [float(j==r) for j in range(n)]
+                for _ in range(n):
+                    output = [0.0]*n
+                    for k, weight in enumerate(probabilities):
+                        counts = Counter()
+                        for old in range(n):
+                            for new in range(n):
+                                deck = list(range(n))
+                                deck.insert(new,deck.pop(old))
+                                counts[deck.index(k)] += 1
+                        for j in range(n):
+                            output[j] += weight*(1-nu/n)*((1-tau)*(k==j)+tau*counts[j]/n**2)
+                    probabilities = output
+                for x,y in zip(actual[r],probabilities):
+                    self.assertAlmostEqual(x,y)
+                self.assertAlmostEqual(sum(actual[r]),(1-nu/n)**n)
+        self.assertEqual(finite_transition(2,.7,.5,lag=0),[[1,0],[0,1]])
+        self.assertEqual(finite_transition(2,0,0,lag=4),[[1,0],[0,1]])
+
+    def test_group_inertia_and_gaps(self):
+        records = []
+        for y in range(2000,2010):
+            for variant,freq in zip("abc",[.5,.3,.1] if y<2005 else [.3,.5,.1]):
+                records.append(dict(group="example",variant=variant,year=y,frequency=str(freq)))
+        group = analyze(records,endpoint=2009)["groups"][0]
+        fit = from_group(group)
+        self.assertEqual(fit["status"],"fitted")
+        self.assertAlmostEqual(fit["observed"]["inertia"],8/9)
+        self.assertEqual(fit["observed"]["mean_flux"],0)
+        gapped = analyze([r for r in records if r["year"]!=2005],endpoint=2009)["groups"][0]
+        self.assertEqual(from_group(gapped)["reason"],"requires_gap_free_regular_observations")
+
+
+if __name__ == "__main__":
+    unittest.main()

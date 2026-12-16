@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ngram-dynamics"
+version = "0.1.0"
+description = "Verified annual n-gram retrieval and temporal rank dynamics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Zhiwen Hu"}]
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+trend = ["numpy>=1.26", "scipy>=1.11", "statsmodels>=0.14"]
+test = ["pytest>=8", "numpy>=1.26", "scipy>=1.11", "statsmodels>=0.14"]
+
+[project.scripts]
+usage-frequency = "usage_frequency.cli:main"
+trd = "temporal_rank.__main__:main"
+temporal-rank = "temporal_rank.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Computational-social-science/ngram-dynamics"
+Repository = "https://github.com/Computational-social-science/ngram-dynamics"
+Issues = "https://github.com/Computational-social-science/ngram-dynamics/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ngram_dynamics", "src/temporal_rank", "src/usage_frequency"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src", "/tests", "/examples", "/LICENSE", "/README.md",
+    "/CITATION.cff", "/CITATION.bib", "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
