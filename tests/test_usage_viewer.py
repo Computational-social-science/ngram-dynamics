@@ -65,6 +65,22 @@ def test_control_drift(tmp_path):
     assert not (tmp_path/"r").exists()
 
 
+@pytest.mark.parametrize("field,value", [
+    ("config", None), ("terms", {"word": 1}), ("families", {}),
+    ("rows", True), ("returned", 1.0), ("unavailable", False), ("sha256", []),
+])
+def test_verification_requires_typed_manifest_fields(tmp_path, field, value):
+    folder = tmp_path / "snapshot"
+    fetch(folder, terms=["word"], start_year=2022, transport=MockViewer())
+    path = folder / "manifest.json"
+    meta = json.loads(path.read_bytes())
+    section = meta if field in meta else meta["config"] if field in meta["config"] else meta["counts"]
+    section[field] = value
+    path.write_text(json.dumps(meta), encoding="utf8")
+    with pytest.raises(ValueError, match="configuration|totals|checksums"):
+        verify(folder)
+
+
 def test_foreign_and_truncated():
     row = dict(type="NGRAM",ngram="x",timeseries=[0]*223)
     for batch in [[row,row],[dict(row,timeseries=[0]*222)],[dict(row,ngram="y")],
@@ -168,6 +184,58 @@ def test_ordinary_legacy_manifest_replays(tmp_path):
     summary.write_bytes(b"\n".join(lines) + b"\n")
     manifest_path.write_text(json.dumps(manifest), encoding="utf8")
     assert verify(folder) == counts
+
+
+def test_legacy_snapshot_replays_with_binary_float_control_equality(tmp_path):
+    """The 1.0.1 operator compared controls after rounding them to floats."""
+    class FloatControls:
+        def get(self, url):
+            term = parse_qs(urlsplit(url).query)["content"][0].split(",")[0]
+            control = "0.01" if term == "x" else "0.01000000000000000001"
+            raw = (
+                f'[{{"type":"NGRAM","ngram":"{term}","timeseries":[0,0.5]}},'
+                f'{{"type":"NGRAM","ngram":"the","timeseries":[{control},0.01]}}]'
+            ).encode()
+            return raw, dict(url=url, sha256=hashlib.sha256(raw).hexdigest(),
+                             utc="2026-12-15T00:00:00Z", cached=False, attempts=1)
+
+    # Archive bytes and hashes from a synthetic run through tag v0.1.0.
+    legacy = tmp_path / "legacy"
+    (legacy / "raw").mkdir(parents=True)
+    records = []
+    annual = ["key,channel,expression,label,corpus,year,status,fraction,per_billion,response_sha256"]
+    for term in ("x", "y"):
+        url = (f"https://books.google.com/ngrams/json?content={term}%2Cthe"
+               "&year_start=2021&year_end=2022&corpus=en&smoothing=0")
+        raw, record = FloatControls().get(url)
+        digest = record["sha256"]
+        (legacy / "raw" / f"{digest}.json").write_bytes(raw)
+        records.append(json.dumps(record, sort_keys=True))
+        annual += [f"{term},term,{term},{term},en,2021,returned_zero,0,0.0,{digest}",
+                   f"{term},term,{term},{term},en,2022,positive,0.5,500000000.0,{digest}"]
+    (legacy / "annual.csv").write_bytes(("\n".join(annual) + "\n").encode())
+    (legacy / "series.csv").write_bytes(
+        b"key,channel,expression,label,corpus,availability,positive_years,mean_fraction\n"
+        b"x,term,x,x,en,returned,1,0.25\ny,term,y,y,en,returned,1,0.25\n"
+    )
+    (legacy / "requests.jsonl").write_bytes(("\n".join(records) + "\n").encode())
+    cfg = dict(terms=["x", "y"], families=[], corpus="en", start_year=2021, end_year=2022,
+               control="the", batch_size=1, smoothing=0, units="fraction_by_query_order")
+    counts = dict(channels=2, returned=2, unavailable=0, years=2, rows=4)
+    hashes = {
+        "annual.csv": "4c23902e4924cebba1e99290b1db0f7e9a012340189ecc53c5c1c81ef70e72a0",
+        "series.csv": "1aa2a7d74f414561d54b1097b7ebf862d76a4c52271e030b88962ea8cf47927f",
+        "requests.jsonl": "9ff9d46048561171fef2a7170c8e5cc63f385575d573071d0f94d4221c79f156",
+    }
+    manifest = legacy / "manifest.json"
+    manifest.write_text(json.dumps(dict(schema="usage-frequency/viewer/1", version="1.0.1",
+                                        config=cfg, counts=counts, sha256=hashes)), encoding="utf8")
+    assert verify(legacy) == counts
+
+    target = tmp_path / "decimal"
+    with pytest.raises(ValueError, match="Control changed"):
+        fetch(target, terms=["x", "y"], start_year=2021, batch_size=1, transport=FloatControls())
+    assert not target.exists()
 
 
 def test_export_preserves_decimal_scale_and_close_mean(tmp_path):

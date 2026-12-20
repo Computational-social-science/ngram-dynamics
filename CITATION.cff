@@ -5,11 +5,11 @@ title: "Ngram Dynamics"
 authors:
   - family-names: Hu
     given-names: Zhiwen
-version: "0.2.0"
-date-released: 2026-12-16
+version: "0.2.1"
+date-released: 2026-12-20
 license: MIT
 repository-code: "https://github.com/Computational-social-science/ngram-dynamics"
-url: "https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.0"
+url: "https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1"
 keywords:
   - n-grams
   - diachronic linguistics

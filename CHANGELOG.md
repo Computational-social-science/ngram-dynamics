@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — 2026-12-20
+
+- Restore offline verification of Viewer 1.0.0 and 1.0.1 archives whose positive controls agreed at the original floating-point precision. New captures retain decimal control checks. Reject malformed query lists, totals and request metadata.
+- Verify a Viewer archive once when combining `--viewer-family` with `--log-floor`. Ranking and calibration share the same snapshot. Calibration still uses the full eligible panel.
+- Retain small decimal differences in the trend method's log ratios, leader intervals and integrated areas, including crossings that would disappear if the input levels rounded to the same float.
+- Preserve small movement probabilities at long lags and finite S38 and S53 predictions at extreme time scales. Check calibration candidates before removing duplicates. Report an unrepresentable comparison interval for the optional author solver.
+- Bundle TRD 0.3.1 and Usage Frequency 1.0.2. The default empirical ranking rules and Viewer archive format are unchanged.
+
 ## 0.2.0 — 2026-12-16
 
 - Add `finite_observables` to both Python entry points. It separates visible moves, hidden survivors and replacement in a small finite system. It reports top inertia, position changes and lag-one flux.

@@ -1,7 +1,5 @@
 """Calibrate positive inputs for logarithms within a single source and window."""
 
-import csv
-import io
 from dataclasses import asdict, dataclass
 from decimal import Context, Decimal, Inexact, MAX_EMAX, MIN_EMIN, localcontext
 from pathlib import Path
@@ -123,14 +121,16 @@ def calibrate_viewer(directory, *, scope: FloorScope):
 
     if not isinstance(scope, FloorScope):
         raise ValueError("Expected a FloorScope for log floor calibration")
-    manifest, snapshot, annual = _verify(Path(directory))
-    config = manifest["config"]
-    if (config["corpus"], snapshot) != (scope.corpus, scope.snapshot):
+    return _calibrate_viewer(_verify(Path(directory)), scope=scope)
+
+
+def _calibrate_viewer(snapshot, *, scope):
+    config = snapshot.manifest["config"]
+    if (config["corpus"], snapshot.manifest_sha) != (scope.corpus, scope.snapshot):
         raise ValueError("Verified Viewer source differs from the log floor calibration scope")
     if not config["start_year"] <= scope.start_year <= scope.endpoint <= config["end_year"]:
         raise ValueError("Log floor window is outside the verified Viewer calendar")
-    rows = csv.DictReader(io.StringIO(annual.decode("utf-8"), newline=""))
-    values = (row["fraction"] for row in rows
+    values = (row["fraction"] for row in snapshot.rows()
               if row["channel"] in {"term", "closed", "hyphen", "open"}
               and scope.start_year <= int(row["year"]) <= scope.endpoint)
     return _calibrate(values, scope, "verified_viewer_queried_panel")

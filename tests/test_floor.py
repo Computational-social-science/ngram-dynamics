@@ -4,9 +4,12 @@ from decimal import Decimal, localcontext
 from hashlib import sha256
 
 import pytest
+import usage_frequency
 
+from temporal_rank import __main__ as cli
 from temporal_rank.__main__ import main
 from temporal_rank.floor import FloorScope, calibrate_floor, calibrate_viewer
+from temporal_rank.viewer import analyze_viewer
 
 
 SCOPE = FloorScope("test-corpus", "test-snapshot", 2000, 2001)
@@ -101,12 +104,22 @@ def test_cli_rejects_unsupported_options(params, message, capsys):
     assert message in capsys.readouterr().err
 
 
-def test_viewer_calibrates_full_queried_panel_and_leaves_family_report_intact(exported_run, capsys):
+def test_viewer_calibrates_full_queried_panel_and_leaves_family_report_intact(exported_run, capsys, monkeypatch):
+    real_verify = usage_frequency.verify
+    verified_directories = []
+
+    def counting_verify(directory):
+        verified_directories.append(directory)
+        return real_verify(directory)
+
+    monkeypatch.setattr(usage_frequency, "verify", counting_verify)
     args = [str(exported_run), "--viewer-family", "film+maker", "--start-year", "2001", "--endpoint", "2001"]
     assert main(args) == 0
     original = json.loads(capsys.readouterr().out)
+    assert verified_directories == [exported_run]
     assert main([*args, "--log-floor"]) == 0
     report = json.loads(capsys.readouterr().out)
+    assert verified_directories == [exported_run] * 2
     floor = report.pop("log_floor")
     assert report == original
     assert floor == dict(
@@ -114,9 +127,42 @@ def test_viewer_calibrates_full_queried_panel_and_leaves_family_report_intact(ex
         panel="verified_viewer_queried_panel", status="calibrated", min_positive="1E-40", epsilon="5E-41",
         coverage=dict(missing=1, zero=0, positive=6),
     )
+    assert analyze_viewer(exported_run, family="film+maker", start_year=2001, endpoint=2001) == original
+    assert calibrate_viewer(exported_run, scope=FloorScope(**floor["scope"])).as_dict() == floor
+    assert verified_directories == [exported_run] * 4
     with pytest.raises(ValueError, match="differs from the log floor calibration scope"):
         calibrate_viewer(exported_run, scope=FloorScope("en", "wrong-snapshot", 2001, 2001))
     with pytest.raises(ValueError, match="outside the verified Viewer calendar"):
         calibrate_viewer(
             exported_run, scope=FloorScope("en", floor["scope"]["snapshot"], 1999, 2001),
         )
+
+
+@pytest.mark.parametrize("ledger", ["annual.csv", "requests.jsonl"])
+def test_viewer_combined_cli_rejects_corrupted_archive(exported_run, capsys, ledger):
+    path = exported_run / ledger
+    path.write_bytes(path.read_bytes() + b"trailing data\n")
+    with pytest.raises(SystemExit) as error:
+        main([str(exported_run), "--viewer-family", "film+maker", "--endpoint", "2001", "--log-floor"])
+    output = capsys.readouterr()
+    assert error.value.code == 2
+    assert output.out == ""
+    assert "Cannot verify usage-frequency Viewer run" in output.err
+
+
+def test_viewer_combined_cli_uses_one_snapshot_if_ledger_changes_after_analysis(exported_run, capsys, monkeypatch):
+    real_diagnose = cli.diagnose
+
+    def diagnose_and_change_ledger(report):
+        diagnostics = real_diagnose(report)
+        (exported_run / "annual.csv").write_bytes(b"interrupted rewrite\n")
+        return diagnostics
+
+    monkeypatch.setattr(cli, "diagnose", diagnose_and_change_ledger)
+    assert main([str(exported_run), "--viewer-family", "film+maker", "--start-year", "2001",
+                 "--endpoint", "2001", "--diagnostics", "--log-floor"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["log_floor"]["min_positive"] == "1E-40"
+    assert report["log_floor"]["scope"]["snapshot"] == report["viewer_source"]["manifest_sha256"]
+    with pytest.raises(ValueError, match="Cannot verify usage-frequency Viewer run"):
+        calibrate_viewer(exported_run, scope=FloorScope(**report["log_floor"]["scope"]))

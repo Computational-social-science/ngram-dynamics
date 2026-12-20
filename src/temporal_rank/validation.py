@@ -3,6 +3,7 @@
 import math
 from random import Random
 from statistics import fmean
+import sys
 
 from .model import _top_size, fit_model
 
@@ -23,7 +24,7 @@ def simulate(n0,n,tau,nu,observations,*,c=.5,seed=0,max_microsteps=20_000_000):
     steps = _check_work(n,observations,1,max_microsteps)
     if type(n0) is not int or not 1 <= n0 <= n:
         raise ValueError("expected integer 1 <= N0 <= N")
-    if any(type(x) not in (int,float) or not math.isfinite(x) or not 0 <= x <= 1 for x in (tau,nu,c)):
+    if any(type(x) not in (int,float) or not 0 <= x <= 1 for x in (tau,nu,c)):
         raise ValueError("invalid mechanism probability or threshold")
     if not 0 < c < 1 or type(seed) is not int:
         raise ValueError("expected a threshold in (0,1) and integer seed")
@@ -79,9 +80,10 @@ def _eligible(fit):
 def calibrate(fit,observations,candidates,*,replicates=30,seed=0,max_microsteps=20_000_000):
     """Choose Nsim by the S5.2 expected distinct count on explicit candidates."""
     _eligible(fit)
-    candidates = sorted(set(candidates))
+    candidates = list(candidates)
     if not candidates or any(type(n) is not int or not fit["N0"] <= n <= fit["N"] for n in candidates):
         raise ValueError("candidates must be integers between the fitted N0 and fitted N")
+    candidates = sorted(set(candidates))
     _check_work(sum(candidates),observations,replicates,max_microsteps)
     if type(seed) is not int:
         raise ValueError("seed must be an integer")
@@ -153,15 +155,22 @@ def author_solver(n0,distinct,mean_flux,turnover_rate):
 
     p = n0/distinct
     rate = turnover_rate
+    lower = p*rate
+    if math.nextafter(lower, rate) >= rate:
+        raise ValueError("the author comparison has no representable interior replacement rate")
 
     def tau_at(nu):
-        return nu*(rate-nu)/(nu-p*rate)
+        # Keep the reference operation order unless its product loses precision.
+        numerator = nu*(rate-nu)
+        if numerator < sys.float_info.min:
+            return nu*((rate-nu)/(nu-lower))
+        return numerator/(nu-lower)
 
     def residual(nu):
         tau = tau_at(nu)
         return nu-math.log((p+(1-p)*math.exp(-tau))/(1-mean_flux))
 
-    optimum = minimize_scalar(lambda nu:abs(residual(nu)),method="bounded",bounds=(p*rate,rate))
+    optimum = minimize_scalar(lambda nu:abs(residual(nu)),method="bounded",bounds=(lower,rate))
     nu = float(optimum.x)
     tau = tau_at(nu)
     signed = residual(nu)

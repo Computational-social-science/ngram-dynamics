@@ -75,3 +75,8 @@ def test_integrator_rejects_misalignment():
         integrate([2020, 2022], [.1, .1], [.1, .1])
     with pytest.raises(ValueError, match="aligned"):
         integrate([2020, 2021], [.1], [.1, .1])
+
+
+def test_integrator_rejects_large_integer_fraction_without_converting_to_float():
+    with pytest.raises(ValueError, match="fractions"):
+        integrate([2020, 2021], [10**400, 0], [0, 0])

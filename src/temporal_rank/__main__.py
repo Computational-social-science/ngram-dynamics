@@ -62,9 +62,10 @@ def main(argv=None):
         dynamics = dict(top_k=args.top_k, lags=(1,) if args.lags is None else args.lags,
                         stride=1 if args.stride is None else args.stride, c=.5 if args.c is None else args.c)
         if args.viewer_family is not None:
-            from .viewer import analyze_viewer
+            from .viewer import _analyze_viewer, _verify
 
-            report = analyze_viewer(args.input, family=args.viewer_family, **window, **dynamics)
+            viewer_snapshot = _verify(args.input)
+            report = _analyze_viewer(viewer_snapshot, family=args.viewer_family, **window, **dynamics)
         else:
             if args.log_floor:
                 data = args.input.read_bytes()
@@ -87,13 +88,13 @@ def main(argv=None):
 
             report["zero_comparison"] = compare_zeros(report)
         if args.log_floor:
-            from .floor import FloorScope, calibrate_report, calibrate_viewer
+            from .floor import FloorScope, _calibrate_viewer, calibrate_report
 
             calendar = dict(start_year=report["start_year"], endpoint=report["endpoint"])
             if args.viewer_family is not None:
                 provenance = report["viewer_source"]
                 scope = FloorScope(provenance["corpus"], provenance["manifest_sha256"], **calendar)
-                calibration = calibrate_viewer(args.input, scope=scope)
+                calibration = _calibrate_viewer(viewer_snapshot, scope=scope)
             else:
                 scope = FloorScope(args.corpus, snapshot, **calendar)
                 calibration = calibrate_report(report, scope=scope)

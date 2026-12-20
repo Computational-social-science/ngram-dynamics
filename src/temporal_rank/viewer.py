@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 from .api import analyze
@@ -12,6 +13,20 @@ from .inputs import integer_year
 
 def _sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+@dataclass(frozen=True)
+class _ViewerSnapshot:
+    manifest_bytes: bytes
+    manifest_sha: str
+    annual_text: str
+
+    @property
+    def manifest(self):
+        return json.loads(self.manifest_bytes)
+
+    def rows(self):
+        return csv.DictReader(io.StringIO(self.annual_text, newline=""))
 
 
 def _verify(directory):
@@ -28,9 +43,9 @@ def _verify(directory):
         annual = (directory / "annual.csv").read_bytes()
         if manifest_file.read_bytes() != manifest_bytes or _sha(annual) != manifest["sha256"]["annual.csv"]:
             raise ValueError("Manifest or annual ledger changed during verification")
+        return _ViewerSnapshot(manifest_bytes, _sha(manifest_bytes), annual.decode("utf-8"))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         raise ValueError(f"Cannot verify usage-frequency Viewer run: {error}") from error
-    return manifest, _sha(manifest_bytes), annual
 
 
 def analyze_viewer(directory, *, family, endpoint, start_year=None, top_k=None, c=.5, lags=(1,), stride=1):
@@ -40,7 +55,12 @@ def analyze_viewer(directory, *, family, endpoint, start_year=None, top_k=None, 
     dependency replays its exported responses offline. The returned dynamics
     report includes the source manifest digest and selected channel provenance.
     """
-    manifest, manifest_sha, ledger = _verify(Path(directory))
+    return _analyze_viewer(_verify(Path(directory)), family=family, endpoint=endpoint,
+                           start_year=start_year, top_k=top_k, c=c, lags=lags, stride=stride)
+
+
+def _analyze_viewer(snapshot, *, family, endpoint, start_year, top_k, c, lags, stride):
+    manifest = snapshot.manifest
     config = manifest["config"]
     if (manifest["schema"] != "usage-frequency/viewer/1" or config["units"] != "fraction_by_query_order"
             or type(config["smoothing"]) is not int or config["smoothing"] != 0):
@@ -63,7 +83,7 @@ def analyze_viewer(directory, *, family, endpoint, start_year=None, top_k=None, 
         "open": dict(variant=opened, expression=opened, label=opened),
     }
     records = []
-    for row in csv.DictReader(io.StringIO(ledger.decode("utf-8"), newline="")):
+    for row in snapshot.rows():
         if row["key"] != family or row["channel"] not in channels:
             continue
         channel = channels[row["channel"]]
@@ -78,7 +98,7 @@ def analyze_viewer(directory, *, family, endpoint, start_year=None, top_k=None, 
         raise ValueError("Incomplete primary channels for the selected Viewer family")
     report = analyze(records, endpoint=end, start_year=start, top_k=top_k, c=c, lags=lags, stride=stride)
     report["viewer_source"] = dict(
-        schema=manifest["schema"], version=manifest["version"], manifest_sha256=manifest_sha,
+        schema=manifest["schema"], version=manifest["version"], manifest_sha256=snapshot.manifest_sha,
         annual_sha256=manifest["sha256"]["annual.csv"], family=family, corpus=config["corpus"],
         units=config["units"], smoothing=config["smoothing"], start_year=first, end_year=last, channels=channels,
     )

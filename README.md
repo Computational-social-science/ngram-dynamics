@@ -61,7 +61,7 @@ Install from [PyPI](https://pypi.org/project/ngram-dynamics/) with Python 3.11 o
 python -m pip install ngram-dynamics
 ```
 
-To reproduce this release, pin `ngram-dynamics==0.2.0`. The [GitHub release](https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.0) includes the same wheel and source archive with SHA-256 checksums. Use a fresh environment if you have installed standalone copies of `usage_frequency` or `temporal_rank`.
+To reproduce this release, pin `ngram-dynamics==0.2.1`. The [GitHub release](https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1) includes the same wheel and source archive with SHA-256 checksums. Use a fresh environment if you have installed standalone copies of `usage_frequency` or `temporal_rank`.
 
 ## Replay the case offline
 
@@ -126,7 +126,7 @@ print(diagnose(report)["groups"][0]["leader_changes"])
 
 ## Cite
 
-Hu, Z. (2026). *Ngram Dynamics* (Version 0.2.0) [Computer software]. GitHub. https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.0
+Hu, Z. (2026). *Ngram Dynamics* (Version 0.2.1) [Computer software]. GitHub. https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1
 
 [Download BibTeX](https://github.com/Computational-social-science/ngram-dynamics/blob/main/CITATION.bib) · [Citation File Format](https://github.com/Computational-social-science/ngram-dynamics/blob/main/CITATION.cff)
 

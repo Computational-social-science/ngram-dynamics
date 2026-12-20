@@ -124,8 +124,13 @@ def decode(blob, labels, first=1800, last=2022, *, exact=False):
     return result
 
 
-def validate_batch(blob, labels, first, last, control, sentinel):
+def validate_batch(blob, labels, first, last, control, sentinel, *, exact=True):
     values = decode(blob, labels, first, last, exact=True)
+    if not exact:
+        # Early manifests checked their controls in the same float encoding
+        # they used for the annual ledger.
+        values = {label: [float(v) if isinstance(v, Decimal) else v for v in seq]
+                  for label, seq in values.items()}
     check(control in values and any(values[control]), "Missing or flat positive control")
     check(sentinel is None or values[control] == sentinel, "Control changed between batches. Use one fresh snapshot.")
     return values
@@ -175,13 +180,10 @@ def render(config, payloads):
     for (uri, labels), (rec, blob) in zip(batches, payloads, strict=True):
         check(uri == rec["url"] and digest(blob) == rec["sha256"], "URL or response digest mismatch")
         check_request(rec)
-        values = validate_batch(blob, labels, first, last, control, sentinel)
+        values = validate_batch(blob, labels, first, last, control, sentinel, exact=exact)
         sentinel = values[control]
         for label in labels:
-            seq = values.get(label)
-            lookup[label] = (
-                [float(v) if isinstance(v, Decimal) else v for v in seq] if seq is not None and not exact else seq
-            )
+            lookup[label] = values.get(label)
             refs[label] = rec["sha256"]
     annual = io.StringIO()
     writer = csv.writer(annual, lineterminator="\n")
@@ -217,24 +219,38 @@ def render(config, payloads):
 def verify(directory):
     """Offline replay. No network or cache is required after a run has been exported."""
     directory = Path(directory)
-    meta = json.loads((directory/"manifest.json").read_bytes(), object_pairs_hook=_unique_object)
-    check(meta["schema"] == "usage-frequency/viewer/1" and meta["version"] in ("1.0.0", "1.0.1", VERSION),
+    meta = json.loads((directory/"manifest.json").read_bytes(), object_pairs_hook=_unique_object,
+                      parse_constant=_reject_constant)
+    check(isinstance(meta, dict) and meta.get("schema") == "usage-frequency/viewer/1"
+          and meta.get("version") in ("1.0.0", "1.0.1", VERSION),
           "Unknown schema or operator release")
-    check(meta["config"].get("fraction_encoding") == ("decimal" if meta["version"] == VERSION else None),
+    config = meta.get("config")
+    check(isinstance(config, dict) and isinstance(config.get("terms"), list)
+          and isinstance(config.get("families"), list)
+          and {"start_year", "end_year", "corpus", "control", "batch_size", "smoothing", "units"} <= config.keys(),
+          "Invalid Viewer configuration")
+    check(config.get("fraction_encoding") == ("decimal" if meta["version"] == VERSION else None),
           "Frequency encoding does not match the operator release")
+    checksums = meta.get("sha256")
+    check(isinstance(checksums, dict) and {"annual.csv", "series.csv", "requests.jsonl"} <= checksums.keys(),
+          "Missing Viewer checksums")
     log = (directory/"requests.jsonl").read_bytes()
-    check(digest(log) == meta["sha256"]["requests.jsonl"], "Request ledger changed")
+    check(digest(log) == checksums["requests.jsonl"], "Request ledger changed")
     def payloads():
         for line in log.splitlines():
-            record = json.loads(line, object_pairs_hook=_unique_object)
+            record = json.loads(line, object_pairs_hook=_unique_object, parse_constant=_reject_constant)
+            check(isinstance(record, dict) and "url" in record and isinstance(record.get("sha256"), str),
+                  "Invalid request metadata")
             key = record["sha256"]
             check(re.fullmatch("[a-f0-9]{64}", key), "Invalid blob ID")
             yield record, (directory/"raw"/(key+".json")).read_bytes()
-    files, counts = render(meta["config"], payloads())
+    files, counts = render(config, payloads())
     for name, data in files.items():
-        check((directory/name).read_bytes() == data and digest(data) == meta["sha256"][name],
+        check((directory/name).read_bytes() == data and digest(data) == checksums[name],
               f"Reconstruction failed for {name}")
-    check(counts == meta["counts"], "Manifest totals differ")
+    # JSON true and 1.0 compare equal to 1 in Python, but neither is an integer count.
+    check(counts == meta.get("counts") and all(type(n) is int for n in meta["counts"].values()),
+          "Manifest totals differ")
     return counts
 
 

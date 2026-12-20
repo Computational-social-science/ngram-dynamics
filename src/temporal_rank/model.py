@@ -4,15 +4,17 @@ The empirical rank measures and the model diagnostics are separate. The
 paper's asymptotic formulas do not identify a real mechanism in a small list.
 """
 
+from decimal import Context, Decimal, localcontext
 from fractions import Fraction
 import math
+import sys
 
 
 DOI = "10.1038/s41467-022-29256-x"
 
 
 def _finite_unit(value, name):
-    if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 1:
+    if type(value) not in (int, float) or not 0 <= value <= 1:
         raise ValueError(f"{name} must be a finite number in [0, 1]")
 
 
@@ -36,9 +38,39 @@ def _long_run_turnover(p, tau, nu):
     return (nu/(n+p*u))*(n+u)
 
 
+def _integer_product(value, count):
+    # Python converts an integer to float before ordinary multiplication.
+    # An oversized count can still give a representable product.
+    try:
+        return value*count
+    except OverflowError:
+        return float(Fraction(value)*count)
+
+
 def _turnover(p, tau, nu, lag):
+    try:
+        return _turnover_float(p, tau, nu, lag)
+    except OverflowError:
+        # Work with exact exposures before converting the survival factor.
+        # This also avoids multiplying underflowed growth by an immense lag.
+        replacement = Fraction(nu)*lag
+        movement = Fraction(tau)*lag
+        decay = replacement + Fraction(p)*movement
+        if not decay:
+            return 1.0, 0.0
+        try:
+            gain = -math.expm1(-float(decay))
+        except OverflowError:
+            gain = 1.0
+        growth = replacement + (1+replacement)*Fraction(1-p)*movement/decay*Fraction(gain)
+        return float(1+growth), float(growth/lag)
+
+
+def _turnover_float(p, tau, nu, lag):
     # Keep the S38 growth rate separately so it survives rounding of o_t to 1.
     decay = (nu+p*tau)*lag
+    if not math.isfinite(decay):
+        raise OverflowError("turnover exposure exceeds float range")
     average_survival = -math.expm1(-decay)/decay if decay else 1.0
     arrival_rate = (1-p)*tau*average_survival
     mean_rate = nu + (1+nu*lag)*arrival_rate
@@ -219,7 +251,10 @@ def subsample(fit,k,*,intervals=1):
     def effective(probability):
         if k == 1 or probability in (0, 1):
             return probability
-        return -math.expm1(k*math.log1p(-probability))
+        try:
+            return -math.expm1(_integer_product(math.log1p(-probability), k))
+        except OverflowError:
+            return 1.0
 
     p, c = fit["p"], fit["c"]
     try:
@@ -242,15 +277,9 @@ def _survival_exponent(n, nu, lag):
         return -math.inf
     correction = -math.log1p(-hazard)/hazard if hazard else 1.0
     try:
-        exposure = nu*lag
+        return -_integer_product(nu, lag)*correction
     except OverflowError:
-        # Scale an integer larger than float's range before conversion.
-        shift = lag.bit_length()-53
-        try:
-            exposure = math.ldexp(nu*(lag >> shift), shift)
-        except OverflowError:
-            return -math.inf
-    return -exposure*correction
+        return -math.inf
 
 
 def finite_transition(n,tau,nu,*,lag=1):
@@ -266,10 +295,21 @@ def finite_transition(n,tau,nu,*,lag=1):
     _finite_unit(tau,"tau")
     _finite_unit(nu,"nu")
     survival = math.exp(_survival_exponent(n, nu, lag))
-    identity = [[float(i == j) for j in range(n)] for i in range(n)]
     if lag == 0 or tau == 0 or n == 1 or survival == 0:
-        return [[survival*v for v in row] for row in identity]
+        return [[survival if i == j else 0.0 for j in range(n)] for i in range(n)]
 
+    if tau/(n*n) < sys.float_info.min:
+        # Keep one-step off-diagonal terms before rounding the powered matrix.
+        # A subnormal step can accumulate substantial motion over a long lag.
+        with localcontext(Context(prec=50)):
+            powered = _movement_power(n, Decimal(tau), lag, sum)
+            weight = Decimal(survival)
+            return [[float(weight*v) for v in row] for row in powered]
+    powered = _movement_power(n, tau, lag, math.fsum)
+    return [[survival*v for v in row] for row in powered]
+
+
+def _movement_power(n, tau, lag, row_sum):
     base = []
     for r in range(1,n+1):
         row = [tau/(n*n)]*n
@@ -284,12 +324,12 @@ def finite_transition(n,tau,nu,*,lag=1):
         columns = list(zip(*b))
         result = []
         for row in a:
-            values = [math.fsum(x*y for x,y in zip(row,col)) for col in columns]
-            total = math.fsum(values)
+            values = [row_sum(x*y for x,y in zip(row,col)) for col in columns]
+            total = row_sum(values)
             result.append([v/total for v in values])
         return result
 
-    powered = identity
+    powered = [[type(tau)(i == j) for j in range(n)] for i in range(n)]
     steps = n*lag
     while steps:
         if steps % 2:
@@ -297,4 +337,4 @@ def finite_transition(n,tau,nu,*,lag=1):
         steps //= 2
         if steps:
             base = multiply(base,base)
-    return [[survival*v for v in row] for row in powered]
+    return powered

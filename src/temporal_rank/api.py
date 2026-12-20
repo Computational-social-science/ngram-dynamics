@@ -1,11 +1,12 @@
 """Validate annual inputs and report pairwise state estimates and rank evidence."""
 
 from collections import defaultdict
-from decimal import Context, localcontext
+from decimal import localcontext
 from itertools import combinations
 import math
+import sys
 
-from .area import integrate
+from .area import _FREQUENCY_CONTEXT, _integrate_decimal
 from .dynamics import analyze as _analyze
 from .inputs import panel, pair_state
 from .measures import from_group
@@ -37,11 +38,14 @@ def _estimate(core, group, variants, series, exact_series, years):
     exact_pairs = list(zip(exact_lhs, exact_rhs, strict=True))
     observations = [pair_state(a, b) for a, b in exact_pairs]
     response = core.log_ratio(lhs, rhs)
-    for i, ((a, b), status) in enumerate(zip(exact_pairs, observations, strict=True)):
-        if status == "positive_unequal" and response[i] == 0:
-            # The two raw values rounded to the same float. Preserve their
-            # small relative difference when the log ratio can represent it.
-            with localcontext(Context(prec=34)):
+    # For well-separated values retain the existing numerical fit. A relative
+    # gap below sqrt(epsilon) can lose over half the significant bits in a
+    # difference of rounded levels. Adjacent subnormal levels need an ulp floor.
+    relative_gap = math.sqrt(sys.float_info.epsilon)
+    with localcontext(_FREQUENCY_CONTEXT):
+        for i, ((a, b), status) in enumerate(zip(exact_pairs, observations, strict=True)):
+            if status == "positive_unequal" and math.isclose(
+                    lhs[i], rhs[i], rel_tol=relative_gap, abs_tol=math.ulp(0.)):
                 response[i] = math.log1p(float((a-b)/b))
     result, fit_status = core.fit(response)
     trajectory = []
@@ -84,7 +88,7 @@ def _estimate(core, group, variants, series, exact_series, years):
     endpoint = trajectory[-1]
     return dict(group=group, first=first, second=second, fit_status=fit_status,
                 supported_years=sum(o.startswith("positive") for o in observations),
-                years=trajectory, endpoint=dict(endpoint), area=integrate(years, lhs, rhs))
+                years=trajectory, endpoint=dict(endpoint), area=_integrate_decimal(years, exact_lhs, exact_rhs))
 
 
 def _without_cycles(rows):
@@ -124,7 +128,7 @@ def fit_trend(records, *, endpoint, start_year=None, alpha=0.05):
     """
     from . import core
 
-    if type(alpha) not in (int, float) or not math.isfinite(alpha) or not 0 < alpha < 1:
+    if type(alpha) not in (int, float) or not 0 < alpha < 1:
         raise ValueError("alpha must be a finite number between zero and one")
     years, groups = panel(records, start_year, endpoint)
     results = []

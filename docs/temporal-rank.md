@@ -5,7 +5,7 @@ Temporal Rank Dynamics (TRD) analyzes annual variant frequencies. It reports yea
 ## Install and run
 
 ```powershell
-python -m pip install ngram-dynamics==0.2.0
+python -m pip install ngram-dynamics==0.2.1
 trd --version
 trd examples/variants.csv --endpoint 2004 --lags 1 2 --diagnostics
 ```
@@ -63,6 +63,8 @@ The `--log-floor` option exports half the smallest positive in-window fraction a
 
 A verified Viewer run uses all its primary family channels and individual term queries in the selected years, even when displaying just one family. The alternate bracket channel is excluded. A raw CSV must contain one source. The minimum pertains to the available observations. A new source or time window requires a new calibration.
 
+When `--viewer-family` and `--log-floor` are used together, one verification supplies both calculations with the same in-memory snapshot. Separate calls to `analyze_viewer` and `calibrate_viewer` verify the files again.
+
 ```python
 from decimal import Decimal
 from temporal_rank.floor import FloorScope, calibrate_floor
@@ -79,7 +81,7 @@ The example uses a synthetic minimum of 10⁻¹². Supply the actual annual valu
 
 ## Optional trend method
 
-Install the optional dependencies with `python -m pip install "ngram-dynamics[trend]==0.2.0"` and select `--method trend`. This fits a local linear trend to jointly positive log ratios. It uses exact diffuse initialization, pointwise 95% smoothed-level intervals and a separate [Benjamini–Yekutieli](https://doi.org/10.1214/aos/1013699998) screen at the endpoint. Inference depends on the model, fitted variances and co-positive observations. Nonrandom zeros, sparse support and unknown sampling error limit interpretation. The interval estimates a latent level. It cannot date a historical crossing exactly. The cited method is [Bigler and Bugmann (2018), equations 5–8](https://www.nature.com/articles/s41598-018-27893-1).
+Install the optional dependencies with `python -m pip install "ngram-dynamics[trend]==0.2.1"` and select `--method trend`. This fits a local linear trend to jointly positive log ratios. It uses exact diffuse initialization, pointwise 95% smoothed-level intervals and a separate [Benjamini–Yekutieli](https://doi.org/10.1214/aos/1013699998) screen at the endpoint. Inference depends on the model, fitted variances and co-positive observations. Nonrandom zeros, sparse support and unknown sampling error limit interpretation. The interval estimates a latent level. It cannot date a historical crossing exactly. The cited method is [Bigler and Bugmann (2018), equations 5–8](https://www.nature.com/articles/s41598-018-27893-1).
 
 ## Related calculations
 
@@ -88,6 +90,8 @@ The observed direction in a trend report uses the original decimal values. The a
 For a visible list of 50 items, a top fraction of 0.58 selects 29 ranks. Measurements, fitted-model diagnostics and simulations all apply the floor to the same decimal product.
 
 `temporal_rank.integrate` computes trapezoidal areas from aligned annual fractions. Zeros are observations. Missing endpoints break integration. Linear interpolation separates positive and negative areas at a crossing. This area does not affect the default rank ordering.
+
+In a trend report the area calculation takes differences of the original decimal levels before conversion to floating point. For example, constant levels of 0.100000000000000001 and 0.1 over one year give a net area of 1e-18. For much smaller differences an exported magnitude can still round to zero. Use `signal_status` and `leader_intervals` to distinguish this case from equal inputs.
 
 The package also exposes empirical measures and optional model calculations. The paper's generative model relates flux and turnover growth to displacement and replacement. In a closed list, p = 1, entry and growth are zero, so those two summaries alone do not identify displacement rate. These model calculations are separate from the observed ranks.
 

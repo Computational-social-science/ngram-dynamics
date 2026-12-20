@@ -1,6 +1,10 @@
 """Integrate differences on common observed adjacent annual intervals."""
 
-from math import fsum, isfinite
+from decimal import Context, MIN_EMIN, localcontext
+from math import fsum
+
+
+_FREQUENCY_CONTEXT = Context(prec=34, Emin=MIN_EMIN)
 
 
 def integrate(years, first, second):
@@ -14,10 +18,23 @@ def integrate(years, first, second):
             or any(type(year) is not int for year in years)
             or any(b - a != 1 for a, b in zip(years, years[1:]))):
         raise ValueError("Expected a nonempty consecutive annual calendar and aligned fractions")
-    if any(v is not None and (type(v) not in (int, float) or not isfinite(v) or not 0 <= v <= 1)
+    if any(v is not None and (type(v) not in (int, float) or not 0 <= v <= 1)
            for series in (first, second) for v in series):
         raise ValueError("Expected observed fractions in [0, 1] or None for missing")
 
+    return _integrate(years, first, second, fsum)
+
+
+def _integrate_decimal(years, first, second):
+    """Retain decimal differences for directions, crossings and areas."""
+    # The panel supplies a validated, aligned calendar and Decimal levels.
+    # A bounded precision context avoids aligning arbitrary exponent scales
+    # exactly while preserving useful precision in small differences.
+    with localcontext(_FREQUENCY_CONTEXT):
+        return _integrate(years, first, second, sum)
+
+
+def _integrate(years, first, second, add):
     leaders = []
     coverage, first_areas, second_areas, positive, negative = [], [], [], [], []
     all_zero = True
@@ -32,13 +49,14 @@ def integrate(years, first, second):
             positive.append(twice_area)
         elif leader == "second":
             negative.append(twice_area)
+        duration_years = duration if type(duration) is int else float(duration)
         if leaders and leaders[-1]["leader"] == leader and leaders[-1]["end_year"] == start:
             leaders[-1]["end_year"] = end
-            leaders[-1]["duration_years"] += duration
+            leaders[-1]["duration_years"] += duration_years
             twice_magnitudes[-1].append(twice_area)
         else:
             leaders.append(dict(leader=leader, start_year=start, end_year=end,
-                                duration_years=duration))
+                                duration_years=duration_years))
             twice_magnitudes.append([twice_area])
 
     for i, (start, end) in enumerate(zip(years, years[1:])):
@@ -57,7 +75,7 @@ def integrate(years, first, second):
         if (d0 > 0 > d1) or (d0 < 0 < d1):
             left_fraction = abs(d0)/(abs(d0)+abs(d1))
             right_fraction = abs(d1)/(abs(d0)+abs(d1))
-            crossing = start + left_fraction
+            crossing = start + float(left_fraction)
             add_leader(start, crossing, d0, 0, left_fraction)
             add_leader(crossing, end, 0, d1, right_fraction)
         else:
@@ -67,12 +85,13 @@ def integrate(years, first, second):
     observed = sum(a is not None and b is not None for a, b in zip(first, second, strict=True))
     if duration:
         # Sum twice the areas before halving so adjacent subnormal halves can accumulate.
-        pos, neg = fsum(positive), fsum(negative)
+        pos, neg = add(positive), add(negative)
         signal = "all_zero" if all_zero else "different" if any_difference else "equal"
-        areas = dict(first_auc=fsum(first_areas)/2, second_auc=fsum(second_areas)/2,
-                     net=(pos-neg)/2, gross=(pos+neg)/2, positive_magnitude=pos/2, negative_magnitude=neg/2)
+        areas = dict(first_auc=float(add(first_areas)/2), second_auc=float(add(second_areas)/2),
+                     net=float((pos-neg)/2), gross=float((pos+neg)/2),
+                     positive_magnitude=float(pos/2), negative_magnitude=float(neg/2))
         for leader, magnitudes in zip(leaders, twice_magnitudes, strict=True):
-            leader["magnitude"] = fsum(magnitudes)/2
+            leader["magnitude"] = float(add(magnitudes)/2)
     else:
         signal = None
         areas = dict.fromkeys(("first_auc", "second_auc", "net", "gross",

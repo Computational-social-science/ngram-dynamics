@@ -177,3 +177,97 @@ def test_cli_from_unrelated_directory(tmp_path):
     corrupt = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True)
     assert corrupt.returncode == 2
     assert "Incomplete or overlong CSV row" in corrupt.stderr
+
+
+@pytest.mark.parametrize(("first", "second", "direction"), [
+    ("0.100000000000000001", "0.100000000000000000", "first"),
+    ("0.100000000000000000", "0.100000000000000001", "second"),
+])
+def test_trend_area_preserves_decimal_direction(first, second, direction):
+    pairs = [(first, second)] * 2
+    area = _area_for_decimal_pairs(pairs)
+    assert area["signal_status"] == "different"
+    assert area["gross"] == pytest.approx(1e-18, abs=0, rel=1e-14)
+    assert area["net"] == pytest.approx(1e-18 if direction == "first" else -1e-18, abs=0, rel=1e-14)
+    interval, = area["leader_intervals"]
+    assert interval["leader"] == direction
+    assert interval["magnitude"] == pytest.approx(1e-18, abs=0, rel=1e-14)
+
+
+def _area_for_decimal_pairs(pairs):
+    from decimal import Inexact, localcontext
+
+    data = [
+        dict(group="g", year=year, variant=form, frequency=value)
+        for year, pair in enumerate(pairs, 2000)
+        for form, value in zip(("a", "b"), pair, strict=True)
+    ]
+    with localcontext() as context:
+        # Caller context settings must not change the direction or crossing.
+        context.prec = 4
+        context.traps[Inexact] = True
+        report = fit_trend(data, endpoint=1999 + len(pairs))
+    return json.loads(json.dumps(report, allow_nan=False))["pairs"][0]["area"]
+
+
+@pytest.mark.parametrize("swap", [False, True])
+def test_trend_area_preserves_crossing_below_float_difference_resolution(swap):
+    # Both raw levels are representable as floats. Their differences are
+    # smaller than the smallest float. The first difference is one third
+    # of the magnitude of the second difference, so the crossing is at .25.
+    base = "0.1"
+    first = base + "0"*359 + "1"
+    second = base + "0"*359 + "3"
+    pairs = [(first, base), (base, second)]
+    area = _area_for_decimal_pairs([p[::-1] for p in pairs] if swap else pairs)
+    assert area["signal_status"] == "different"
+    assert area["gross"] == area["net"] == 0
+    early, late = area["leader_intervals"]
+    assert early["leader"] == ("second" if swap else "first")
+    assert late["leader"] == ("first" if swap else "second")
+    assert early["end_year"] == late["start_year"] == 2000.25
+    assert early["duration_years"] == .25
+    assert late["duration_years"] == .75
+
+
+def test_trend_area_measures_both_sides_of_a_small_crossing():
+    area = _area_for_decimal_pairs([
+        ("0.100000000000000001", "0.1"),
+        ("0.1", "0.100000000000000003"),
+    ])
+    assert area["positive_magnitude"] == pytest.approx(1.25e-19, abs=0, rel=1e-14)
+    assert area["negative_magnitude"] == pytest.approx(1.125e-18, abs=0, rel=1e-14)
+    assert area["net"] == pytest.approx(-1e-18, abs=0, rel=1e-14)
+    assert area["gross"] == pytest.approx(1.25e-18, abs=0, rel=1e-14)
+    earlier, later = area["leader_intervals"]
+    assert earlier["end_year"] == later["start_year"] == 2000.25
+
+
+def test_trend_passes_the_decimal_near_ratio_to_the_fitted_model(monkeypatch):
+    delta = 6e-17
+    pair = [("0.50000000000000006", "0.5")]
+    original_fit = core.fit
+
+    def check_response(response):
+        assert response[0] == pytest.approx(log1p(delta/.5), rel=1e-14, abs=0)
+        return original_fit(response)
+
+    monkeypatch.setattr(core, "fit", check_response)
+    _area_for_decimal_pairs(pair)
+
+
+def test_trend_rejects_integer_alpha_that_cannot_be_a_probability():
+    with pytest.raises(ValueError, match="alpha"):
+        fit_trend(planted(), endpoint=2029, alpha=10**400)
+
+
+def test_trend_preserves_well_separated_model_inputs(monkeypatch):
+    original_fit = core.fit
+    reference = core.log_ratio([.3, .2], [.2, .3])
+
+    def check_response(response):
+        assert list(response) == list(reference)
+        return original_fit(response)
+
+    monkeypatch.setattr(core, "fit", check_response)
+    _area_for_decimal_pairs([(".3", ".2"), (".2", ".3")])
