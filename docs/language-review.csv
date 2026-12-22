@@ -1,0 +1,9 @@
+language,corpus,first,second,review_question,reader_a,reader_b,adjudication,evidence_reference
+en,en-US,toward,towards,Same grammatical use and regional sampling frame?,pending,pending,pending,
+fr,fr,clé,clef,Same sense and treatment of accents?,pending,pending,pending,
+de,de,Straße,Strasse,Separate regional orthography and proper names?,pending,pending,pending,
+es,es,solo,sólo,Restrict both to the same adverbial sense?,pending,pending,pending,
+it,it,computer,calcolatore,Exclude people and non-computing devices?,pending,pending,pending,
+ru,ru,компьютер,ЭВМ,Control for technical register and case inflection?,pending,pending,pending,
+zh,zh,电脑,计算机,Check script variants and segmentation before comparing senses?,pending,pending,pending,
+he,iw,טלוויזיה,טלויזיה,Same word boundaries and vocalization policy?,pending,pending,pending,

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased · 0.3.0.dev1
+
+- Compare verified English editions using a held-out time window. Record versioned query labels.
+- Add simultaneous rank sets and first-change year sets for declared multinomial counts.
+- Add a multilingual review checklist and offline checks.
+
+## 0.3.0.dev0 · Local preview
+
+- Add optional annual order, unique leader, membership, pair distances and perturbation bounds.
+- Allow selected pairs or no pairs and verified Viewer term groups alongside the family route.
+- Add opt-in language profiles, offline replay of earlier archives and installed-package guide checks.
+- Preserve default strict reports and the original trend hypothesis family.
+
 ## 0.2.1 — 2026-12-20
 
 - Restore offline verification of Viewer 1.0.0 and 1.0.1 archives whose positive controls agreed at the original floating-point precision. New captures retain decimal control checks. Reject malformed query lists, totals and request metadata.

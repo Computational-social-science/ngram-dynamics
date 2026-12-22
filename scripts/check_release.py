@@ -19,14 +19,17 @@ assert project["license"] == "MIT"
 readme = (root / "README.md").read_text(encoding="utf-8")
 cff = (root / "CITATION.cff").read_text(encoding="utf-8")
 bib = (root / "CITATION.bib").read_text(encoding="utf-8")
-assert f'version: "{v}"' in cff and f"version   = {{{v}}}" in bib
-assert all(f"/releases/tag/v{v}" in text for text in (readme, cff, bib))
+# During development the citation and public installation examples still
+# identify the released distribution. A release must match its own version.
+published = "0.2.1" if v == "0.3.0.dev1" else v
+assert f'version: "{published}"' in cff and f"version   = {{{published}}}" in bib
+assert all(f"/releases/tag/v{published}" in text for text in (readme, cff, bib))
 assert "family-names: Hu" in cff and "given-names: Zhiwen" in cff
 assert "Hu, Zhiwen" in bib
 for manual in ("usage-frequency.md", "temporal-rank.md"):
     pins = re.findall(r"ngram-dynamics(?:\[trend\])?==([0-9.]+)", (root / "docs" / manual).read_text(encoding="utf-8"))
-    assert pins and set(pins) == {v}, (manual, pins)
-assert f"/releases/tag/v{v}" in (root / "docs/index.html").read_text(encoding="utf-8")
+    assert pins and set(pins) == {published}, (manual, pins)
+assert f"/releases/tag/v{published}" in (root / "docs/index.html").read_text(encoding="utf-8")
 for path in re.findall(r"/blob/main/([^#)]+)", readme):
     assert (root / path).is_file(), path
 

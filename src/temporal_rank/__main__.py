@@ -22,12 +22,21 @@ def main(argv=None):
     parser.add_argument("--version", action="version",
                         version=f"{OPERATOR_NAME} ({OPERATOR_ABBREVIATION}) {__version__}")
     parser.add_argument("input", type=Path, help="Annual frequency CSV or, with --viewer-family, a Viewer run directory")
-    parser.add_argument("--viewer-family", help="One x+y family in an exported usage-frequency Viewer run (dynamics)")
+    viewer = parser.add_mutually_exclusive_group()
+    viewer.add_argument("--viewer-terms", nargs="+", help="Declared literal terms from a verified Viewer archive")
+    viewer.add_argument("--viewer-family", help="One x+y family in an exported usage-frequency Viewer run (dynamics)")
     parser.add_argument("--method", choices=("dynamics", "trend"), default="dynamics",
                         help="Observed rank dynamics (default) or a fitted local linear trend")
     parser.add_argument("--endpoint", type=int, required=True, help="Inclusive end of the annual calendar")
     parser.add_argument("--start-year", type=int, help="Inclusive start of the annual calendar")
     parser.add_argument("--top-k", type=int, help="Show the top k ranks of each complete list (dynamics)")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--no-pairs", action="store_true", help="Skip pair trajectories")
+    scope.add_argument("--pair", action="append", nargs=3, metavar=("GROUP", "FIRST", "SECOND"),
+                       help="Compute just this oriented pair (repeatable)")
+    parser.add_argument("--rank-evidence", action="store_true",
+                        help="Report separate order, leader, membership and log-ratio evidence")
+    parser.add_argument("--relative-error", help="Independent relative perturbation in [0,1), implies --rank-evidence")
     parser.add_argument("--lags", nargs="+", type=int, help="Lags in sampling steps (dynamics, default 1)")
     parser.add_argument("--stride", type=int, help="Fixed year spacing (dynamics, default 1)")
     parser.add_argument("--c", help="Top fraction for success and inertia (dynamics, default 0.5)")
@@ -39,6 +48,7 @@ def main(argv=None):
     parser.add_argument("--corpus", help="Single source corpus identifier for CSV input with --log-floor")
     parser.add_argument("--alpha", type=float, help="BY false discovery rate for trend (default 0.05)")
     args = parser.parse_args(argv)
+    use_viewer = args.viewer_family is not None or args.viewer_terms is not None
     try:
         if args.method == "dynamics" and args.alpha is not None:
             raise ValueError("--alpha requires --method trend")
@@ -51,21 +61,26 @@ def main(argv=None):
                 raise ValueError("--compare-zeros requires --method dynamics")
             if args.log_floor:
                 raise ValueError("--log-floor requires --method dynamics")
+            if args.pair or args.no_pairs or args.rank_evidence or args.relative_error is not None or args.viewer_terms:
+                raise ValueError("Pair, rank evidence and Viewer term options require --method dynamics")
             if args.viewer_family is not None:
                 raise ValueError("--viewer-family requires --method dynamics")
-        if args.corpus is not None and (not args.log_floor or args.viewer_family is not None):
+        if args.corpus is not None and (not args.log_floor or use_viewer):
             raise ValueError("--corpus requires CSV input with --log-floor")
-        if args.log_floor and args.viewer_family is None and (args.corpus is None or not args.corpus.strip()):
+        if args.log_floor and not use_viewer and (args.corpus is None or not args.corpus.strip()):
             raise ValueError("CSV input with --log-floor requires a single source --corpus")
 
         window = dict(endpoint=args.endpoint, start_year=args.start_year)
-        dynamics = dict(top_k=args.top_k, lags=(1,) if args.lags is None else args.lags,
+        dynamics = dict(pairs="none" if args.no_pairs else (args.pair or "all"),
+                        rank_evidence=args.rank_evidence, relative_error=args.relative_error, top_k=args.top_k,
+                        lags=(1,) if args.lags is None else args.lags,
                         stride=1 if args.stride is None else args.stride, c=.5 if args.c is None else args.c)
-        if args.viewer_family is not None:
+        if use_viewer:
             from .viewer import _analyze_viewer, _verify
 
             viewer_snapshot = _verify(args.input)
-            report = _analyze_viewer(viewer_snapshot, family=args.viewer_family, **window, **dynamics)
+            report = _analyze_viewer(viewer_snapshot, family=args.viewer_family, terms=args.viewer_terms,
+                                     **window, **dynamics)
         else:
             if args.log_floor:
                 data = args.input.read_bytes()
@@ -91,7 +106,7 @@ def main(argv=None):
             from .floor import FloorScope, _calibrate_viewer, calibrate_report
 
             calendar = dict(start_year=report["start_year"], endpoint=report["endpoint"])
-            if args.viewer_family is not None:
+            if use_viewer:
                 provenance = report["viewer_source"]
                 scope = FloorScope(provenance["corpus"], provenance["manifest_sha256"], **calendar)
                 calibration = _calibrate_viewer(viewer_snapshot, scope=scope)

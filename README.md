@@ -1,5 +1,9 @@
 # Ngram Dynamics
 
+**Development build 0.3.0.dev1** · [Edition comparisons and simultaneous rank sets](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/uncertainty.md) · [Rank evidence, language profiles and offline examples](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/rank-evidence.md). The installation examples below target the published 0.2.1 release.
+
+[English](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/i18n/README.en.md) · [简体中文](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/i18n/README.zh-CN.md) · [Français](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/i18n/README.fr.md) · [Deutsch](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/i18n/README.de.md) · [Español](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/i18n/README.es.md) · [Italiano](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/i18n/README.it.md) · [Русский](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/i18n/README.ru.md) · [עברית](https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/i18n/README.he.md)
+
 [![PyPI](https://img.shields.io/pypi/v/ngram-dynamics.svg)](https://pypi.org/project/ngram-dynamics/)
 
 [![Tests](https://github.com/Computational-social-science/ngram-dynamics/actions/workflows/ci.yml/badge.svg)](https://github.com/Computational-social-science/ngram-dynamics/actions/workflows/ci.yml)

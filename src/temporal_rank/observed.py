@@ -124,7 +124,7 @@ def compare_zeros(report):
     variants to be present and distinct before any top-k truncation. Full-menu
     change counts compare the visible orders. Counts use consecutive calendar
     years and never bridge unresolved rows, regardless of the primary stride.
-    Pair totals sum across all pairs in a group, in pair-years and pair-transitions.
+    Pair totals sum across requested pairs in a group, in pair-years and pair-transitions.
     The earliest year attaining a minimum positive fraction is reported.
     """
     if report.get("method") != "dynamics":
@@ -133,6 +133,7 @@ def compare_zeros(report):
     for pair in report["pairs"]:
         pairs_by_group[pair["group"]].append(pair)
     return dict(
+        **({"pair_scope": report["pair_scope"]} if "pair_scope" in report else {}),
         start_year=report["start_year"], endpoint=report["endpoint"], top_k=report["top_k"],
         groups=[_group(group, pairs_by_group[group["group"]]) for group in report["groups"]],
     )
