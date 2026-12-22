@@ -3,6 +3,7 @@
 from itertools import combinations
 
 from .inputs import panel, pair_state
+from .evidence import error_budget, group_evidence, pair_evidence
 
 
 SOURCE = {
@@ -109,7 +110,32 @@ def _group(name, series, years, top_k):
                 years=observations, transitions=transitions, position_changes=occupants)
 
 
-def analyze(records, *, endpoint, start_year=None, top_k=None):
+def _pair_plan(pairs, groups):
+    if isinstance(pairs, str):
+        if pairs == "all":
+            return None
+        if pairs == "none":
+            return {}
+        raise ValueError("pairs must be 'all', 'none' or a sequence of triples")
+    if not isinstance(pairs, (tuple, list)) or not pairs:
+        raise ValueError("Expected a nonempty list of (group, first, second) triples")
+    plan, seen = {}, set()
+    for item in pairs:
+        if not isinstance(item, (list, tuple)) or len(item) != 3 or not all(isinstance(x, str) for x in item):
+            raise ValueError("Expected (group, first, second) triples")
+        name, a, b = item
+        key = name, frozenset((a, b))
+        if name not in groups or a not in groups[name] or b not in groups[name] or a == b:
+            raise ValueError(f"Unknown group, variant or self-pair: {item!r}")
+        if key in seen:
+            raise ValueError(f"Duplicate pair: {item!r}")
+        seen.add(key)
+        plan.setdefault(name, []).append((a, b))
+    return plan
+
+
+def analyze(records, *, endpoint, start_year=None, top_k=None, pairs="all",
+            rank_evidence=False, relative_error=None):
     """Compare observed ranks on a calendar, with no fitted states or gap bridging.
 
     For each group the supplied in-window variants define its panel. Omitted
@@ -120,10 +146,31 @@ def analyze(records, *, endpoint, start_year=None, top_k=None):
     if top_k is not None and (type(top_k) is not int or top_k < 1):
         raise ValueError("top_k must be a positive integer")
     years, groups = panel(records, start_year, endpoint)
-    lists, pairs = [], []
+    if type(rank_evidence) is not bool:
+        raise ValueError("rank_evidence must be bool")
+    delta = error_budget(relative_error)
+    evidence = rank_evidence or delta is not None
+    plan = _pair_plan(pairs, groups)
+    lists, comparisons = [], []
     for group, series in groups.items():
-        lists.append(_group(group, series, years, top_k))
-        for first, second in combinations(series, 2):
-            pairs.append(_pair(group, first, second, years, series[first], series[second]))
-    return dict(method="dynamics", source=SOURCE.copy(), start_year=years.start, endpoint=years.stop-1,
-                top_k=top_k, fraction_encoding="decimal_string", groups=lists, pairs=pairs)
+        item = _group(group, series, years, top_k)
+        lists.append(item)
+        if evidence:
+            item["rank_evidence"] = group_evidence(years, series, item["N0"], delta)
+        choices = combinations(series, 2) if plan is None else plan.get(group, ())
+        for first, second in choices:
+            pair = _pair(group, first, second, years, series[first], series[second])
+            if evidence:
+                pair["rank_evidence"] = pair_evidence(pair, series[first], series[second], delta)
+            comparisons.append(pair)
+    result = dict(method="dynamics", source=SOURCE.copy(), start_year=years.start, endpoint=years.stop-1,
+                  top_k=top_k, fraction_encoding="decimal_string", groups=lists, pairs=comparisons)
+    if plan is not None:
+        result["pair_scope"] = "selected" if plan else "none"
+    if evidence:
+        result["evidence_scope"] = dict(
+            calendar="annual", gap_bridging=False, log_ratio="ln(first/second)",
+            relative_error=str(delta) if delta is not None else None,
+            perturbation="independent relative bounds, original unique-leader support, strict winners only"
+                         if delta is not None else None)
+    return result

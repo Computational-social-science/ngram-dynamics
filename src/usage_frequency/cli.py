@@ -26,7 +26,13 @@ def acquire(args):
                     (families if field == "family_id" else terms).append(r[field])
             else:
                 terms.extend(s.strip() for s in file if s.strip())
-    return fetch(args.output, terms=terms, families=families, corpus=args.corpus,
+    from .profiles import language_profile
+
+    if not args.profile and (args.normalization or args.hyphens):
+        raise ValueError("--normalization and --hyphens require --profile")
+    profile = language_profile(args.corpus, normalization=args.normalization or "NFC",
+                               hyphens=args.hyphens or "literal") if args.profile else None
+    return fetch(args.output, terms=terms, families=families, corpus=args.corpus, profile=profile,
                  start_year=args.start_year, end_year=args.end_year, control=args.control,
                  cache=args.cache, offline=args.offline, refresh=args.refresh,
                  batch_size=args.batch_size, delay=args.delay, timeout=args.timeout, retries=args.retries)
@@ -47,6 +53,9 @@ def main(argv=None):
     sub.add_argument("--corpus", default="en")
     sub.add_argument("--start-year", type=int, default=1800)
     sub.add_argument("--end-year", type=int, default=2022)
+    sub.add_argument("--profile", action="store_true", help="Use the corpus language control and literal term rules")
+    sub.add_argument("--normalization", choices=("NFC", "none"), help="Unicode policy with --profile")
+    sub.add_argument("--hyphens", choices=("ascii", "literal"), help="Map U+2010/U+2011 explicitly with ascii")
     sub.add_argument("--control", help="Positive control, default the for English. Required in other languages.")
     sub.add_argument("--cache", type=Path, default=default_cache())
     mode = sub.add_mutually_exclusive_group()

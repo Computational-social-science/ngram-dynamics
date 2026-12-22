@@ -12,9 +12,16 @@ from .inputs import panel, pair_state
 from .measures import from_group
 
 
-def analyze(records, *, endpoint, start_year=None, top_k=None, c=.5, lags=(1,), stride=1):
-    """Compare observed ranks and compute the empirical SI measures by group."""
-    result = _analyze(records, endpoint=endpoint, start_year=start_year, top_k=top_k)
+def analyze(records, *, endpoint, start_year=None, top_k=None, c=.5, lags=(1,), stride=1,
+            pairs="all", rank_evidence=False, relative_error=None):
+    """Compare observed ranks and compute the empirical SI measures by group.
+
+    pairs accepts "all", "none", or oriented (group, first, second) triples.
+    rank_evidence adds annual full-order, unique-leader and set comparisons.
+    relative_error enables that report with deterministic perturbation bounds.
+    """
+    result = _analyze(records, endpoint=endpoint, start_year=start_year, top_k=top_k,
+                      pairs=pairs, rank_evidence=rank_evidence, relative_error=relative_error)
     lags = tuple(lags) if hasattr(lags, "__iter__") else lags
     for group in result["groups"]:
         group["measures"] = from_group(group, c=c, lags=lags, stride=stride)

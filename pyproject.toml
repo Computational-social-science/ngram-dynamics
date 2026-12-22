@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ngram-dynamics"
-version = "0.2.1"
+version = "0.3.0.dev1"
 description = "Verified annual n-gram retrieval and temporal rank dynamics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -18,10 +18,12 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+inference = ["scipy>=1.11"]
 trend = ["numpy>=1.26", "scipy>=1.11", "statsmodels>=0.14"]
 test = ["pytest>=8", "numpy>=1.26", "scipy>=1.11", "statsmodels>=0.14"]
 
 [project.scripts]
+ngram-audit = "ngram_dynamics.audit:main"
 usage-frequency = "usage_frequency.cli:main"
 trd = "temporal_rank.__main__:main"
 temporal-rank = "temporal_rank.__main__:main"
