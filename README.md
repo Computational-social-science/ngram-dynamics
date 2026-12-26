@@ -6,6 +6,19 @@
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://github.com/Computational-social-science/ngram-dynamics/blob/main/pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Computational-social-science/ngram-dynamics/blob/main/LICENSE)
 
+## Interactive case studies
+
+Explore annual English Google Books frequencies from 1800 to 2022. Both cases run in the browser, with smoothing set to zero.
+
+| Case | What to look for | Annual data |
+| --- | --- | --- |
+| [**01 · Spelling change**](https://computational-social-science.github.io/ngram-dynamics/) | When did *overcorrection* overtake *over-correction*? Follow three spellings through 223 years. | [669 observations](https://computational-social-science.github.io/ngram-dynamics/observations.csv) |
+| [**02 · Frequency and rank**](https://computational-social-science.github.io/ngram-dynamics/case-rank.html) | How could *The* keep its rank while *on* and *not* traded places? Explore 45 selected word forms. | [10,035 observations](https://computational-social-science.github.io/ngram-dynamics/case-rank.csv) |
+
+**[What can a steady rank hide?](https://computational-social-science.github.io/ngram-dynamics/case-rank.html?example=exchange)** In 1800, ranks 16–18 were *not*, *The*, *on*. In 1801 they were *on*, *The*, *not*. Of 9,990 year-to-year comparisons, 7,927 showed no change in rank. In **89** of those (1.12%), the set of forms above the tracked word changed.
+
+Frequencies in this case refer to all English unigrams in each year. Ranks apply only to the selected set. [Compare *a* with *in*](https://computational-social-science.github.io/ngram-dynamics/case-rank.html?example=case) · [See why *are* fell two places](https://computational-social-science.github.io/ngram-dynamics/case-rank.html?example=move) · [Reproduce the counts](https://computational-social-science.github.io/ngram-dynamics/case-rank.html#methods)
+
 **When did *overcorrection* overtake *over-correction*?** In this ten-year window, it happened twice. The closed spelling took the lead in 1957, lost it in 1959 and regained it in 1960.
 
 **[Open the interactive explorer ↗](https://computational-social-science.github.io/ngram-dynamics/)** &nbsp; Follow 223 years of spelling changes in your browser. No installation required.
