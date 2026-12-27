@@ -119,6 +119,8 @@
     read();
   }
   function reflect() {
+    $('studio').href='studio.html?'+new URLSearchParams({lang:$('lang').value,ui:zh?'zh-CN':'en',
+      theme:'seasons',year:points[active].year});
     const args=new URLSearchParams(fields.map(k=>[k,$(k).value]));
     args.set('ui',zh?'zh-CN':'en'); args.set('year',points[active].year);
     try { history.replaceState(null,'','?'+args+location.hash); } catch {}

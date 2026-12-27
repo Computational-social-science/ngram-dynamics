@@ -56,7 +56,7 @@ trd demo-en.csv --endpoint 2004 --top-k 1 --diagnostics --compare-zeros
 
 [Four ranks in 2000](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en&corpus=en&start=1800&roster=all&mode=rank&year=2000) · [A pair reverses in 2020](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en&corpus=en&start=1800&roster=direction&mode=frequency&year=2020) · [US books](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en&corpus=en-US&start=1800&roster=direction&mode=frequency&year=2020) · [British books](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en&corpus=en-GB&start=1800&roster=direction&mode=frequency&year=2020)
 
-[Explore the four forms in pooled English first, then compare publication regions and start years ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en) · [Annual fractions, 1800–2022 (CSV)](data/english-four.csv)
+[Explore the four forms in pooled English first, then compare publication regions and start years ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en) · [Annual fractions, 1800–2022 (CSV)](data/english-four.csv) · [Rank studio ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/studio.html?lang=en&ui=en)
 
 The next command submits two public strings and a positive control to Google Books. Use a fresh output directory. Verification reads the archive locally. Keep the manifest and raw responses together.
 

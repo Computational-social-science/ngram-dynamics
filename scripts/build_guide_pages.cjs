@@ -28,6 +28,10 @@ const keys = ["nav", "languages", "skip", "chart", "cite", "explore", "reproduce
   "copy", "copied", "source"];
 const names = { en: "English", ...Object.fromEntries(Object.entries(stories).map(([id, story]) => [id, story.name])) };
 const inputs = JSON.parse(text(dir + "data/sources.json"));
+const studioNames = {
+  "zh-CN": "排名工作台", fr: "Classements", de: "Rangvergleich", es: "Clasificaciones",
+  it: "Classifiche", ru: "Ранги", he: "דירוגים"
+};
 const labNames = {
   "zh-CN": "跨语言实验室", fr: "Laboratoire des langues", de: "Sprachlabor",
   es: "Laboratorio de lenguas", it: "Laboratorio linguistico",
@@ -163,7 +167,8 @@ function localized(model, markedModule) {
 <header class="home-banner">
   <nav class="wrap home-nav" aria-label="${s.nav}">
     ${brand}
-    <a href="#explore">${s.chart}</a><a href="lab.html?lang=${lang}">${labNames[lang]}</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">${s.cite}</a>
+    <a href="#explore">${s.chart}</a><a href="lab.html?lang=${lang}">${labNames[lang]}</a>
+    <a href="studio.html?lang=${lang}&amp;ui=${lang}">${studioNames[lang]}</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">${s.cite}</a>
     <a class="repo" href="${repo}">GitHub ↗</a>
   </nav>
   ${navigation(lang,s.languages)}
@@ -207,12 +212,14 @@ function packageFiles(outputs) {
     files.set(name, fs.readFileSync(path.join(root,name)));
   }
   for (const file of ["guide.css","guide-motion.css","guide-lead.js","guide-explorer.css","guide-explorer.js",
+    "studio.html","studio.css","studio.js","studio-labels.js","studio-chart.js","studio-input.js","topics-data.js","data/topics.csv",
     "season-model.js","seasons.js","seasons.html","seasons.css","seasons-data.js","data/seasons.csv",
     "pair-values.js","lab.html","lab.css","lab-model.js","lab-labels.js","lab.js","lab-data.js","lab-counts.js","review-data.js",
     "english.html","english.css","english.js","english-four.js","data/english-four.csv",
     "supplement-data.js","data/sources.json","data/english-collections.csv","media/english-ratios.svg"]) include(dir + file);
   for (const group of inputs.cases) include(dir + "counts/" + group.corpus + ".json");
-  for (const name of ["seasons.md","season-review.csv","language-lab.md","language-review.md","language-review.csv","language-supplements.json",
+  for (const name of ["studio.md","topic-review.csv","proofs/language-lab/RankStudio.lean","proofs/language-lab/SeasonRanks.lean",
+    "seasons.md","season-review.csv","language-lab.md","language-review.md","language-review.csv","language-supplements.json",
     "edition-checks.json","proofs/language-lab/SharedEdges.lean","proofs/language-lab/lean-toolchain"]) {
     include("docs/" + name);
   }
@@ -223,6 +230,11 @@ function packageFiles(outputs) {
   }
   for (const file of ["explorer.css","cases.css","observations.js","explorer.js","examples.js","observations.csv",
     "media/compare.png","case-rank.html","case-rank.csv","case-rank.js"]) include("docs/" + file);
+  // The launcher uses the same version of the Viewer client as this archive.
+  include("scripts/rank_studio.py");
+  for (const name of ["__init__","__main__","align","cli","profiles","transport","v3","variants","viewer"]) {
+    include("src/usage_frequency/" + name + ".py");
+  }
   // Preserve the original site's interactive English cases for local reading.
   files.set("index.html",Buffer.from(english("docs/","docs/i18n/")));
   files.set("docs/index.html",Buffer.from(english("","i18n/")));

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Rank studio · Ngram Dynamics</title>
+<link rel="stylesheet" href="../explorer.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="english.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="pair-values.js"></script>
+<script defer src="season-model.js"></script>
+<script defer src="seasons-data.js"></script>
+<script defer src="topics-data.js"></script>
+<script defer src="english-four.js"></script>
+<script defer src="studio-labels.js"></script>
+<script defer src="studio-input.js"></script>
+<script defer src="studio-chart.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body class="guide-page four studio">
+<a class="skip" href="#chart" data-i="skip">Skip to the chart</a>
+<header class="home-banner">
+<nav class="wrap home-nav" aria-label="Ngram Dynamics">
+<a class="brand" href="index.html" dir="ltr" id="home"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true"><path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/><path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/></svg>Ngram Dynamics</a>
+<a id="lab" href="lab.html" data-i="lab">Language lab</a>
+<a id="seasons" href="seasons.html" data-i="seasonsLink">Season study</a>
+<a id="english" href="english.html" data-i="english">English regions</a>
+<label class="locale"><span class="sr" data-i="ui">Interface</span><select id="ui" dir="auto" aria-label="Interface"></select></label>
+</nav>
+<div class="wrap intro">
+<p class="kicker" dir="ltr">Google Books &nbsp; / &nbsp; <span data-i="title">Rank studio</span></p>
+<h1><b data-i="introA">Eight languages.</b> <span data-i="introB">When does the order change?</span></h1>
+<p data-i="intro">Follow four words through time in each collection, or rank up to 20 of your own. Each list uses annual frequencies within one collection.</p>
+</div></header>
+<main class="wrap">
+<section id="chart" aria-label="Google Books">
+<div id="unavailable"><p>Annual frequencies · 1970–2022</p><a href="data/seasons.csv">Four seasons · CSV</a> · <a href="data/topics.csv">Five themes · CSV</a> · <a href="../studio.md">Methods</a>
+<noscript><p>Enable JavaScript to compare the annual ranks. An empty cell in the CSV denotes a missing observation.</p></noscript></div>
+<div id="workspace" hidden>
+<div class="bar">
+<div class="view"><button id="compare" aria-pressed="true" data-i="compare">Eight languages</button><button id="custom" aria-pressed="false" data-i="custom">Choose words</button></div>
+<label><span data-i="theme">Theme</span><select id="theme"></select></label>
+<label><span data-i="lang">Focus collection</span><select id="lang"></select></label>
+</div>
+<div id="inputs" hidden>
+<div class="editor">
+<label><span data-i="terms">4–20 distinct forms, separated by commas or new lines</span><textarea dir="auto" rows="2" maxlength="2700" spellcheck="false" autocomplete="off" id="terms"></textarea></label>
+<label><span data-i="from">From</span><input type="number" min="1800" max="2021" id="from" value="1970"></label>
+<label><span data-i="to">To</span><input type="number" min="1801" max="2022" id="to" value="2022"></label>
+</div>
+<div class="tools"><button id="build" class="primary" data-i="build">Rank from archive</button><button id="fetch" hidden data-i="fetch">Query Google Books</button><button id="fill" data-i="restart">Start with this theme</button><button id="example" data-i="example">English example · 1800–2022</button></div>
+<details id="catalog"><summary data-i="samples">Available in this archive</summary><div class="tools" id="chips"></div></details>
+<p class="quiet" data-i="privacy">Your terms stay on this device until you choose a Google query. Editing the form does not change the displayed result until you run it.</p>
+<div class="tools"><label><span data-i="import">Import a CSV or Google JSON file</span><input type="file" id="import" accept=".csv,.json,text/csv,application/json"></label>
+<label id="groups" hidden><span data-i="group">Group</span><select id="group"></select></label><button id="run-import" hidden data-i="runImport">Rank group</button></div>
+<details id="help"><summary data-i="help">Query and import help</summary>
+<p data-i="other">For new words, open the Google query and save the JSON. Import it with these same terms and dates. Or unzip the project and run the local launcher with Python 3.11 or later.</p>
+<div class="tools"><button id="open" data-i="openQuery">Open Google JSON ↗</button><a href="https://github.com/Computational-social-science/ngram-dynamics/archive/refs/heads/main.zip" data-i="download">Download project</a><code dir="ltr">python scripts/rank_studio.py</code></div>
+<p><span data-i="schema">CSV columns</span> · <code dir="ltr">year,variant,frequency</code> · <span data-i="csvHint">Use fractions from 0 to 1. One collection per list. An empty cell means missing. Imported values are unverified.</span></p>
+</details>
+<p id="message" role="status" aria-live="polite"></p>
+</div>
+<div class="scrubber" dir="ltr">
+<output id="at" for="year"></output>
+<button id="back" aria-label="Previous year">‹</button><input id="year" type="range" aria-label="Year" step="1"><button id="forward" aria-label="Next year">›</button>
+<button id="play" class="primary" data-i="play">Play</button><button id="next" data-i="advance">Next change</button>
+</div>
+<div class="panel-head"><strong id="scope"></strong><span id="notice"></span></div>
+<div id="heat">
+<div class="band-title"><strong data-i="heat">Rank stability</strong><div id="scale" dir="ltr"><span>0%</span><i></i><span>100%</span><i class="leader-key"></i><span data-i="changed">Leader changed</span><i class="gap"></i><span data-i="gap">Unresolved</span></div></div>
+<div id="board" dir="ltr"></div>
+<p id="matched"></p>
+<p class="quiet" data-i="heatHelp">Each cell compares one year with the preceding year. Darker cells mean a larger share of pairs changed order. Select a cell to inspect that year and collection.</p>
+</div>
+<div id="focus">
+<div class="band-title"><strong id="chosen"></strong><span id="selection"></span></div>
+<div id="chart-traces" dir="ltr"></div>
+<div class="tools" id="key"></div>
+<p class="quiet" data-i="ranksHelp">The number at left is the rank. A break means the whole list lacks a strict order. Select a year on the chart to inspect the numbers.</p>
+</div>
+<div id="summary"></div>
+</div>
+</section>
+<div id="reading" hidden>
+<section id="values">
+<p class="kicker" id="where"></p><h2 data-i="ranking">Annual ranks</h2>
+<div class="table-scroll" tabindex="0" id="annual"></div>
+<details><summary data-i="raw">Exact fractions</summary><div class="table-scroll" tabindex="0" id="raw"></div></details>
+</section>
+<section id="pair">
+<p class="kicker" id="edge-label"></p><h2 data-i="explain">How did the gap change?</h2>
+<div class="tools"><label>A<select id="a" dir="auto"></select></label><label>B<select id="b" dir="auto"></select></label><button id="auto" data-i="choose">Auto-select pair</button></div>
+<p id="verdict"></p>
+<div class="table-scroll" tabindex="0" id="deltas"></div>
+<p class="quiet" data-i="gapText">Compare the change in A with the change in B. Frequencies can both fall while the order reverses. These figures cannot identify a cause or separate changes in the books sampled.</p>
+</section>
+<section id="pairs">
+<p class="kicker" data-i="showMatrix">Pair counts</p><h2 data-i="matrix">Which pairs reversed most often?</h2>
+<div class="table-scroll" tabindex="0" id="matrix"></div>
+<p class="quiet" data-i="matrixHelp">Counts use every comparable adjacent year in this list. A dash on the diagonal indicates the same term.</p>
+</section>
+<section id="support">
+<p class="kicker" data-i="compare">Eight languages</p><h2 data-i="support">Compare on the same years</h2>
+<div class="table-scroll" tabindex="0" id="support-table"></div>
+<p class="quiet" data-i="supportHelp">The matched columns count only the year pairs usable in every collection. Missing labels, zero frequencies and ties remove both adjacent comparisons.</p>
+</section>
+<section id="evidence">
+<h2 data-i="source">Sources and downloads</h2>
+<div class="tools links"><a id="csv" download="annual.csv"><span data-i="files">Annual values</span> ↓ CSV</a><a id="edges" download="transitions.csv"><span data-i="edges">Year pairs</span> ↓ CSV</a><a href="../studio.md" data-i="methods">Methods</a><a href="../topic-review.csv" data-i="review">Word lists</a></div>
+<p class="quiet" data-i="limitation">Each rank refers to a written form. Forms grouped under one theme can have different meanings across languages. When comparing words with phrases, their frequency denominators may differ.</p>
+<div id="records"></div>
+<p><a id="regions" href="english.html" data-i="regions">Compare pooled English with US and British collections</a></p>
+</section>
+</div>
+</main>
+</body>
+</html>

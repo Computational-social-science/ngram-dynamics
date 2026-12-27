@@ -137,6 +137,8 @@
       return node;
     }
     function reflect() {
+      $('studio').href = 'studio.html?' + new URLSearchParams({ui: zh ? 'zh-CN' : 'en',
+        lang: 'en', example: 'english', year: at});
       const args = new URLSearchParams({ ui: zh ? 'zh-CN' : 'en', corpus: source.corpus,
         start, roster: scope, mode: format, year: at });
       guide = guideLayer({ corpus: source.corpus, roster: scope, mode: format }, guide);

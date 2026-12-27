@@ -4,7 +4,7 @@
 .lab :is(button,select,input,a):focus-visible { outline: 3px solid #087d98; outline-offset: 3px }
 .lab .home-banner :focus-visible { outline-color: var(--teal) }
 .lab :is(p,h1,h2,bdi,button,label) { overflow-wrap: anywhere }
-.lab .home-nav { gap: 10px 21px }
+.lab .home-nav { gap: 10px 17px; flex-wrap: wrap }
 .lab .home-nav .brand { margin-inline: 0 auto; flex-direction: row }
 .lab .guide-navigation a[aria-current] { border-bottom: 2px solid var(--teal) }
 .lab .home-lead {

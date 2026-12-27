@@ -4,7 +4,7 @@
 
 <a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-zh-CN-still.svg"><img src="media/lead-zh-CN.svg" alt="‘电脑’和‘计算机’在 2012 和 2013 年交换了名次。两端为年度观测。"></picture></a>
 
-**[在线交互图 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html)** · **[在本地打开交互图 ↗](README.zh-CN.html)** · [年度数据 (CSV)](data/pair-zh-CN.csv) · [跨语言实验室 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/lab.html?lang=zh-CN)
+**[在线交互图 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html)** · **[在本地打开交互图 ↗](README.zh-CN.html)** · [年度数据 (CSV)](data/pair-zh-CN.csv) · [跨语言实验室 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/lab.html?lang=zh-CN) · [排名工作台 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/studio.html?lang=zh-CN&ui=zh-CN)
 
 在 Google Books 以简体中文图书为主的语料中，*电脑* 在 1970–2022 年的观测期内第一次超过 *计算机* 是在 2013 年。四年后，*计算机* 重回首位。2020 年，*电脑* 再度领先。
 

@@ -93,6 +93,8 @@
     return '?' + q;
   }
   function reflect() {
+    $('studio').href = 'studio.html?' + new URLSearchParams({lang, ui:locale, theme:'seasons',
+      year:Math.max(1970,Math.min(2022,year))});
     const query = encode(lang, year);
     if (location.search !== query) {
       try { history.replaceState(null, '', query + location.hash); }

@@ -4,7 +4,7 @@
 
 <a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.fr.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-fr-still.svg"><img src="media/lead-fr.svg" alt="Entre 1965 et 1966, ‘clé’ passe de la deuxième à la première place, devant ‘clef’."></picture></a>
 
-**[Voir le graphique en ligne ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.fr.html)** · **[Ouvrir la page interactive en local ↗](README.fr.html)** · [Données annuelles (CSV)](data/pair-fr.csv) · [Laboratoire des langues ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/lab.html?lang=fr)
+**[Voir le graphique en ligne ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.fr.html)** · **[Ouvrir la page interactive en local ↗](README.fr.html)** · [Données annuelles (CSV)](data/pair-fr.csv) · [Laboratoire des langues ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/lab.html?lang=fr) · [Classements ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/studio.html?lang=fr&ui=fr)
 
 Dans le corpus français de Google Books Ngram Viewer, *clef* arrive en tête en 1965 et *clé* en 1966. Le relevé archivé le 22 décembre 2026 donne un seul changement de tête sur 1900–2022. Il porte sur les deux requêtes en minuscules, avec respect de la casse et sans lissage.
 

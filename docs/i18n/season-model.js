@@ -4,42 +4,83 @@
   else root.SeasonRanks = make(root.NgramPair);
 })(globalThis, decimal => {
   'use strict';
-  function ranks(rows, radius = 0) {
-    if (![0, 1, 3].includes(radius)) throw RangeError('Unexpected radius');
+  function scaled(rows) {
+    const width = rows.length ? rows[0].length-1 : 4;
+    if (width < 4 || width > 20) throw RangeError('Expected 4–20 terms');
     let scale = 0;
     const parsed = rows.map(([y,...v], k) => {
-      if (v.length !== 4 || !Number.isInteger(y) || (k && rows[k-1][0] >= y)) throw RangeError('Invalid annual row');
+      if (v.length !== width || !Number.isInteger(y) || (k && rows[k-1][0] >= y))
+        throw RangeError('Invalid annual row');
       return v.map(text => {
         const x = decimal.decimal(text);
-        if (!x?.digits) return null;
+        if (!x) return null;
+        if (!x.digits) return { n:0n, power:0 };
         const power = x.position - x.digits.length;
         scale = Math.min(scale, power);
-        return { n: BigInt(x.digits), power };
+        return { n:BigInt(x.digits), power };
       });
     });
     const ints = parsed.map(v => v.map(x => x && x.n * 10n ** BigInt(x.power-scale)));
+    return { width, ints, scale };
+  }
+
+  function ranks(rows, radius = 0) {
+    if (![0, 1, 3].includes(radius)) throw RangeError('Unexpected radius');
+    const { width, ints } = scaled(rows);
     return rows.map(([year], k) => {
       const left = k-radius, right = k+radius;
       if (rows[left]?.[0] !== year-radius || rows[right]?.[0] !== year+radius)
-        return { year, reason: 'edge' };
-      const sums = [0n, 0n, 0n, 0n];
+        return { year, width, reason:'edge' };
+      const sums = Array(width).fill(0n);
+      const absent = new Set(), zeros = new Set();
       for (let j=left; j<=right; j++) {
-        if (ints[j].includes(null)) return { year, reason: 'missing' };
-        ints[j].forEach((x,i) => { sums[i] += x; });
+        ints[j].forEach((x,i) => {
+          if (x === null) absent.add(i);
+          else if (x === 0n) zeros.add(i);
+          else sums[i] += x;
+        });
       }
-      if (new Set(sums).size !== 4) return { year, reason: 'tie' };
-      const order = [0,1,2,3].sort((i,j) => sums[i] > sums[j] ? -1 : 1);
-      return { year, order, rank: sums.map((_,i) => order.indexOf(i)+1) };
+      if (absent.size || zeros.size)
+        return { year, width, reason:'missing', absent:[...absent], zeros:[...zeros] };
+      if (new Set(sums).size !== width) return { year, width, reason:'tie' };
+      const order = sums.map((_,i) => i).sort((i,j) => sums[i] > sums[j] ? -1 : 1);
+      return { year, order, rank:sums.map((_,i) => order.indexOf(i)+1) };
     });
   }
 
+  function perMillion(n,power) {
+    if (!n) return '0';
+    const digits = String(n < 0n ? -n : n);
+    const places = -power-6;
+    const padded = digits.padStart(places+1,'0');
+    const value = places > 0
+      ? (padded.slice(0,-places)+'.'+padded.slice(-places)).replace(/0+$/,'').replace(/\.$/,'')
+      : digits+'0'.repeat(-places);
+    return (n < 0n ? '-' : '')+value;
+  }
+
+  // Decompose only a resolved calendar edge, with no rounding of the four inputs.
+  function gapChange(rows,k,i,j) {
+    if (i===j || !rows[k] || !rows[k-1] || rows[k][0]-rows[k-1][0]!==1) return null;
+    const pair=rows.slice(k-1,k+1);
+    const {width,ints:[old,now],scale}=scaled(pair);
+    if (![i,j].every(id=>Number.isInteger(id) && id>=0 && id<width)) return null;
+    if (![old,now].every(v=>v.every(x=>x>0n) && new Set(v).size===width)) return null;
+    const a=now[i]-old[i], b=now[j]-old[j], before=old[i]-old[j], after=now[i]-now[j];
+    const fmt = n=>perMillion(n,scale);
+    return {a:fmt(a), b:fmt(b), before:fmt(before), after:fmt(after), change:fmt(a-b),
+      reversal:(before>0n)!==(after>0n)};
+  }
+
   function measure(points) {
-    const occupants = Array.from({length:4}, () => new Set());
-    const matrix = occupants.map(() => [0,0,0,0]);
-    const movement = [0,0,0,0], runs = [], edges = [];
+    const width = points[0]?.rank?.length ?? points[0]?.width ?? 4;
+    const occupants = Array.from({length:width}, () => new Set());
+    const matrix = occupants.map(() => Array(width).fill(0));
+    const movement = Array(width).fill(0), runs = [], edges = [];
     let previous, years = 0;
     for (const p of points) {
       if (!p.rank) { previous = null; continue; }
+      if (p.rank.length !== width) throw RangeError('Inconsistent roster size');
       years++;
       p.order.forEach((id,i) => occupants[i].add(id));
       const adjacent = previous && previous.year+1 === p.year;
@@ -48,9 +89,9 @@
       else runs.at(-1).to = p.year;
       if (adjacent) {
         let distance = 0;
-        for (let i=0; i<4; i++) {
+        for (let i=0; i<width; i++) {
           movement[i] += Math.abs(previous.rank[i]-p.rank[i]);
-          for (let j=i+1; j<4; j++) {
+          for (let j=i+1; j<width; j++) {
             if ((previous.rank[i]-previous.rank[j])*(p.rank[i]-p.rank[j]) < 0) {
               distance++; matrix[i][j]++; matrix[j][i]++;
             }
@@ -74,5 +115,5 @@
         disagree:count(e=>e.changed!==maps[0].get(e.year).changed) };
     }) };
   }
-  return {ranks, measure, compare};
+  return {ranks, measure, compare, gapChange};
 });

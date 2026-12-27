@@ -42,6 +42,8 @@ include = [
     "/docs/i18n/data", "/docs/rank-evidence.md", "/docs/multilingual-observations.md",
     "/docs/language-review.csv", "/docs/usage-frequency.md", "/docs/edition-checks.json",
     "/docs/temporal-rank.md", "/docs/uncertainty.md", "/scripts/check_external.py",
+    "/scripts/build_topics.py", "/scripts/rank_studio.py", "/docs/i18n/studio*", "/docs/i18n/topics-data.js",
+    "/docs/topic-review.csv", "/docs/studio.md",
     "/scripts/build_seasons.py", "/docs/i18n/season*", "/docs/season-review.csv", "/docs/seasons.md",
     "/docs/language-lab.md", "/docs/language-review.md", "/docs/language-supplements.json",
     "/docs/i18n/counts", "/docs/i18n/lab*.js", "/docs/i18n/pair-values.js",
