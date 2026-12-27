@@ -8,12 +8,9 @@
 
 <div dir="rtl">
 
-<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.he.html"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/lead-he-still.svg">
-  <img src="media/lead-he.svg" alt="שכיחות למיליון בשנים 1970 ו־2022. בשתי השנים הכתיב ‘טלוויזיה’ שכיח יותר מהכתיב ‘טלויזיה’.">
-</picture></a>
+<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.he.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-he-still.svg"><img src="media/lead-he.svg" alt="שכיחות למיליון בשנים 1970 ו־2022. בשתי השנים הכתיב ‘טלוויזיה’ שכיח יותר מהכתיב ‘טלויזיה’."></picture></a>
 
-**[פתיחת התרשים האינטראקטיבי במחשב ↗](README.he.html)** · **[פתיחת התרשים באינטרנט ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.he.html)** · [נתונים שנתיים (CSV)](data/pair-he.csv)
+**[פתיחת התרשים באינטרנט ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.he.html)** · **[פתיחת התרשים האינטראקטיבי במחשב ↗](README.he.html)** · [נתונים שנתיים (CSV)](data/pair-he.csv)
 
 </div>
 

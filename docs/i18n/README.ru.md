@@ -2,12 +2,9 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · **Русский** · [עברית](README.he.md)
 
-<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.ru.html"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/lead-ru-still.svg">
-  <img src="media/lead-ru.svg" alt="В 1999 году лидирует ‘ЭВМ’, а в 2000 году на первое место выходит ‘компьютер’.">
-</picture></a>
+<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.ru.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-ru-still.svg"><img src="media/lead-ru.svg" alt="В 1999 году лидирует ‘ЭВМ’, а в 2000 году на первое место выходит ‘компьютер’."></picture></a>
 
-**[Открыть локальную интерактивную страницу ↗](README.ru.html)** · **[Открыть график онлайн ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.ru.html)** · [Годовые данные (CSV)](data/pair-ru.csv)
+**[Открыть график онлайн ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.ru.html)** · **[Открыть локальную интерактивную страницу ↗](README.ru.html)** · [Годовые данные (CSV)](data/pair-ru.csv)
 
 В русскоязычном корпусе Google Books Ngram Viewer (`ru`) строчная форма *компьютер* обошла аббревиатуру *ЭВМ* в 2000 году. В ответе, архивированном 22 декабря 2026 года, это единственная смена лидера за 52 сопоставимых перехода между соседними годами с 1970 по 2022 год. Запрос учитывает регистр и использует `smoothing=0`.
 

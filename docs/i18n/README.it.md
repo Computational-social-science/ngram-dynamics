@@ -2,12 +2,9 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Italiano** · [Русский](README.ru.md) · [עברית](README.he.md)
 
-<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.it.html"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/lead-it-still.svg">
-  <img src="media/lead-it.svg" alt="Nel 1979 ‘computer’ passa al primo posto davanti a ‘calcolatore’. I punti indicano i dati del 1978 e del 1979.">
-</picture></a>
+<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.it.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-it-still.svg"><img src="media/lead-it.svg" alt="Nel 1979 ‘computer’ passa al primo posto davanti a ‘calcolatore’. I punti indicano i dati del 1978 e del 1979."></picture></a>
 
-**[Apri la pagina interattiva in locale ↗](README.it.html)** · **[Apri il grafico online ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.it.html)** · [Dati annuali (CSV)](data/pair-it.csv)
+**[Apri il grafico online ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.it.html)** · **[Apri la pagina interattiva in locale ↗](README.it.html)** · [Dati annuali (CSV)](data/pair-it.csv)
 
 Nel corpus italiano (`it`) di Google Books Ngram Viewer, *computer* passa davanti a *calcolatore* nel 1979 e resta più frequente fino al 2022 nei dati archiviati il 22 dicembre 2026. È l’unica inversione nei 52 passaggi confrontabili fra anni consecutivi dal 1970 al 2022. La richiesta distingue maiuscole e minuscole e usa `smoothing=0`.
 

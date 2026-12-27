@@ -138,9 +138,12 @@ def check_localized_page(page, content, lang, argv, supplement_argv):
     still = f"media/lead-{lang}-still.svg"
     site = "https://computational-social-science.github.io/ngram-dynamics/i18n/"
     live = f"{site}README.{lang}.html"
-    assert live in links and f'<a href="{live}"><picture>' in content, lang
-    assert f'<source media="(prefers-reduced-motion: reduce)" srcset="{still}">' in content, lang
-    assert re.search(rf'<img src="{re.escape(hero)}" alt="[^"\n]+">', content), lang
+    # GitHub starts a separate HTML block when <source> begins a new line.
+    # Keep the fallback and animated image inside the same clickable picture.
+    source = f'<source media="(prefers-reduced-motion: reduce)" srcset="{still}">'
+    opening = f'<a href="{live}"><picture>{source}<img src="{hero}"'
+    assert live in links and re.search(
+        rf'^{re.escape(opening)} alt="[^"\n]+"></picture></a>$', content, re.MULTILINE), lang
     for resource in (target, hero, still):
         assert (page.parent / resource).is_file(), (lang, resource)
     assert f"`{' '.join(argv)}`" in content, (lang, argv)

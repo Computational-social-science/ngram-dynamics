@@ -2,12 +2,9 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Español** · [Italiano](README.it.md) · [Русский](README.ru.md) · [עברית](README.he.md)
 
-<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.es.html"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/lead-es-still.svg">
-  <img src="media/lead-es.svg" alt="En 2012 encabeza la comparación ‘sólo’ y en 2013 pasa al primer puesto ‘solo’.">
-</picture></a>
+<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.es.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-es-still.svg"><img src="media/lead-es.svg" alt="En 2012 encabeza la comparación ‘sólo’ y en 2013 pasa al primer puesto ‘solo’."></picture></a>
 
-**[Abrir el gráfico interactivo local ↗](README.es.html)** · **[Abrir el gráfico en línea ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.es.html)** · [Datos anuales (CSV)](data/pair-es.csv)
+**[Abrir el gráfico en línea ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.es.html)** · **[Abrir el gráfico interactivo local ↗](README.es.html)** · [Datos anuales (CSV)](data/pair-es.csv)
 
 En la consulta al corpus español (`es`) de Google Books Ngram Viewer archivada el 22 de diciembre de 2026, *solo* adelantó a *sólo* en 2013. Fue el único cambio de orden en 122 pares de años consecutivos comparables entre 1900 y 2022. El Viewer distingue mayúsculas de minúsculas y la consulta usó `smoothing=0`.
 

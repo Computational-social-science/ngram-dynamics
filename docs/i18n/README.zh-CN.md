@@ -2,12 +2,9 @@
 
 [English](../../README.md) · **简体中文** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [עברית](README.he.md)
 
-<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/lead-zh-CN-still.svg">
-  <img src="media/lead-zh-CN.svg" alt="‘电脑’和‘计算机’在 2012 和 2013 年交换了名次。两端为年度观测。">
-</picture></a>
+<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-zh-CN-still.svg"><img src="media/lead-zh-CN.svg" alt="‘电脑’和‘计算机’在 2012 和 2013 年交换了名次。两端为年度观测。"></picture></a>
 
-**[在本地打开交互图 ↗](README.zh-CN.html)** · **[在线交互图 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html)** · [年度数据 (CSV)](data/pair-zh-CN.csv)
+**[在线交互图 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html)** · **[在本地打开交互图 ↗](README.zh-CN.html)** · [年度数据 (CSV)](data/pair-zh-CN.csv)
 
 在 Google Books 以简体中文图书为主的语料中，*电脑* 在 1970–2022 年的观测期内第一次超过 *计算机* 是在 2013 年。四年后，*计算机* 重回首位。2020 年，*电脑* 再度领先。
 

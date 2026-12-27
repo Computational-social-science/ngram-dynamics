@@ -2,12 +2,9 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · **Deutsch** · [Español](README.es.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [עברית](README.he.md)
 
-<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.de.html"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="media/lead-de-still.svg">
-  <img src="media/lead-de.svg" alt="Häufigkeiten je Million für ‘Straße’ und ‘Strasse’ in den beiden Jahren 1900 und 2022. Die Reihenfolge bleibt gleich.">
-</picture></a>
+<a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.de.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-de-still.svg"><img src="media/lead-de.svg" alt="Häufigkeiten je Million für ‘Straße’ und ‘Strasse’ in den beiden Jahren 1900 und 2022. Die Reihenfolge bleibt gleich."></picture></a>
 
-**[Interaktive Grafik lokal öffnen ↗](README.de.html)** · **[Interaktive Grafik online ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.de.html)** · [Jahreswerte (CSV)](data/pair-de.csv)
+**[Interaktive Grafik online ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.de.html)** · **[Interaktive Grafik lokal öffnen ↗](README.de.html)** · [Jahreswerte (CSV)](data/pair-de.csv)
 
 Im deutschen Buchkorpus von Google Books liegt *Straße* in allen 123 Jahren von 1900 bis 2022 vor *Strasse*. Der Abstand beträgt 1900 rund 21 und 2022 rund 90 pro Million. Die am 22. Dezember 2026 archivierte Abfrage im Ngram Viewer berücksichtigt die Groß- und Kleinschreibung und verwendet keine Glättung.
 
