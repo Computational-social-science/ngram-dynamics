@@ -13,9 +13,11 @@
 <script defer src="season-model.js"></script>
 <script defer src="seasons-data.js"></script>
 <script defer src="topics-data.js"></script>
+<script defer src="topic-variants-data.js"></script>
 <script defer src="english-four.js"></script>
 <script defer src="studio-labels.js"></script>
 <script defer src="studio-input.js"></script>
+<script defer src="studio-variants.js"></script>
 <script defer src="studio-chart.js"></script>
 <script defer src="studio.js"></script>
 </head>
@@ -43,6 +45,15 @@
 <div class="view"><button id="compare" aria-pressed="true" data-i="compare">Eight languages</button><button id="custom" aria-pressed="false" data-i="custom">Choose words</button></div>
 <label><span data-i="theme">Theme</span><select id="theme"></select></label>
 <label><span data-i="lang">Focus collection</span><select id="lang"></select></label>
+</div>
+<div id="form-tools" hidden>
+<div id="form-shortcuts" class="form-row" hidden></div>
+<div id="form-switch" hidden>
+<div class="form-row"><strong id="form-title"></strong><div id="form-options" class="form-row"></div>
+<a href="#form-detail" data-i="seeForms">Compare results</a></div>
+<p id="form-warning" class="quiet"></p>
+</div>
+<p id="form-error" hidden data-i="noFormFile">The alternative archive is unavailable. Showing the original list.</p>
 </div>
 <div id="inputs" hidden>
 <div class="editor">
@@ -84,6 +95,25 @@
 </div>
 </section>
 <div id="reading" hidden>
+<section id="form-detail" hidden>
+<p class="kicker" id="form-kicker"></p><h2 data-i="whyForms">What changes with the spelling?</h2>
+<p data-i="formHint">Each option uses a complete four-form query. The other seven collections stay fixed.</p>
+<div id="form-results" class="table-scroll" tabindex="0"></div>
+<p class="quiet" data-i="formCaption">Counts use the selected collection. The eight-way column intersects the same calendar years in all collections.</p>
+<div class="form-stage">
+<div class="form-actions-top"><button id="he-contrast" hidden></button></div>
+<div class="form-fields"><label><span>A · <span data-i="contrast">Compare against</span></span><select id="form-a"></select></label>
+<label><span>B · <span data-i="replacement">Alternative forms</span></span><select id="form-b"></select></label>
+<output id="form-year" for="year"></output></div>
+<div id="form-lines" dir="ltr"></div>
+<div id="form-flips"></div>
+<div id="form-stats"></div>
+<p id="form-interpretation" aria-live="polite"></p>
+<div id="form-jumps" dir="ltr"></div>
+<div id="form-actions" class="form-row"><a id="compare-csv" download="spelling.csv"><span data-i="formCSV">Comparison by year</span> ↓ CSV</a><a href="data/topic-variants.csv" download><span data-i="formGroups">Five alternative queries</span> ↓ CSV</a><a href="../studio.md#spelling-and-spacing" data-i="formMethod">Method and data</a></div>
+</div>
+<details id="form-sources"><summary data-i="formQuery">Viewer expression</summary><div id="form-provenance"></div></details>
+</section>
 <section id="values">
 <p class="kicker" id="where"></p><h2 data-i="ranking">Annual ranks</h2>
 <div class="table-scroll" tabindex="0" id="annual"></div>

@@ -175,3 +175,67 @@ def test_nfc_collision_fails_before_viewer(studio):
         studio["retrieve"]({"corpus": "fr", "terms": ["é", "e\u0301", "b", "c"],
                             "start": 2000, "end": 2001}, client)
     assert client.requests == []
+
+
+@pytest.mark.parametrize(("corpus", "control", "terms", "expected"), [
+    ("iw", "של", ["בית־ספר", "בית ספר", "בית-ספר", "בית - ספר"],
+     ["בית־ספר", "בית ספר", "[בית-ספר]", "[בית - ספר]"]),
+    ("en", "the", ["x y", "x-y", "x - y", "xy"], ["x y", "[x-y]", "[x - y]", "xy"]),
+])
+def test_literal_query_forms_have_distinct_labels(studio, corpus, control, terms, expected):
+    selected, requested, batches = studio["query_batches"](corpus, terms, 2000, 2001)
+    assert selected == control
+    assert [(q.key, q.expression, q.label) for q in requested] == list(zip(terms, expected, terms, strict=True))
+    assert len(batches) == 1
+    url, labels = batches[0]
+    assert parse_qs(urlsplit(url).query)["content"] == [",".join([*expected, control])]
+    assert labels == [*terms, control]
+
+    class LiteralReply:
+        def get(self, captured_url):
+            assert captured_url == url
+            result = [{"type": "NGRAM", "ngram": key, "timeseries": [i/10, i/10]}
+                      for i, key in enumerate(labels, 1)]
+            raw = json.dumps(result[::-1]).encode()
+            return raw, {"url": url, "sha256": hashlib.sha256(raw).hexdigest()}
+
+    result = studio["retrieve"](payload(terms) | {"corpus": corpus}, LiteralReply())
+    assert result["terms"] == terms
+    assert result["rows"] == [[y, "0.1", "0.2", "0.3", "0.4"] for y in (2000, 2001)]
+
+
+@pytest.mark.parametrize("bad", ["a  b", "a -b", "a- b", "a  - b", "a -  b", "a -- b",
+                                 "a\tb", "a־b", "a−b", "a‐b", "a--b", "a+", "[a-b]", " a-b"])
+def test_literal_spacing_and_hyphen_validation(studio, bad):
+    client = ViewerFixture()
+    with pytest.raises(studio["InputError"]):
+        studio["retrieve"](payload(["a", "b", "c", bad]), client)
+    assert client.requests == []
+
+
+def test_one_literal_query_rejects_provider_hyphen_substitution(studio):
+    client = ViewerFixture()
+
+    class ChangedLabel:
+        def get(self, url):
+            raw, _ = client.get(url)
+            data = json.loads(raw)
+            next(r for r in data if r["ngram"] == "[x-y]")["ngram"] = "x - y"
+            blob = json.dumps(data).encode()
+            return blob, dict(url=url, sha256=hashlib.sha256(blob).hexdigest())
+
+    with pytest.raises(ValueError, match="unmapped Viewer label"):
+        studio["retrieve"](payload(["x-y", "word", "other", "form"]), ChangedLabel())
+    assert len(client.requests) == 1
+
+
+def test_existing_query_defaults_keep_tokenized_hyphens(studio):
+    from usage_frequency.profiles import language_profile
+    from usage_frequency.viewer import queries
+
+    profile = language_profile("en")
+    old = queries(terms=["x-y", "x y", "[p - q]"], profile=profile)
+    assert [(q.expression, q.label) for q in old] == [
+        ("[x - y]", "x - y"), ("x y", "x y"), ("[p - q]", "p - q")]
+    with pytest.raises(ValueError):
+        queries(terms=["x - y"], profile=profile)

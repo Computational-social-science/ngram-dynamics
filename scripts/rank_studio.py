@@ -22,13 +22,14 @@ if (ROOT / "src" / "usage_frequency" / "__init__.py").is_file():
 
 from usage_frequency.profiles import language_profile
 from usage_frequency.transport import RateLimited, Transport, TransportError, _reject_constant, _validate_url
-from usage_frequency.viewer import plan, queries, validate_batch
+from usage_frequency.viewer import literal_queries, plan, validate_batch
 
 
 CORPORA = frozenset(("en", "zh", "fr", "de", "es", "it", "ru", "iw"))
 STUDIO = "/docs/i18n/studio.html"
 ASSETS = frozenset(f"/docs/i18n/{name}" for name in (
     "studio.html", "studio.js", "studio-input.js", "studio-chart.js", "studio-labels.js", "studio.css",
+    "studio-variants.js", "topic-variants-data.js", "data/topic-variants.csv",
     "pair-values.js", "season-model.js", "guide.css", "english.css", "topics-data.js", "seasons-data.js",
     "english-four.js", "lab-data.js", "data/topics.csv", "data/seasons.csv", "data/english-four.csv",
 )) | {"/docs/studio.md", "/docs/topic-review.csv"}
@@ -77,7 +78,7 @@ def request_data(body):
 def query_batches(corpus, terms, start, end):
     profile = language_profile(corpus, normalization="none")
     try:
-        requested = queries(terms=terms, profile=profile)
+        requested = literal_queries(terms=terms, profile=profile)
     except ValueError as exc:
         raise InputError("Use distinct literal words or phrases with single spaces or hyphens.") from exc
     for size in range(8, 0, -1):

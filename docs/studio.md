@@ -49,6 +49,32 @@ Values in the tables are returned relative frequencies multiplied by 10⁶. The 
 
 By default the table selects a reversing pair when available, prioritizing the highest new position and then the highest old position. Otherwise it shows the current top two. Picking A or B pins the pair while moving through years. The **Auto-select pair** button restores automatic selection.
 
+## Spelling and spacing
+
+**A different query can change a ranking even when the first-ranked word changes in exactly the same years.** In [the Hebrew comparison for 2004](https://computational-social-science.github.io/ngram-dynamics/i18n/studio.html?lang=he&ui=en&theme=society&year=2004&variant=he-tokens&against=he-space#form-detail), both lists show a reversal between *משפחה* and *חברה*. Only the list containing *בית ספר* also shows a reversal between its second and third input terms, *בית ספר* and *קהילה*. The two trajectories show which pair moved. The numbers below each year button give the counts for A and B.
+
+Each of the five [registered alternative queries](i18n/data/topic-variants.csv) uses a fresh request for all four forms in the focal collection, with the same positive control, years, case and smoothing as the original request. Use the buttons above the timeline to switch lists. The other seven collections stay fixed. The original list always opens by default. Choosing an alternative replaces all 53 rows of the affected list. The chart never interpolates a missing term from another query.
+
+| Alternative requested | Rankable years / 53 | Eligible transitions / 52 | Shared across eight / 52 | Pair reversals | Leader changes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Russian colors](https://computational-social-science.github.io/ngram-dynamics/i18n/studio.html?theme=colors&lang=ru&ui=en&year=2015&variant=ru-e#form-detail) · *зеленый*, *желтый* | 53 | 52 | 52 | 3 | 0 |
+| [Chinese politics](https://computational-social-science.github.io/ngram-dynamics/i18n/studio.html?theme=politics&lang=zh-CN&ui=en&year=1971&variant=zh-space#form-detail) · *独裁 制* | 52 | 51 | 49 | 0 | 0 |
+| Hebrew society · *בית ספר* | 53 | 52 | 52 | 16 | 9 |
+| Hebrew society · *בית-ספר* | 0 | 0 | 0 | — | — |
+| Hebrew society · *בית - ספר* | 53 | 52 | 52 | 9 | 9 |
+
+- **Russian.** Changing *зелёный* and *жёлтый* together yielded two exact response labels. Their series matched the earlier alternate labels in every year. The three reversals involved *синий* and *желтый* in 1996, 2013 and 2015. Viewer normalization prevents attribution to the spelling used in individual books. Changing two labels together also leaves their separate contributions unidentified.
+- **Chinese.** The explicit query *独裁 制* reproduced the earlier segmented response. An observed zero in 1970 removes the first adjacent comparison. A 2016 tie in the Hebrew politics list removes two more from the eight-way intersection. No pair reversed in the 51 eligible Chinese transitions.
+- **Hebrew.** The original *בית־ספר* uses the Hebrew maqaf (U+05BE). The alternatives use a space, a literal ASCII hyphen (U+002D), or spaces on either side of the ASCII hyphen. The Viewer requests `[בית-ספר]` and `[בית - ספר]` use brackets as query syntax. The expected response labels exclude the brackets. No exact label was returned for the joined ASCII form. The other two alternatives share 52 eligible transitions. Both have the same nine leader changes. The space form has seven more pair reversals, all involving *בית ספר* and *קהילה*, in 1995, 1996, 2000, 2004, 2006, 2008 and 2010. These forms can have different denominators.
+
+The [Google Books Viewer documentation](https://books.google.com/ngrams/info) describes Russian normalization, Chinese segmentation, bracket syntax and the frequency denominators for different n-gram lengths. The arithmetic compares the relative frequencies supplied by the Viewer. It cannot identify how much of a difference is due to punctuation, segmentation, a changed denominator or the content of the books.
+
+**Matched comparisons.** Let A and B be fixed lists for the same collection. Write E(A) for the eligible transition end years in A. Newly eligible years belong to E(B) only. Lost years belong to E(A) only. On their intersection, subtract A’s pair reversal count from B’s for each year, then sum. An empty intersection leaves the difference undefined, shown as a dash. This applies to every comparison with one of the original three affected panels. The eight-way column separately intersects the calendar of one list with the seven unchanged panels. All counts describe this fixed archive. No sampling uncertainty or population effect was estimated.
+
+**Source checks.** The candidate spellings were chosen after observing omissions in the initial archive. These are sensitivity checks on one source. The five responses contain 1,060 requested frequency cells, including 53 missing cells and one reported zero. All 742 unchanged term values and 265 positive control values agree exactly with the corresponding original responses. Different requests may have the same response digest. A single response is never counted as independent corroboration. The [five query records](i18n/topic-variants-data.js) preserve the input labels, request URLs, times, response digests and baseline references alongside the original [topic records](i18n/topics-data.js).
+
+**Export.** The comparison CSV includes all 52 adjacent years, both eligibility indicators, counts and signed differences, leader changes, eight-way validity and the two lists in their original input order. Pair identifiers such as `p2:p3` refer to positions in those input lists, independent of current rank. A vertical bar separates multiple pairs or terms. A missing comparison has no reversal count. The [calendar identities](proofs/language-lab/TopicVariants.lean) describe the support rule.
+
 ## Rank another list
 
 1. Select **Choose words** and a collection. Enter 4–20 distinct literal forms separated by commas or line breaks. The **Available in this archive** buttons toggle terms. For the six themes, select years between 1970 and 2022. The four pooled English example terms also cover 1800–2022.
@@ -77,8 +103,9 @@ From a development checkout with the project installed, run the public checks wi
 
 ```sh
 python scripts/build_topics.py --check
+python scripts/build_topic_variants.py --check
 python scripts/build_seasons.py --check
-node --test tests/studio.test.cjs tests/season_ranks.test.cjs
+node --test tests/studio.test.cjs tests/season_ranks.test.cjs tests/topic_variants.test.cjs
 ```
 
-For byte-level source replay add `--archives PATH` to the corresponding Python command, pointing to the separately retained captures. The public projections contain decimal strings, query metadata and digests. Raw responses are kept outside the distribution. [The Lean file](proofs/language-lab/RankStudio.lean) records the denominator, support and gap identities. The proofs establish arithmetic properties. They do not validate the corpus or assign a historical cause.
+For byte-level replay, supply `--archives PATH` for the topics or seasons captures. The variant script takes both `--archives PATH_TO_VARIANTS` and `--baseline PATH_TO_TOPICS` to verify the controls and all unchanged terms. The launcher and the browser escape ASCII hyphens as literal bracketed queries. This opt-in behavior preserves spaces exactly. The project CLI retains its established query conventions. The public projections contain decimal strings, query metadata and digests. Raw responses are kept outside the distribution. [The Lean file](proofs/language-lab/RankStudio.lean) records the denominator, support and gap identities. The proofs establish arithmetic properties. They do not validate the corpus or assign a historical cause.

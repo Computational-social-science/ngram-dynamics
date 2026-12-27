@@ -212,13 +212,15 @@ function packageFiles(outputs) {
     files.set(name, fs.readFileSync(path.join(root,name)));
   }
   for (const file of ["guide.css","guide-motion.css","guide-lead.js","guide-explorer.css","guide-explorer.js",
+    "studio-variants.js","topic-variants-data.js","data/topic-variants.csv",
     "studio.html","studio.css","studio.js","studio-labels.js","studio-chart.js","studio-input.js","topics-data.js","data/topics.csv",
     "season-model.js","seasons.js","seasons.html","seasons.css","seasons-data.js","data/seasons.csv",
     "pair-values.js","lab.html","lab.css","lab-model.js","lab-labels.js","lab.js","lab-data.js","lab-counts.js","review-data.js",
     "english.html","english.css","english.js","english-four.js","data/english-four.csv",
     "supplement-data.js","data/sources.json","data/english-collections.csv","media/english-ratios.svg"]) include(dir + file);
   for (const group of inputs.cases) include(dir + "counts/" + group.corpus + ".json");
-  for (const name of ["studio.md","topic-review.csv","proofs/language-lab/RankStudio.lean","proofs/language-lab/SeasonRanks.lean",
+  for (const name of ["proofs/language-lab/TopicVariants.lean",
+    "studio.md","topic-review.csv","proofs/language-lab/RankStudio.lean","proofs/language-lab/SeasonRanks.lean",
     "seasons.md","season-review.csv","language-lab.md","language-review.md","language-review.csv","language-supplements.json",
     "edition-checks.json","proofs/language-lab/SharedEdges.lean","proofs/language-lab/lean-toolchain"]) {
     include("docs/" + name);

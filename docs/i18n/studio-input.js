@@ -11,7 +11,7 @@
   function validTerms(terms) {
     check(Array.isArray(terms) && terms.length>=4 && terms.length<=20 &&
       terms.every(t=>typeof t==='string' && t.length<=128 &&
-        /^[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:[ '\u2019\u05be-][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*$/u.test(t)) &&
+        /^[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:(?:[ '\u2019\u05be-]| - )[\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*$/u.test(t)) &&
       new Set(terms.map(t=>t.normalize('NFC'))).size===terms.length,'termErr');
     return terms;
   }
@@ -31,7 +31,9 @@
   }
   function queryURL({terms,corpus,start,end}) {
     const url=new URL('https://books.google.com/ngrams/json');
-    url.search=new URLSearchParams({content:terms.join(','),year_start:start,year_end:end,corpus,smoothing:0});
+    // A naked ASCII hyphen is an operator. Preserve the literal spaces inside brackets.
+    const expressions=terms.map(term=>term.includes('-')?'['+term+']':term);
+    url.search=new URLSearchParams({content:expressions.join(','),year_start:start,year_end:end,corpus,smoothing:0});
     return url.href;
   }
 

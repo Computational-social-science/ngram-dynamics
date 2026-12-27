@@ -64,7 +64,8 @@ test('Every interface has the same controls and every visible key has a translat
 });
 test('A literal query preserves case, accents, maqaf, hyphens and spacing, with no operator or duplicate',()=>{
   const query=input.request('en','a, A, français, בית־ספר, thirty-two, space bar',1800,2022);
-  assert.equal(new URL(input.queryURL(query)).searchParams.get('content'),query.terms.join(','));
+  assert.equal(query.terms.join(','),'a,A,français,בית־ספר,thirty-two,space bar');
+  assert.equal(new URL(input.queryURL(query)).searchParams.get('content'),'a,A,français,בית־ספר,[thirty-two],space bar');
   assert.deepEqual(input.request('zh','冬天，夏天\n春天,秋天',1970,2000).terms,['冬天','夏天','春天','秋天']);
   for (const bad of ['a,b,c','a,b,c,a','a,é,e\u0301,b','a,b,c,=1+2','a,b,c,(x)','a,b,c,<b>','a,b,*,:','a,b,c,___']) {
     assert.throws(()=>input.request('en',bad,1900,2000),/termErr/);

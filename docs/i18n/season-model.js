@@ -72,6 +72,19 @@
       reversal:(before>0n)!==(after>0n)};
   }
 
+  // Null is an ineligible transition. A resolved, stable order returns an empty list.
+  function reversedPairs(previous,current) {
+    if (!previous?.rank || !current?.rank || current.year!==previous.year+1) return null;
+    const before=previous.rank, after=current.rank;
+    if (before.length!==after.length) throw RangeError('Inconsistent roster size');
+    const pairs=[];
+    for (let i=0;i<before.length;i++) {
+      for (let j=i+1;j<before.length;j++)
+        if ((before[i]-before[j])*(after[i]-after[j])<0) pairs.push([i,j]);
+    }
+    return pairs;
+  }
+
   function measure(points) {
     const width = points[0]?.rank?.length ?? points[0]?.width ?? 4;
     const occupants = Array.from({length:width}, () => new Set());
@@ -88,16 +101,10 @@
       if (!adjacent || changed) runs.push({ id:p.order[0], from:p.year, to:p.year, onset:!!changed });
       else runs.at(-1).to = p.year;
       if (adjacent) {
-        let distance = 0;
-        for (let i=0; i<width; i++) {
-          movement[i] += Math.abs(previous.rank[i]-p.rank[i]);
-          for (let j=i+1; j<width; j++) {
-            if ((previous.rank[i]-previous.rank[j])*(p.rank[i]-p.rank[j]) < 0) {
-              distance++; matrix[i][j]++; matrix[j][i]++;
-            }
-          }
-        }
-        edges.push({year:p.year, distance, changed});
+        previous.rank.forEach((old,i)=>{movement[i]+=Math.abs(old-p.rank[i]);});
+        const pairs=reversedPairs(previous,p);
+        for (const [i,j] of pairs) { matrix[i][j]++; matrix[j][i]++; }
+        edges.push({year:p.year,distance:pairs.length,changed});
       }
       previous=p;
     }
@@ -115,5 +122,5 @@
         disagree:count(e=>e.changed!==maps[0].get(e.year).changed) };
     }) };
   }
-  return {ranks, measure, compare, gapChange};
+  return {ranks, measure, compare, gapChange, reversedPairs};
 });

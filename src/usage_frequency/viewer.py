@@ -95,6 +95,23 @@ def queries(*, terms=(), families=(), profile=None, _replay=False):
     return out
 
 
+def literal_queries(*, terms, profile=None):
+    """Build exact term queries and require the same literal labels in Viewer responses."""
+    check(not isinstance(terms, str), "Use a list of terms")
+    out = []
+    for term in terms:
+        check(isinstance(term, str) and len(term) <= 160, "Expected a literal term of up to 160 characters")
+        surface = term.replace(" - ", "-")
+        if profile and profile.language == "he":
+            surface = surface.replace("־", "-")
+        check(valid_phrase(surface, profile), "Expected literal words separated by single spaces or hyphens")
+        expression = f"[{term}]" if "-" in term else term
+        out.append(Query(term, "term", expression, term))
+    check(out and len({unicodedata.normalize("NFC", q.label) for q in out}) == len(out),
+          "Supply at least one query and distinct literal labels")
+    return out
+
+
 def _edition_queries(config, *, replay=True):
     profile = from_config(config)
     qs = queries(terms=config["terms"], families=config["families"], profile=profile, _replay=replay)
