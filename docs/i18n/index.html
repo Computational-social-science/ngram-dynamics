@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ngram Dynamics · Research and rank explorer</title>
+  <meta name="description" content="Study collective word use with Ngram Dynamics. Explore eight language guides and the annual Google Books frequencies and ranks of three spellings from 1800 to 2022.">
+  <link rel="stylesheet" href="../explorer.css">
+  <link rel="stylesheet" href="../cases.css">
+  <noscript><style>#explore > :is(.toolbar,.visual,.readout),.learn .jump,.code-head{display:none}</style></noscript>
+  <script src="../observations.js" defer></script>
+  <script src="../explorer.js" defer></script>
+  <script src="../examples.js" defer></script>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+  <header class="home-banner">
+    <nav class="wrap home-nav" aria-label="Main">
+      <a class="brand" href="index.html"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </svg>Ngram Dynamics</a>
+      <a href="#explore">Explorer</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">Cite</a>
+      <a class="repo" href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+    </nav>
+    <nav class="wrap guide-navigation" aria-label="Languages"><span lang="en" dir="auto" aria-current="page">English</span>
+<a lang="zh-CN" dir="auto" hreflang="zh-CN" href="README.zh-CN.html">简体中文</a>
+<a lang="fr" dir="auto" hreflang="fr" href="README.fr.html">Français</a>
+<a lang="de" dir="auto" hreflang="de" href="README.de.html">Deutsch</a>
+<a lang="es" dir="auto" hreflang="es" href="README.es.html">Español</a>
+<a lang="it" dir="auto" hreflang="it" href="README.it.html">Italiano</a>
+<a lang="ru" dir="auto" hreflang="ru" href="README.ru.html">Русский</a>
+<a lang="he" dir="auto" hreflang="he" href="README.he.html">עברית</a></nav>
+    <div class="wrap home-lead">
+      <div class="home-intro">
+        <p class="kicker">Corpus-based research and software</p>
+        <h1>Language changes.<br><span>The ranks move.</span></h1>
+        <p>Follow changes in how often words appear in books, which forms lead, and what sorting by frequency can conceal.</p>
+        <div class="home-actions"><a class="primary" href="#explore">Explore the annual data <span aria-hidden="true">↓</span></a><a href="#reproduce">Reproduce the results <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="lead-figure" aria-labelledby="lead-plot-caption">
+        <figcaption id="lead-plot-caption">
+          <div class="lead-caption-bar"><span class="kicker">Google Books · English</span><button type="button" id="lead-replay" hidden>Pause animation</button></div>
+          <strong>The hyphen loses its lead</strong>
+        </figcaption>
+        <svg class="lead-chart" viewBox="0 0 476 220" role="img" aria-labelledby="lead-chart-title lead-chart-desc">
+          <title id="lead-chart-title">‘over-correction’ and ‘overcorrection’ exchange ranks, 1959 to 1960</title>
+          <desc id="lead-chart-desc">‘over-correction’ falls from rank one to rank two. ‘overcorrection’ rises from rank two to rank one. ‘over correction’ remains third and is omitted here. Only the endpoints are observations.</desc>
+          <defs>
+            <path id="lead-plain-line" pathLength="100" d="M117 136C225 136 301 55 409 55"/>
+            <path id="lead-hyphen-line" pathLength="100" d="M117 55C225 55 301 136 409 136"/>
+          </defs>
+          <path class="rank-guide" d="M78 166V30H449V166Z M78 98H449"/>
+          <path class="rank-guide rank-endpoints" d="M117 30V166 M409 30V166"/>
+          <path class="rank-year-highlight is-1959" d="M117 30V166"/>
+          <path class="rank-year-highlight is-1960" d="M409 30V166"/>
+          <g class="rank-axes">
+            <text x="62" y="62" text-anchor="end">1st</text>
+            <text x="62" y="144" text-anchor="end">2nd</text>
+            <text x="117" y="202" text-anchor="middle">1959</text>
+            <text x="409" y="202" text-anchor="middle">1960</text>
+          </g>
+          <g class="rank-track without-hyphen" data-spelling="overcorrection">
+            <use class="rank-line" href="#lead-plain-line"/>
+            <use class="rank-trail rank-halo" href="#lead-plain-line" aria-hidden="true"/>
+            <use class="rank-trail rank-streak" href="#lead-plain-line" aria-hidden="true"/>
+            <circle class="rank-endpoint is-1959" cx="117" cy="136" r="6"/>
+            <circle class="rank-endpoint is-1960 is-leader" cx="409" cy="55" r="6"/>
+            <circle class="replay-marker" r="7.5" aria-hidden="true"/>
+            <use class="rank-hit" href="#lead-plain-line" aria-hidden="true"/>
+          </g>
+          <g class="rank-track with-hyphen" data-spelling="over-correction">
+            <use class="rank-line" href="#lead-hyphen-line"/>
+            <use class="rank-trail rank-halo" href="#lead-hyphen-line" aria-hidden="true"/>
+            <use class="rank-trail rank-streak" href="#lead-hyphen-line" aria-hidden="true"/>
+            <path class="rank-endpoint is-1959 is-leader rank-diamond" d="M117 47l8 8-8 8-8-8Z"/>
+            <path class="rank-endpoint is-1960 rank-diamond" d="M409 128l8 8-8 8-8-8Z"/>
+            <path class="replay-marker rank-diamond" d="M0 -9l9 9-9 9-9-9Z" aria-hidden="true"/>
+            <use class="rank-hit" href="#lead-hyphen-line" aria-hidden="true"/>
+          </g>
+        </svg>
+        <ul class="lead-legend" aria-label="Inspect a spelling">
+          <li data-spelling="overcorrection"><span class="legend-key"><i class="legend-dot" aria-hidden="true"></i> ‘overcorrection’</span></li>
+          <li data-spelling="over-correction"><span class="legend-key"><i class="legend-diamond" aria-hidden="true"></i> ‘over-correction’</span></li>
+        </ul>
+        <output id="lead-reading" class="lead-reading" hidden></output>
+        <p class="lead-scope">Two leaders among three spellings. The spaced form ranked third in both years. Lines connect annual observations.</p>
+        <div class="lead-foot">
+          <a href="#hyphen-source">Source and ranking method</a>
+        </div>
+      </figure>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+  <div role="navigation" class="case-switch" aria-label="Interactive case studies">
+    <a href="#explore" aria-current="page"><span class="case-no">01</span><span><strong>Spelling change</strong><small>Three forms of <i>overcorrection</i></small></span></a>
+    <a href="../case-rank.html"><span class="case-no">02</span><span><strong>Frequency and rank</strong><small>45 word forms, with case preserved</small></span></a>
+  </div>
+  <header class="demo-lead">
+    <div class="kicker">Google Books &nbsp; / &nbsp; English &nbsp; / &nbsp; 1800–2022</div>
+    <h2>Compare frequency and rank</h2>
+    <p>Move the shared cursor through the annual observations. In 1959, <i>over-correction</i> led <i>overcorrection</i> by 0.23 per billion on the Viewer scale. In 1960 the order reversed.</p>
+  </header>
+  <section id="explore" data-view="both" aria-label="Interactive annual data">
+    <noscript>See the <a href="../media/compare.png">static figure</a> or <a href="../observations.csv">annual data</a>.</noscript>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Measure">
+        <button data-mode="both" aria-pressed="true">Compare</button><button data-mode="frequency" aria-pressed="false">Frequency</button><button data-mode="rank" aria-pressed="false">Rank</button>
+      </div>
+      <div class="windows" role="group" aria-label="Calendar window">
+        <button data-window="1955:1964" aria-pressed="true">1955–1964</button>
+        <button data-window="1900:1970" aria-pressed="false">1900–1970</button>
+        <button data-window="1800:2022" aria-pressed="false">1800–2022</button>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="plotArea">
+        <div id="rawPanel">
+          <div class="chartTop"><span class="axis">Viewer fraction × 10⁹</span><span>Annual · No smoothing</span></div>
+          <svg id="rawPlot" role="img" aria-label="Unsmoothed annual Viewer fractions for the three spellings, scaled by one billion." aria-describedby="legend"></svg>
+        </div>
+        <div id="rankPanel">
+          <div class="chartTop"><span id="axis">Rank</span><span id="coverage"></span></div>
+        <svg id="plot" role="img" aria-label="Annual observations for three spellings. Use the year slider below to hear each reading." aria-describedby="legend"></svg>
+        </div>
+        <ul id="legend"><li><i class="symbol s0"></i>‘overcorrection’</li><li><i class="symbol s1"></i>‘over-correction’</li><li><i class="symbol s2"></i>‘over correction’</li></ul>
+        <div class="runner">
+          <button id="play">Play</button>
+          <label class="sr" for="year">Selected year</label>
+          <input id="year" type="range" min="1955" max="1964" value="1960" step="1">
+          <button id="previous" aria-label="Previous change of leader" title="Previous change of leader">←</button>
+          <button id="next" aria-label="Next change of leader" title="Next change of leader">→</button>
+        </div>
+        <small class="hint">Drag to inspect a year. The arrow buttons jump between changes of leader.</small>
+      </div>
+      <aside aria-label="Selected annual reading">
+        <div class="yearHead"><output id="picked" for="year">1960</output><button id="swap">1959 ⇄ 1960</button><button id="latest">2022</button></div>
+        <table>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Spelling</th><th scope="col">Fraction × 10⁹</th></tr></thead>
+          <tbody id="order"></tbody>
+        </table>
+        <p id="movement" aria-live="polite" aria-atomic="true"></p>
+        <small>Values use each query’s own n-gram denominator. Ranks use unrounded fractions.</small>
+      </aside>
+    </div>
+    <div class="readout">
+      <div class="toggle">
+        <div class="segment" role="group" aria-label="Displayed list boundary">
+          <button data-depth="3" aria-pressed="true">All three</button><button data-depth="1" aria-pressed="false">Leader only</button>
+        </div>
+        <label><input type="checkbox" id="zeros"> Include observed zeros</label>
+      </div>
+      <dl><div><dt>Leader changes</dt><dd id="changes">—</dd></div>
+          <div><dt>Comparable year pairs</dt><dd id="comparisons">—</dd></div>
+          <div><dt>Mean membership flux</dt><dd id="flux">—</dd></div></dl>
+    </div>
+  </section>
+  <section class="learn" aria-labelledby="try">
+    <div>
+      <div class="kicker">Try it yourself</div>
+      <h2 id="try">What changes when only the leader counts?</h2>
+      <p>In 1955–1964 the leader changed three times in nine transitions. All three forms stayed on the list. Select <b>Leader only</b> and each switch becomes an exit and an entry. Mean flux rises from 0% to 33.3%.</p>
+      <button class="jump" id="contrast">Show the leader alone →</button>
+    </div>
+    <div>
+      <div class="kicker">Read the gaps</div>
+      <h2>How much history can we actually rank?</h2>
+      <p>Across all 223 years, the default rule can compare 137 of the 222 adjacent year pairs. A zero can interrupt an otherwise complete rank trajectory. Inspect 1830, then toggle <b>Include observed zeros</b>. The ranks change while the unsmoothed curves stay fixed.</p>
+      <button class="jump" id="history">Inspect 1830 in the full record →</button>
+    </div>
+  </section>
+  <details id="hyphen-source">
+    <summary>How were the observations and ranks calculated?</summary>
+    <p>The Usage Frequency operator queried English Google Books on 16 December 2026 with case preserved and smoothing set to 0. The three primary expressions were <code>overcorrection</code>, <code>[over - correction]</code> and <code>over correction</code>. Values are annual Viewer fractions. Multiplication by 10⁹ only changes their display scale.</p>
+    <p>Temporal Rank Dynamics orders the three values from highest to lowest each year. The default requires all three to be positive and distinct. The optional zero rule places a measured zero below positive values. Ties and missing observations still interrupt full ranks. Only two consecutive ranked years contribute to a transition. Flux is the share of the visible list that exits, averaged across those transitions.</p>
+    <p>These plots use the observed fractions directly. An optional calibration for finite logarithms uses half the smallest strictly positive fraction in the available panel for one corpus, snapshot and interval. It leaves the raw values unchanged.</p>
+    <p><a href="../observations.csv" download>Download the 669 observations</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/case-study.md">Source and reproduction</a> · <a href="../media/compare.png">Static figure</a></p>
+  </details>
+  <section id="reproduce">
+    <div class="kicker">Reproduce the example</div>
+    <h2>From annual frequencies to ranks</h2>
+    <p>Install from <a href="https://pypi.org/project/ngram-dynamics/">PyPI</a> with <code>python -m pip install ngram-dynamics</code> on Python 3.11 or later. The first step sends the public queries to Google. Verification and ranking work offline on the resulting files.</p>
+    <div class="code-head"><div role="group" class="segment" aria-label="Example language"><button id="cli" aria-pressed="true">Command line</button><button id="python" aria-pressed="false">Python</button></div><button id="copy">Copy code</button></div>
+    <pre><code id="snippet">usage-frequency fetch --family over+correction --output books-run
+usage-frequency verify books-run
+trd books-run --viewer-family over+correction --start-year 1955 --endpoint 1964 --diagnostics</code></pre>
+    <small>For an offline comparison, download the <a href="../observations.csv">CSV</a> and run <code>trd observations.csv --endpoint 2022 --diagnostics</code>.</small>
+  </section>
+  <section id="cite">
+    <p><a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/ranking-mathematics.md">How the ranking model works</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/.agents/skills/ranking-replication/SKILL.md">Replication checks</a></p>
+    <p><a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/multilingual-observations.md">Compare all eight pairs with the development tools</a></p>
+    <div class="kicker">Citation</div>
+    <p>Hu, Z. (2026). <i>Ngram Dynamics</i> (Version 0.2.1) [Computer software]. <a href="https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1">GitHub</a>. &nbsp; <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/CITATION.bib">BibTeX ↗</a></p>
+    <p>For the empirical rank measures, cite Iñiguez et al. (2022), <a href="https://doi.org/10.1038/s41467-022-29256-x">Dynamics of ranking</a>. The example illustrates observed changes in the <a href="https://books.google.com/ngrams/info">Google Books Ngram Viewer</a>. It cannot identify a cause of language change.</p>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Zhiwen Hu · MIT</span><a href="https://github.com/Computational-social-science/ngram-dynamics">Source code ↗</a></footer>
+<script>
+(() => {
+  'use strict';
+  const source = document.getElementById('hyphen-source');
+  function openSource() {
+    if (location.hash === '#hyphen-source') source.open = true;
+  }
+  window.addEventListener('hashchange', openSource);
+  document.querySelector('.lead-foot a').addEventListener('click', () => { source.open = true; });
+  openSource();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const figure = document.querySelector('.lead-figure');
+    const replay = document.getElementById('lead-replay');
+    const reading = document.getElementById('lead-reading');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const windowYears = [1959, 1960];
+    const records = window.NGRAM_EXAMPLE;
+    const annual = windowYears.map(year => records?.rows.find(row => row.year === year));
+    if (annual.some(row => !row || row.positive.length !== 3)) return;
+
+    const tracks = [...figure.querySelectorAll('.rank-track')].map(group => {
+      const line = document.querySelector(group.querySelector('.rank-line').getAttribute('href'));
+      const spelling = group.dataset.spelling;
+      const index = records.forms.indexOf(spelling);
+      const legend = figure.querySelector(`li[data-spelling="${spelling}"]`);
+      const endpoints = annual.map(row => ({
+        year: row.year,
+        rank: row.positive.indexOf(index) + 1,
+        scaledFrequency: Number(row.values[index]) * 1e9
+      }));
+      return {
+        group, line, spelling, legend, endpoints,
+        marker: group.querySelector('.replay-marker'),
+        trail: group.querySelectorAll('.rank-trail'),
+        hit: group.querySelector('.rank-hit'),
+        length: line.getTotalLength()
+      };
+    });
+    const matchesArchive = tracks.every(track => track.endpoints.every(point => {
+      const endpoint = track.group.querySelector(`.rank-endpoint.is-${point.year}`);
+      const depictedRank = endpoint.classList.contains('is-leader') ? 1 : 2;
+      return point.rank === depictedRank && Number.isFinite(point.scaledFrequency);
+    }));
+    if (!matchesArchive) return;
+
+    const cycle = 7250;
+    let inView = false;
+    let motionPaused = false;
+    let pinned = null;
+    let hovered = null;
+    let focused = null;
+    let frame = null;
+    let elapsed = 0;
+    let previous = null;
+    let displayed = null;
+    const currentTrack = () => hovered ?? focused ?? pinned;
+
+    function draw(ms) {
+      const progress = ms / cycle;
+      const leg = Math.min(1, Math.max(0, (progress - .21) / .46));
+      const eased = leg * leg * (3 - 2 * leg);
+      const fade = Math.min(1, leg * 12, (1 - leg) * 12);
+      figure.dataset.year = progress < .21 ? '1959' : progress > .67 && progress < .93 ? '1960' : '';
+      for (const track of tracks) {
+        const point = track.line.getPointAtLength(track.length * eased);
+        const tail = Math.min(eased * 100, 20);
+        for (const stroke of track.trail) {
+          stroke.style.strokeDasharray = `${tail} 200`;
+          stroke.style.strokeDashoffset = tail - eased * 100;
+          stroke.style.opacity = String(fade);
+        }
+        track.marker.setAttribute('transform', `translate(${point.x},${point.y})`);
+        track.marker.style.opacity = String(fade);
+      }
+    }
+
+    function animate(timestamp) {
+      if (previous !== null) elapsed = (elapsed + timestamp - previous) % cycle;
+      previous = timestamp;
+      draw(elapsed);
+      frame = window.requestAnimationFrame(animate);
+    }
+
+    function syncAnimation() {
+      const wantsMotion = inView && !document.hidden && !reduced.matches && !motionPaused && !currentTrack();
+      if (wantsMotion && frame === null) frame = window.requestAnimationFrame(animate);
+      if (!wantsMotion && frame !== null) {
+        window.cancelAnimationFrame(frame);
+        frame = null;
+        previous = null;
+      }
+      if (reduced.matches || currentTrack()) figure.removeAttribute('data-year');
+      replay.hidden = reduced.matches;
+      replay.textContent = motionPaused ? 'Resume animation' : 'Pause animation';
+    }
+
+    function quoteSpelling(spelling) {
+      return '‘' + spelling + '’';
+    }
+
+    function showReading(active) {
+      const values = active
+        ? active.endpoints.map(point => [point.year, `#${point.rank} · ${point.scaledFrequency.toFixed(2)}`])
+        : windowYears.map((year, index) => {
+          const leader = tracks.find(track => track.endpoints[index].rank === 1);
+          return [year, leader ? quoteSpelling(leader.spelling) : '—'];
+        });
+      const label = document.createElement('span');
+      label.className = 'reading-label';
+      label.textContent = active ? `${quoteSpelling(active.spelling)} · fraction × 10⁹` : 'Leader by year';
+      const cells = values.map(([year, value]) => {
+        const cell = document.createElement('span');
+        const date = document.createElement('span');
+        date.textContent = `${year} `;
+        const content = document.createElement('strong');
+        content.textContent = value;
+        cell.append(date, content);
+        return cell;
+      });
+      reading.replaceChildren(label, ...cells);
+      reading.hidden = false;
+    }
+
+    function syncSelection() {
+      const active = currentTrack();
+      figure.toggleAttribute('data-inspecting', active !== null);
+      for (const track of tracks) {
+        track.group.classList.toggle('is-inspected', active === track);
+        track.button.classList.toggle('is-inspected', active === track);
+        track.button.setAttribute('aria-pressed', String(pinned === track));
+      }
+      if (active !== displayed || reading.hidden) {
+        showReading(active);
+        displayed = active;
+      }
+      syncAnimation();
+    }
+
+    for (const track of tracks) {
+      const old = track.legend.querySelector('.legend-key');
+      track.button = document.createElement('button');
+      track.button.type = 'button';
+      track.button.className = 'legend-key';
+      track.button.append(...old.childNodes);
+      old.replaceWith(track.button);
+
+      function togglePin() {
+        pinned = pinned === track ? null : track;
+        syncSelection();
+      }
+      for (const target of [track.hit, track.button]) {
+        target.addEventListener('pointerenter', event => {
+          if (event.pointerType !== 'touch') {
+            hovered = track;
+            syncSelection();
+          }
+        });
+        target.addEventListener('pointerleave', () => {
+          if (hovered === track) hovered = null;
+          syncSelection();
+        });
+        target.addEventListener('click', togglePin);
+      }
+      track.button.addEventListener('focus', () => {
+        focused = track;
+        syncSelection();
+      });
+      track.button.addEventListener('blur', () => {
+        focused = null;
+        syncSelection();
+      });
+    }
+
+    replay.addEventListener('click', () => {
+      motionPaused = !motionPaused;
+      syncAnimation();
+    });
+    document.addEventListener('visibilitychange', syncAnimation);
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) draw(0);
+      syncAnimation();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.intersectionRatio >= .25;
+        syncAnimation();
+      }, { threshold: .25 }).observe(figure);
+    } else {
+      inView = true;
+    }
+    figure.setAttribute('data-ready', '');
+    syncSelection();
+  });
+})();
+</script>
+</body>
+</html>

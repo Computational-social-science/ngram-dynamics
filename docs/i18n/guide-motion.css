@@ -1,0 +1,34 @@
+/* Same 7.25 s sweep as the home page. The two endpoints are observations. */
+@keyframes guide-sweep {
+  0%, 17% { offset-distance: 0%; opacity: 0 }
+  21% { opacity: 1 }
+  63% { opacity: 1 }
+  67%, 100% { offset-distance: 100%; opacity: 0 }
+}
+@keyframes guide-streak {
+  0%, 17% { stroke-dashoffset: 19; opacity: 0 }
+  22% { opacity: .92 }
+  62% { opacity: .92 }
+  67%, 100% { stroke-dashoffset: -81; opacity: 0 }
+}
+@keyframes guide-start {
+  0%, 14% { opacity: .56 }
+  23%, 95% { opacity: 0 }
+  100% { opacity: .56 }
+}
+@keyframes guide-end {
+  0%, 64%, 99%, 100% { opacity: 0 }
+  72%, 90% { opacity: .56 }
+}
+.guide-plot .replay-marker { offset-rotate: 0deg; offset-anchor: 0 0; animation: guide-sweep 7.25s ease-in-out infinite }
+.guide-plot .rank-trail { stroke-dasharray: 19 200; animation: guide-streak 7.25s ease-in-out infinite }
+.guide-plot .at-start { animation: guide-start 7.25s ease-in-out infinite }
+.guide-plot .at-end { animation: guide-end 7.25s ease-in-out infinite }
+.guide-plot .rank-track.secondary { color: #58ebcd }
+.guide-plot .secondary .rank-line { stroke-dasharray: 3 2.4 }
+.guide-plot .secondary .rank-streak { stroke: #d6fff4 }
+.lead-figure:is([data-paused],[data-inspecting],[data-idle]) .guide-plot * { animation-play-state: paused }
+.lead-figure[data-inspecting] .guide-plot .rank-year-highlight { visibility: hidden }
+@media (prefers-reduced-motion: reduce), print {
+  .guide-plot :is(.rank-trail,.replay-marker,.rank-year-highlight) { animation: none; display: none }
+}

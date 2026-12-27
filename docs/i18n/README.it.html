@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quando computer supera calcolatore nei libri italiani? · Ngram Dynamics</title>
+  <meta name="description" content="Nel 1979 computer supera calcolatore nei libri in italiano. La frequenza di calcolatore cambia di pochissimo. Quanto cresce quella di computer?">
+  <link rel="stylesheet" href="../explorer.css">
+  <link rel="stylesheet" href="../cases.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="guide-motion.css">
+  <link rel="stylesheet" href="guide-explorer.css">
+  <script defer src="guide-lead.js"></script>
+  <script defer src="guide-explorer.js"></script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="home-banner">
+  <nav class="wrap home-nav" aria-label="Navigazione">
+    <a class="brand" href="index.html"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </svg>Ngram Dynamics</a>
+    <a href="#explore">Grafici</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">Citazione</a>
+    <a class="repo" href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+  </nav>
+  <nav class="wrap guide-navigation" aria-label="Scegli la lingua"><a lang="en" dir="auto" hreflang="en" href="index.html">English</a>
+<a lang="zh-CN" dir="auto" hreflang="zh-CN" href="README.zh-CN.html">简体中文</a>
+<a lang="fr" dir="auto" hreflang="fr" href="README.fr.html">Français</a>
+<a lang="de" dir="auto" hreflang="de" href="README.de.html">Deutsch</a>
+<a lang="es" dir="auto" hreflang="es" href="README.es.html">Español</a>
+<span lang="it" dir="auto" aria-current="page">Italiano</span>
+<a lang="ru" dir="auto" hreflang="ru" href="README.ru.html">Русский</a>
+<a lang="he" dir="auto" hreflang="he" href="README.he.html">עברית</a></nav>
+  <div class="wrap home-lead">
+    <div class="home-intro">
+      <p class="kicker">Libri in italiano · <bdi>1970–2022</bdi></p>
+      <h1>Due parole.<br><span>Un sorpasso.</span></h1>
+      <p>Nel 1979 <i>computer</i> supera <i>calcolatore</i> nei libri in italiano. La frequenza di <i>calcolatore</i> cambia di pochissimo. Quanto cresce quella di <i>computer</i>?</p>
+      <div class="home-actions"><a class="primary" href="#explore">Esplora i dati <span aria-hidden="true">↓</span></a><a href="#reproduce">Ripeti il calcolo <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="lead-figure" aria-labelledby="lead-plot-caption" data-idle>
+    <figcaption id="lead-plot-caption">
+      <div class="lead-caption-bar"><span class="kicker">Google Books · Italiano</span>
+        <button type="button" id="lead-replay" data-play="Riprendi" data-pause="Pausa" hidden>Pausa</button>
+      </div>
+      <strong>Il sorpasso del 1979</strong>
+    </figcaption>
+    <svg class="lead-chart guide-plot" dir="ltr" viewBox="0 0 476 220" role="img" aria-labelledby="lead-chart-title lead-chart-desc">
+      <title id="lead-chart-title">Il sorpasso del 1979 · 1978–1979</title>
+      <desc id="lead-chart-desc">1978 · ‘computer’ #2 · 2,859 / ‘calcolatore’ #1 · 3,691. 1979 · ‘computer’ #1 · 4,252 / ‘calcolatore’ #2 · 3,687 (per milione). La classifica comprende solo le due forme. Le linee collegano le osservazioni annuali.</desc>
+      <path class="rank-guide" d="M78 166V30H449V166Z M78 98H449"/>
+    <path class="rank-guide rank-endpoints" d="M117 30V166 M409 30V166"/>
+    <path class="rank-year-highlight at-start" d="M117 30V166"/>
+    <path class="rank-year-highlight at-end" d="M409 30V166"/>
+    <g class="rank-axes">
+      <text x="62" y="62" text-anchor="end">1</text><text x="62" y="143" text-anchor="end">2</text>
+      <text x="117" y="202" text-anchor="middle">1978</text><text x="409" y="202" text-anchor="middle">1979</text>
+    </g>
+    <g class="rank-track" data-series="0">
+      <defs><path id="curve-0" pathLength="100" d="M117 136C225 136 301 55 409 55"/></defs>
+      <use class="rank-line" href="#curve-0"/>
+      <use class="rank-trail rank-halo" href="#curve-0" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-0" aria-hidden="true"/>
+      <circle class="rank-endpoint" cx="117" cy="136" r="6"/><circle class="rank-endpoint is-leader" cx="409" cy="55" r="6"/>
+      <circle class="replay-marker" style="offset-path:path('M117 136C225 136 301 55 409 55')" r="7.5" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-0" aria-hidden="true"/>
+    </g>
+<g class="rank-track secondary" data-series="1">
+      <defs><path id="curve-1" pathLength="100" d="M117 55C225 55 301 136 409 136"/></defs>
+      <use class="rank-line" href="#curve-1"/>
+      <use class="rank-trail rank-halo" href="#curve-1" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-1" aria-hidden="true"/>
+      <path class="rank-endpoint is-leader rank-diamond" d="M117 55m0 -8 8 8-8 8-8-8Z"/><path class="rank-endpoint rank-diamond" d="M409 136m0 -8 8 8-8 8-8-8Z"/>
+      <path class="replay-marker rank-diamond" style="offset-path:path('M117 55C225 55 301 136 409 136')" d="M0 -9 9 0 0 9-9 0Z" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-1" aria-hidden="true"/>
+    </g>
+    </svg>
+    <ul class="lead-legend" dir="ltr"><li><button type="button" class="legend-key" data-series="0" aria-pressed="false" data-first="#2 · 2,859" data-last="#1 · 4,252" data-label="‘computer’ · per milione"><i class="legend-dot" aria-hidden="true"></i><bdi>‘computer’</bdi></button></li><li><button type="button" class="legend-key" data-series="1" aria-pressed="false" data-first="#1 · 3,691" data-last="#2 · 3,687" data-label="‘calcolatore’ · per milione"><i class="legend-diamond" aria-hidden="true"></i><bdi>‘calcolatore’</bdi></button></li></ul>
+    <div id="lead-reading" class="lead-reading">
+      <span class="reading-label">Forma più frequente</span>
+      <span class="reading-year" dir="ltr">1978 <strong><bdi>‘calcolatore’</bdi></strong></span><span class="reading-year" dir="ltr">1979 <strong><bdi>‘computer’</bdi></strong></span>
+    </div>
+    <p class="lead-scope">La classifica comprende solo le due forme. Le linee collegano le osservazioni annuali.</p>
+    <div class="lead-foot"><a href="#evidence">Dati e metodo</a><a href="data/pair-it.csv" download>CSV ↓</a></div>
+  </figure>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <header class="demo-lead">
+    <div class="kicker">Google Books &nbsp; / &nbsp; Frequenza e posizione &nbsp; / &nbsp; <bdi>1970–2022</bdi></div>
+    <h2>Quando <em>computer</em> supera <em>calcolatore</em> nei libri italiani?</h2>
+  </header>
+  <section id="explore" class="guide-explorer" lang="it" dir="ltr" data-view="both" aria-label="Confronto interattivo per anno">
+  <noscript><p class="guide-fallback">Il grafico statico e il CSV annuale sono in questa pagina.</p></noscript>
+  <p class="guide-fallback" id="guide-error" role="status" hidden>Impossibile caricare i dati interattivi. Consulta il grafico statico e il CSV.</p>
+  <div id="guide-interactive" hidden>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Confronto interattivo per anno">
+        <button type="button" data-mode="both" aria-pressed="true">Confronto</button><button type="button" data-mode="frequency" aria-pressed="false">Frequenza</button><button type="button" data-mode="rank" aria-pressed="false">Posizione</button>
+      </div>
+      <div class="windows" role="group" aria-label="Periodo">
+        <button type="button" data-window="focus" aria-pressed="true">Dettaglio <bdi dir="ltr">1974–1985</bdi></button><button type="button" data-window="full" aria-pressed="false">Intero periodo <bdi dir="ltr">1970–2022</bdi></button>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="plotArea">
+        <div id="rawPanel">
+          <div class="chartTop"><span class="axis" id="guide-fraction">Quota del Viewer × 10⁶</span><span>Annuale · Senza smussamento · <bdi>it</bdi></span></div>
+          <svg id="rawPlot" dir="ltr" role="img" aria-labelledby="guide-fraction" aria-describedby="legend"></svg>
+        </div>
+        <div id="rankPanel">
+          <div class="chartTop"><span id="axis">Posizione</span></div>
+          <svg id="plot" dir="ltr" role="img" aria-labelledby="axis" aria-describedby="legend"></svg>
+        </div>
+        <ul id="legend"><li><i class="symbol s0" aria-hidden="true"></i><bdi>‘computer’</bdi></li><li><i class="symbol s1" aria-hidden="true"></i><bdi>‘calcolatore’</bdi></li></ul>
+        <div class="runner" dir="ltr">
+          <button id="play" type="button">Riproduci</button>
+          <label class="sr" for="year">Anno selezionato</label>
+          <input id="year" aria-describedby="guide-hint" type="range" min="1974" max="1985" value="1979" step="1">
+          <button id="previous" type="button" aria-label="Cambio precedente" title="Cambio precedente">←</button>
+          <button id="next" type="button" aria-label="Cambio successivo" title="Cambio successivo">→</button>
+        </div>
+        <small class="hint" id="guide-hint">Sposta il cursore o seleziona un punto sul grafico. Le frecce passano da un cambio al primo posto all’altro.</small>
+      </div>
+      <aside aria-label="Valori annuali">
+        <div class="yearHead"><output id="picked" for="year">1979</output></div>
+        <table>
+          <thead><tr><th scope="col">Posizione</th><th scope="col">Forma</th><th scope="col">Quota del Viewer × 10⁶</th></tr></thead>
+          <tbody id="order"></tbody>
+        </table>
+        <p id="movement" aria-live="polite" aria-atomic="true"></p>
+        <small>La posizione dipende dalle quote non arrotondate.</small>
+      </aside>
+    </div>
+    <div class="readout">
+      <dl><div><dt>Cambi al primo posto</dt><dd id="changes">—</dd></div>
+          <div><dt>Coppie di anni confrontabili</dt><dd id="comparisons">—</dd></div></dl>
+    </div>
+  </div>
+  <script type="application/json" id="guide-explorer-model">{"lang":"it","corpus":"it","terms":["computer","calcolatore"],"rows":[{"year":1970,"values":["1.833124883887649e-06","5.839141977048712e-06"]},{"year":1971,"values":["1.3969199699204182e-06","4.625216206477489e-06"]},{"year":1972,"values":["2.2932483716431307e-06","5.5479767979704775e-06"]},{"year":1973,"values":["1.5669620552216657e-06","4.539827841654187e-06"]},{"year":1974,"values":["1.6118854091473622e-06","4.035338406538358e-06"]},{"year":1975,"values":["1.8588701777844108e-06","4.079501195519697e-06"]},{"year":1976,"values":["2.224290255981032e-06","4.120182438782649e-06"]},{"year":1977,"values":["2.5437839212827384e-06","3.560692221071804e-06"]},{"year":1978,"values":["2.8593217393790837e-06","3.690679932333296e-06"]},{"year":1979,"values":["4.25167763751233e-06","3.6872208966087783e-06"]},{"year":1980,"values":["4.8026913646026514e-06","3.693432518048212e-06"]},{"year":1981,"values":["5.862226771569112e-06","3.4471170238248305e-06"]},{"year":1982,"values":["8.166061888914555e-06","3.519804295137874e-06"]},{"year":1983,"values":["1.2669450370594859e-05","4.08233427151572e-06"]},{"year":1984,"values":["1.8182785424869508e-05","3.5414143439993495e-06"]},{"year":1985,"values":["2.016517100855708e-05","3.541750174917979e-06"]},{"year":1986,"values":["1.529908513475675e-05","3.047435257030884e-06"]},{"year":1987,"values":["1.5742178220534697e-05","3.0471560421574395e-06"]},{"year":1988,"values":["1.2488397260312922e-05","2.040189428953454e-06"]},{"year":1989,"values":["1.4489559362118598e-05","2.6454015369381523e-06"]},{"year":1990,"values":["1.2672613593167625e-05","1.5923524188110605e-06"]},{"year":1991,"values":["1.2031307960569393e-05","2.156005166398245e-06"]},{"year":1992,"values":["1.2387444257910829e-05","1.7345365677101654e-06"]},{"year":1993,"values":["1.3989581020723563e-05","1.7923553059517872e-06"]},{"year":1994,"values":["1.5296587662305683e-05","1.43937461416499e-06"]},{"year":1995,"values":["1.5927042113617063e-05","1.4054807024876936e-06"]},{"year":1996,"values":["1.8894648746936582e-05","1.2702718095169985e-06"]},{"year":1997,"values":["1.7025611668941565e-05","1.440599703528278e-06"]},{"year":1998,"values":["1.6849522580741905e-05","1.3934401295045973e-06"]},{"year":1999,"values":["1.874362351372838e-05","1.3341034446057165e-06"]},{"year":2000,"values":["2.381104241067078e-05","1.4814438600296853e-06"]},{"year":2001,"values":["2.5728120817802846e-05","1.5897155662969453e-06"]},{"year":2002,"values":["2.297276114404667e-05","1.399279653924168e-06"]},{"year":2003,"values":["2.630805829539895e-05","2.168550963688176e-06"]},{"year":2004,"values":["2.504355325072538e-05","1.4419733815884683e-06"]},{"year":2005,"values":["2.788677920761984e-05","1.4102251952863298e-06"]},{"year":2006,"values":["3.112261765636504e-05","1.8440065332470112e-06"]},{"year":2007,"values":["2.633236908877734e-05","1.0565624961600406e-06"]},{"year":2008,"values":["2.3319964384427294e-05","1.0220137482974678e-06"]},{"year":2009,"values":["2.240430512756575e-05","8.862942877385649e-07"]},{"year":2010,"values":["3.769929026020691e-05","1.4385145732376259e-06"]},{"year":2011,"values":["3.4822496672859415e-05","1.5554617220914224e-06"]},{"year":2012,"values":["3.8747399230487645e-05","1.180519575427752e-06"]},{"year":2013,"values":["3.418414780753665e-05","1.5471846381842624e-06"]},{"year":2014,"values":["3.885924888891168e-05","1.686865971350926e-06"]},{"year":2015,"values":["3.643537638708949e-05","1.367434492749453e-06"]},{"year":2016,"values":["3.796824239543639e-05","1.1938146826651064e-06"]},{"year":2017,"values":["3.7928446545265615e-05","1.288507860408572e-06"]},{"year":2018,"values":["4.0404665924143046e-05","1.2134229336879798e-06"]},{"year":2019,"values":["3.684898911160417e-05","1.4574126225852524e-06"]},{"year":2020,"values":["3.483488399069756e-05","1.4271618056227453e-06"]},{"year":2021,"values":["3.4313743526581675e-05","1.5977343537088018e-06"]},{"year":2022,"values":["3.7662604881916195e-05","1.5225539300445234e-06"]}],"focus":[1974,1985],"selected":1979,"labels":{"label":"Confronto interattivo per anno","compare":"Confronto","frequency":"Frequenza","rank":"Posizione","window":"Periodo","focus":"Dettaglio","full":"Intero periodo","fraction":"Quota del Viewer × 10⁶","annual":"Annuale · Senza smussamento","year":"Anno selezionato","reading":"Valori annuali","form":"Forma","note":"La posizione dipende dalle quote non arrotondate.","play":"Riproduci","pause":"Pausa","previous":"Cambio precedente","next":"Cambio successivo","changes":"Cambi al primo posto","comparisons":"Coppie di anni confrontabili","hint":"Sposta il cursore o seleziona un punto sul grafico. Le frecce passano da un cambio al primo posto all’altro.","fallback":"Il grafico statico e il CSV annuale sono in questa pagina.","error":"Impossibile caricare i dati interattivi. Consulta il grafico statico e il CSV.","first":"Primo anno del periodo.","same":"Stessa forma al primo posto","change":"Nuova forma al primo posto","gap":"I due anni consecutivi non sono confrontabili.","unranked":"Per questo anno manca un ordine univoco."}}</script>
+</section>
+  <div class="guide-links"><a download href="data/pair-it.csv">Dati annuali (CSV)</a><a href="media/pair-it.svg">Grafico statico</a><a download href="data/sources.json">Richieste</a></div>
+  <article class="guide-reading" id="evidence" aria-label="Guida alla lettura">
+    <div class="kicker">Guida alla lettura</div>
+    <p>Nel corpus italiano (<code>it</code>) di Google Books Ngram Viewer, <em>computer</em> passa davanti a <em>calcolatore</em> nel 1979 e resta più frequente fino al 2022 nei dati archiviati il 22 dicembre 2026. È l’unica inversione nei 52 passaggi confrontabili fra anni consecutivi dal 1970 al 2022. La richiesta distingue maiuscole e minuscole e usa <code>smoothing=0</code>.</p>
+<figure class="static-chart"><img src="media/pair-it.svg" alt="Frequenza annua del Viewer per milione nel corpus italiano. La linea continua di ‘computer’ supera quella tratteggiata di ‘calcolatore’ nel 1979."></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Dati annuali"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th align="right">1978</th>
+<th align="right">1979</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>computer</em></td>
+<td align="right">2,859</td>
+<td align="right">4,252</td>
+</tr>
+<tr>
+<td><em>calcolatore</em></td>
+<td align="right">3,691</td>
+<td align="right">3,687</td>
+</tr>
+</tbody></table>
+</div>
+<p>Il sorpasso si deve soprattutto alla crescita di <em>computer</em>. La frequenza di <em>calcolatore</em> cambia di poco. Con due soli decimali si leggerebbe 3,69 in entrambi gli anni. La tabella ne mostra tre e il calcolo usa le frazioni originali.</p>
+<p>Il grafico e la tabella riportano le frequenze per milione. Per ciascun anno il Viewer divide il numero di occorrenze per il totale degli n-grammi dello stesso ordine nel corpus. Qui la frazione è moltiplicata per 10⁶.</p>
+<p><a download href="data/pair-it.csv">Scarica le serie italiane in CSV</a> · <a download href="data/sources.json">Richiesta, data e impronte SHA-256</a></p>
+
+    <section id="reproduce"><h2>Riprodurre il confronto del 1979</h2>
+<p>Con Python 3.11 o successivo, crea un ambiente in una cartella vuota con <code>python -m venv .venv</code>. In PowerShell attivalo con <code>.\.venv\Scripts\Activate.ps1</code>. In macOS o Linux usa <code>source .venv/bin/activate</code>. Il pacchetto ha versione 0.2.1 e ciascun comando mostra il proprio numero di versione.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-1" data-success="Copiato">Copia</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-1">python -m pip install &quot;ngram-dynamics==0.2.1&quot;
+python -c &quot;import ngram_dynamics as nd; print(nd.__version__)&quot;
+usage-frequency --version
+trd --version</code></pre></div>
+<p>A installazione completata, scarica <code>pair-it.csv</code> nella cartella corrente e lancia <code>trd pair-it.csv --endpoint 2022 --diagnostics</code>. Bastano il pacchetto e il file. Puoi procedere senza scaricare il repository o interrogare il Viewer. Il CSV riporta una riga per forma e anno nelle colonne <code>group</code>, <code>year</code>, <code>variant</code> e <code>frequency</code>. Il gruppo è <code>it</code> e i valori sono le frazioni originali, prima della conversione in frequenze per milione. Nella sezione <code>leader_changes</code> del JSON trovi un’inversione su 52 passaggi confrontabili.</p>
+<h2>Leggere la copertura prima del numero di inversioni</h2>
+<p>Una successione di due anni è confrontabile se in entrambi si possono ordinare tutte le forme con valori positivi e distinti. Lo zero restituito dal Viewer, il dato assente e la parità hanno significati diversi e ciascuno interrompe la successione nel calcolo ordinario.</p>
+<p>Per vedere l’effetto sulla copertura, salva il blocco in <code>prova.py</code> con codifica UTF-8 ed esegui <code>python prova.py</code> senza collegarti alla rete. Il programma scrive le <strong>frequenze simulate</strong> in <code>demo-it.csv</code> e si ferma se il file esiste già.</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-2" data-success="Copiato">Copia</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-2">import csv
+from ngram_dynamics import analyze, diagnose
+
+terms = (&quot;computer&quot;, &quot;calcolatore&quot;)
+values = [(&quot;0.4&quot;, &quot;0.2&quot;), (&quot;0.1&quot;, &quot;0.3&quot;), (&quot;0&quot;, &quot;0.2&quot;), (&quot;&quot;, &quot;0.4&quot;), (&quot;0.3&quot;, &quot;0.1&quot;)]
+rows = [
+    dict(group=&quot;demo&quot;, year=year, variant=term, frequency=value)
+    for year, scores in enumerate(values, 2000)
+    for term, value in zip(terms, scores, strict=True)
+]
+with open(&quot;demo-it.csv&quot;, &quot;x&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+    out = csv.DictWriter(f, fieldnames=[&quot;group&quot;, &quot;year&quot;, &quot;variant&quot;, &quot;frequency&quot;])
+    out.writeheader()
+    out.writerows(rows)
+
+report = analyze(rows, endpoint=2004, top_k=1)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+<p>Il risultato <code>1 1</code> conta un’inversione sull’unico passaggio confrontabile, quello dal 2000 al 2001. Nel 2002 una forma vale zero, nel 2003 manca un valore e il dato del 2004 non viene collegato al 2001.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-3" data-success="Copiato">Copia</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-3">trd demo-it.csv --endpoint 2004 --top-k 1 --diagnostics --compare-zeros</code></pre></div>
+<p><code>trd</code> e <code>temporal-rank</code> sono lo stesso programma. Nella versione 0.2.1, anche <code>--top-k 1</code> richiede un ordine stretto di tutte le forme. L’opzione <code>--compare-zeros</code> affianca un calcolo in cui uno zero restituito viene sotto qualsiasi valore positivo e un dato mancante resta sconosciuto.</p>
+<h2>Acquisire una nuova risposta e verificarla</h2>
+<p>Con una connessione, interroga il corpus <code>it</code> includendo <code>il</code> come controllo positivo. Scegli una cartella di destinazione nuova. Conserva il manifesto e le risposte originali. La verifica si esegue in locale e una nuova risposta del Viewer può differire da quella archiviata.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-4" data-success="Copiato">Copia</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-4">usage-frequency fetch --corpus it --control &quot;il&quot; --term &quot;computer&quot; --term &quot;calcolatore&quot; --start-year 1970 --end-year 2022 --output books-it
+usage-frequency verify books-it</code></pre></div>
+<p>Salva il blocco in <code>analizza.py</code> e lancia <code>python analizza.py</code> dalla cartella che contiene <code>books-it</code>. Il codice verifica l’archivio appena creato, seleziona le due serie di interesse e conta i passaggi. Per i dati archiviati l’output è <code>1 52</code>.</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-5" data-success="Copiato">Copia</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-5">import csv
+from pathlib import Path
+from ngram_dynamics import analyze, diagnose, verify
+
+folder = Path(&quot;books-it&quot;)
+verify(folder)
+with (folder / &quot;annual.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+    rows = [
+        dict(group=r[&quot;corpus&quot;], year=r[&quot;year&quot;], variant=r[&quot;key&quot;], frequency=r[&quot;fraction&quot;])
+        for r in csv.DictReader(source) if r[&quot;channel&quot;] == &quot;term&quot;
+    ]
+report = analyze(rows, start_year=1970, endpoint=2022)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+<h2>Quale sostituzione sarebbe verificabile?</h2>
+<p>Per studiare il lessico dell’informatica occorre distinguere gli usi di <em>calcolatore</em> che designano una macchina da quelli che descrivono una persona. Anche per gli usi informatici conviene controllare in quali registri ricorrono <em>computer</em> e <em>calcolatore</em>. Per verificare un’ipotesi di sostituzione, si potrebbero classificare le occorrenze attorno al 1979 per significato e confrontare gli usi pertinenti entro gli stessi generi editoriali. Le due curve del Viewer aggregano i contesti. Il sorpasso descrive l’ordine delle due forme nell’insieme dei libri indicizzati.</p>
+</section>
+    <section id="cite"><h2>Documentazione e citazione</h2>
+<p><a href="https://pypi.org/project/ngram-dynamics/">PyPI</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics">GitHub</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/usage-frequency.md">Usage Frequency</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/temporal-rank.md">Temporal Rank Dynamics</a> · <a href="https://books.google.com/ngrams/info">Google Books</a></p>
+<p>Hu, Z. (2026). <em>Ngram Dynamics</em> (<a href="https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1">v0.2.1</a>). <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/LICENSE">MIT</a>.</p>
+</section>
+  </article>
+</main>
+<footer class="wrap"><span>© 2026 Zhiwen Hu · MIT</span><a download href="README.it.md">Markdown ↓</a><a href="https://github.com/Computational-social-science/ngram-dynamics">Codice sorgente ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="it" width="1040" height="358" viewBox="0 0 1040 358" role="img" aria-labelledby="title description">
+<title id="title">Due parole. Un sorpasso.</title>
+<desc id="description">1978 · ‘computer’ #2 · 2,859 / ‘calcolatore’ #1 · 3,691. 1979 · ‘computer’ #1 · 4,252 / ‘calcolatore’ #2 · 3,687 (per milione). La classifica comprende solo le due forme. Le linee collegano le osservazioni annuali.</desc>
+<defs>
+  <radialGradient id="sky" cx="80%" cy="49%" r="70%"><stop stop-color="#162c47"/><stop offset="1" stop-color="#060b14"/></radialGradient>
+  <linearGradient id="ink"><stop stop-color="#75afff"/><stop offset="1" stop-color="#58ebcd"/></linearGradient>
+  <linearGradient id="panel" x1="0" x2="0.65" y1="0" y2="1"><stop stop-color="#152539"/><stop offset="1" stop-color="#101d2d"/></linearGradient>
+</defs>
+<style>
+  text {font-family:Arial,Helvetica,'Microsoft YaHei','Noto Sans Hebrew',sans-serif;fill:#f1f7ff}
+  .rank-guide {fill:none;stroke:#3a5069;stroke-width:1}
+  .rank-endpoints {stroke-dasharray:4 5}
+  .rank-year-highlight {stroke:#b8dffe;stroke-width:1.7;opacity:0}
+  .rank-axes text {font-size:22px;fill:#bfcee3;font-weight:600}
+  .rank-track {color:#75afff;fill:currentColor}
+  .rank-track.secondary {color:#58ebcd}
+  .secondary .rank-line {stroke-dasharray:3 2.4}
+  .rank-line {fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+  .rank-diamond {stroke:currentColor;stroke-width:1}
+  .rank-trail,.replay-marker {opacity:0}
+  .rank-trail {fill:none;stroke:currentColor;stroke-linecap:round}
+  .rank-halo {stroke-width:13;filter:blur(5px)}
+  .rank-streak {stroke-width:3.8;stroke:#def8ff}
+  .replay-marker {stroke:#e5fbff;stroke-width:1;filter:drop-shadow(0 0 7px currentColor)}
+  .rank-hit {display:none}
+  .compact-key {display:none}
+  @media (max-width:560px) {
+    .full-key {display:none}
+    .compact-key {display:block}
+    .preview-plot {transform:translate(363px,13px) scale(1.435)}
+    .rank-axes text {font-size:30px}
+  }
+  /* Same 7.25 s sweep as the home page. The two endpoints are observations. */
+@keyframes guide-sweep {
+  0%, 17% { offset-distance: 0%; opacity: 0 }
+  21% { opacity: 1 }
+  63% { opacity: 1 }
+  67%, 100% { offset-distance: 100%; opacity: 0 }
+}
+@keyframes guide-streak {
+  0%, 17% { stroke-dashoffset: 19; opacity: 0 }
+  22% { opacity: .92 }
+  62% { opacity: .92 }
+  67%, 100% { stroke-dashoffset: -81; opacity: 0 }
+}
+@keyframes guide-start {
+  0%, 14% { opacity: .56 }
+  23%, 95% { opacity: 0 }
+  100% { opacity: .56 }
+}
+@keyframes guide-end {
+  0%, 64%, 99%, 100% { opacity: 0 }
+  72%, 90% { opacity: .56 }
+}
+.guide-plot .replay-marker { offset-rotate: 0deg; offset-anchor: 0 0; animation: guide-sweep 7.25s ease-in-out infinite }
+.guide-plot .rank-trail { stroke-dasharray: 19 200; animation: guide-streak 7.25s ease-in-out infinite }
+.guide-plot .at-start { animation: guide-start 7.25s ease-in-out infinite }
+.guide-plot .at-end { animation: guide-end 7.25s ease-in-out infinite }
+.guide-plot .rank-track.secondary { color: #58ebcd }
+.guide-plot .secondary .rank-line { stroke-dasharray: 3 2.4 }
+.guide-plot .secondary .rank-streak { stroke: #d6fff4 }
+.lead-figure:is([data-paused],[data-inspecting],[data-idle]) .guide-plot * { animation-play-state: paused }
+.lead-figure[data-inspecting] .guide-plot .rank-year-highlight { visibility: hidden }
+@media (prefers-reduced-motion: reduce), print {
+  .guide-plot :is(.rank-trail,.replay-marker,.rank-year-highlight) { animation: none; display: none }
+}
+
+</style>
+<rect width="1040" height="358" rx="16" fill="url(#sky)"/>
+<g class="full-key">
+<g transform="translate(38 36) scale(.86)" fill="none">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </g>
+<text x="91" y="57" style="font-size:25px;font-weight:700;letter-spacing:-.8px">Ngram Dynamics</text>
+<text x="37" y="115"  style="font-size:18px;fill:#b7cbee;font-weight:600">Google Books · Italiano · <tspan direction="ltr" unicode-bidi="embed">1978–1979</tspan></text>
+<g style="font-size:47px;font-weight:700;letter-spacing:-1.4px" >
+  <text x="37" y="183">Due parole.</text>
+  <text x="37" y="241" style="fill:url(#ink)">Un sorpasso.</text>
+</g>
+<text x="37" y="307"  style="fill:#becfe3;font-size:22px">Il sorpasso del 1979</text>
+<rect x="504" y="24" width="510" height="310" rx="17" fill="url(#panel)" stroke="#38516c"/>
+<g font-size="23" font-weight="600">
+  <circle cx="554" cy="290" r="6" fill="#75afff"/>
+  <text x="573" y="298">‘computer’</text>
+  <path d="M790 282l8 8-8 8-8-8Z" fill="#58ebcd"/>
+  <text x="809" y="298">‘calcolatore’</text>
+</g>
+</g>
+<g class="compact-key">
+  <g transform="translate(31 52) scale(1.03)" fill="none">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </g>
+  <text x="96" y="79" style="font-size:36px;fill:#b7cbee;font-weight:600">Google Books</text>
+  <circle cx="48" cy="164" r="11" fill="#75afff"/>
+  <path d="M48 235l14 14-14 14-14-14Z" fill="#58ebcd"/>
+  <g font-weight="600" font-size="47">
+    <text x="80" y="178">‘computer’</text>
+    <text x="80" y="263">‘calcolatore’</text>
+  </g>
+</g>
+<g transform="translate(514 34)" class="guide-plot preview-plot"><path class="rank-guide" d="M78 166V30H449V166Z M78 98H449"/>
+    <path class="rank-guide rank-endpoints" d="M117 30V166 M409 30V166"/>
+    <path class="rank-year-highlight at-start" d="M117 30V166"/>
+    <path class="rank-year-highlight at-end" d="M409 30V166"/>
+    <g class="rank-axes">
+      <text x="62" y="62" text-anchor="end">1</text><text x="62" y="143" text-anchor="end">2</text>
+      <text x="117" y="202" text-anchor="middle">1978</text><text x="409" y="202" text-anchor="middle">1979</text>
+    </g>
+    <g class="rank-track" data-series="0">
+      <defs><path id="curve-0" pathLength="100" d="M117 136C225 136 301 55 409 55"/></defs>
+      <use class="rank-line" href="#curve-0"/>
+      <use class="rank-trail rank-halo" href="#curve-0" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-0" aria-hidden="true"/>
+      <circle class="rank-endpoint" cx="117" cy="136" r="6"/><circle class="rank-endpoint is-leader" cx="409" cy="55" r="6"/>
+      <circle class="replay-marker" style="offset-path:path('M117 136C225 136 301 55 409 55')" r="7.5" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-0" aria-hidden="true"/>
+    </g>
+<g class="rank-track secondary" data-series="1">
+      <defs><path id="curve-1" pathLength="100" d="M117 55C225 55 301 136 409 136"/></defs>
+      <use class="rank-line" href="#curve-1"/>
+      <use class="rank-trail rank-halo" href="#curve-1" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-1" aria-hidden="true"/>
+      <path class="rank-endpoint is-leader rank-diamond" d="M117 55m0 -8 8 8-8 8-8-8Z"/><path class="rank-endpoint rank-diamond" d="M409 136m0 -8 8 8-8 8-8-8Z"/>
+      <path class="replay-marker rank-diamond" style="offset-path:path('M117 55C225 55 301 136 409 136')" d="M0 -9 9 0 0 9-9 0Z" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-1" aria-hidden="true"/>
+    </g></g>
+</svg>

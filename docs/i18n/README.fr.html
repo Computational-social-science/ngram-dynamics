@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Que s’est-il passé entre 1965 et 1966 pour clé et clef ? · Ngram Dynamics</title>
+  <meta name="description" content="De 1965 à 1966, clé et clef gagnent toutes deux en fréquence. La hausse de clé est plus forte. Elle passe en tête et y reste jusqu’en 2022.">
+  <link rel="stylesheet" href="../explorer.css">
+  <link rel="stylesheet" href="../cases.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="guide-motion.css">
+  <link rel="stylesheet" href="guide-explorer.css">
+  <script defer src="guide-lead.js"></script>
+  <script defer src="guide-explorer.js"></script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="home-banner">
+  <nav class="wrap home-nav" aria-label="Navigation">
+    <a class="brand" href="index.html"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </svg>Ngram Dynamics</a>
+    <a href="#explore">Graphiques</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">Citer</a>
+    <a class="repo" href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+  </nav>
+  <nav class="wrap guide-navigation" aria-label="Choisir la langue"><a lang="en" dir="auto" hreflang="en" href="index.html">English</a>
+<a lang="zh-CN" dir="auto" hreflang="zh-CN" href="README.zh-CN.html">简体中文</a>
+<span lang="fr" dir="auto" aria-current="page">Français</span>
+<a lang="de" dir="auto" hreflang="de" href="README.de.html">Deutsch</a>
+<a lang="es" dir="auto" hreflang="es" href="README.es.html">Español</a>
+<a lang="it" dir="auto" hreflang="it" href="README.it.html">Italiano</a>
+<a lang="ru" dir="auto" hreflang="ru" href="README.ru.html">Русский</a>
+<a lang="he" dir="auto" hreflang="he" href="README.he.html">עברית</a></nav>
+  <div class="wrap home-lead">
+    <div class="home-intro">
+      <p class="kicker">Livres en français · <bdi>1900–2022</bdi></p>
+      <h1>Deux graphies.<br><span>Un seul croisement.</span></h1>
+      <p>De 1965 à 1966, <i>clé</i> et <i>clef</i> gagnent toutes deux en fréquence. La hausse de <i>clé</i> est plus forte. Elle passe en tête et y reste jusqu’en 2022.</p>
+      <div class="home-actions"><a class="primary" href="#explore">Explorer les données <span aria-hidden="true">↓</span></a><a href="#reproduce">Refaire le calcul <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="lead-figure" aria-labelledby="lead-plot-caption" data-idle>
+    <figcaption id="lead-plot-caption">
+      <div class="lead-caption-bar"><span class="kicker">Google Books · Français</span>
+        <button type="button" id="lead-replay" data-play="Reprendre" data-pause="Pause" hidden>Pause</button>
+      </div>
+      <strong>Le changement de rang</strong>
+    </figcaption>
+    <svg class="lead-chart guide-plot" dir="ltr" viewBox="0 0 476 220" role="img" aria-labelledby="lead-chart-title lead-chart-desc">
+      <title id="lead-chart-title">Le changement de rang · 1965–1966</title>
+      <desc id="lead-chart-desc">1965 · ‘clé’ #2 · 7,365 / ‘clef’ #1 · 7,972. 1966 · ‘clé’ #1 · 8,466 / ‘clef’ #2 · 8,144 (par million). Seules ces deux graphies sont classées. Les lignes relient les observations annuelles.</desc>
+      <path class="rank-guide" d="M78 166V30H449V166Z M78 98H449"/>
+    <path class="rank-guide rank-endpoints" d="M117 30V166 M409 30V166"/>
+    <path class="rank-year-highlight at-start" d="M117 30V166"/>
+    <path class="rank-year-highlight at-end" d="M409 30V166"/>
+    <g class="rank-axes">
+      <text x="62" y="62" text-anchor="end">1</text><text x="62" y="143" text-anchor="end">2</text>
+      <text x="117" y="202" text-anchor="middle">1965</text><text x="409" y="202" text-anchor="middle">1966</text>
+    </g>
+    <g class="rank-track" data-series="0">
+      <defs><path id="curve-0" pathLength="100" d="M117 136C225 136 301 55 409 55"/></defs>
+      <use class="rank-line" href="#curve-0"/>
+      <use class="rank-trail rank-halo" href="#curve-0" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-0" aria-hidden="true"/>
+      <circle class="rank-endpoint" cx="117" cy="136" r="6"/><circle class="rank-endpoint is-leader" cx="409" cy="55" r="6"/>
+      <circle class="replay-marker" style="offset-path:path('M117 136C225 136 301 55 409 55')" r="7.5" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-0" aria-hidden="true"/>
+    </g>
+<g class="rank-track secondary" data-series="1">
+      <defs><path id="curve-1" pathLength="100" d="M117 55C225 55 301 136 409 136"/></defs>
+      <use class="rank-line" href="#curve-1"/>
+      <use class="rank-trail rank-halo" href="#curve-1" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-1" aria-hidden="true"/>
+      <path class="rank-endpoint is-leader rank-diamond" d="M117 55m0 -8 8 8-8 8-8-8Z"/><path class="rank-endpoint rank-diamond" d="M409 136m0 -8 8 8-8 8-8-8Z"/>
+      <path class="replay-marker rank-diamond" style="offset-path:path('M117 55C225 55 301 136 409 136')" d="M0 -9 9 0 0 9-9 0Z" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-1" aria-hidden="true"/>
+    </g>
+    </svg>
+    <ul class="lead-legend" dir="ltr"><li><button type="button" class="legend-key" data-series="0" aria-pressed="false" data-first="#2 · 7,365" data-last="#1 · 8,466" data-label="‘clé’ · par million"><i class="legend-dot" aria-hidden="true"></i><bdi>‘clé’</bdi></button></li><li><button type="button" class="legend-key" data-series="1" aria-pressed="false" data-first="#1 · 7,972" data-last="#2 · 8,144" data-label="‘clef’ · par million"><i class="legend-diamond" aria-hidden="true"></i><bdi>‘clef’</bdi></button></li></ul>
+    <div id="lead-reading" class="lead-reading">
+      <span class="reading-label">Graphie en tête</span>
+      <span class="reading-year" dir="ltr">1965 <strong><bdi>‘clef’</bdi></strong></span><span class="reading-year" dir="ltr">1966 <strong><bdi>‘clé’</bdi></strong></span>
+    </div>
+    <p class="lead-scope">Seules ces deux graphies sont classées. Les lignes relient les observations annuelles.</p>
+    <div class="lead-foot"><a href="#evidence">Données et méthode</a><a href="data/pair-fr.csv" download>CSV ↓</a></div>
+  </figure>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <header class="demo-lead">
+    <div class="kicker">Google Books &nbsp; / &nbsp; Fréquence et rang &nbsp; / &nbsp; <bdi>1900–2022</bdi></div>
+    <h2>Que s’est-il passé entre 1965 et 1966 pour <em>clé</em> et <em>clef</em> ?</h2>
+  </header>
+  <section id="explore" class="guide-explorer" lang="fr" dir="ltr" data-view="both" aria-label="Comparaison annuelle interactive">
+  <noscript><p class="guide-fallback">Le graphique statique et le CSV annuel figurent sur cette page.</p></noscript>
+  <p class="guide-fallback" id="guide-error" role="status" hidden>Données interactives indisponibles. Consultez le graphique statique et le CSV.</p>
+  <div id="guide-interactive" hidden>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Comparaison annuelle interactive">
+        <button type="button" data-mode="both" aria-pressed="true">Comparer</button><button type="button" data-mode="frequency" aria-pressed="false">Fréquence</button><button type="button" data-mode="rank" aria-pressed="false">Rang</button>
+      </div>
+      <div class="windows" role="group" aria-label="Période">
+        <button type="button" data-window="focus" aria-pressed="true">Extrait <bdi dir="ltr">1960–1971</bdi></button><button type="button" data-window="full" aria-pressed="false">Période entière <bdi dir="ltr">1900–2022</bdi></button>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="plotArea">
+        <div id="rawPanel">
+          <div class="chartTop"><span class="axis" id="guide-fraction">Part du Viewer × 10⁶</span><span>Par an · Sans lissage · <bdi>fr</bdi></span></div>
+          <svg id="rawPlot" dir="ltr" role="img" aria-labelledby="guide-fraction" aria-describedby="legend"></svg>
+        </div>
+        <div id="rankPanel">
+          <div class="chartTop"><span id="axis">Rang</span></div>
+          <svg id="plot" dir="ltr" role="img" aria-labelledby="axis" aria-describedby="legend"></svg>
+        </div>
+        <ul id="legend"><li><i class="symbol s0" aria-hidden="true"></i><bdi>‘clé’</bdi></li><li><i class="symbol s1" aria-hidden="true"></i><bdi>‘clef’</bdi></li></ul>
+        <div class="runner" dir="ltr">
+          <button id="play" type="button">Lire</button>
+          <label class="sr" for="year">Année sélectionnée</label>
+          <input id="year" aria-describedby="guide-hint" type="range" min="1960" max="1971" value="1966" step="1">
+          <button id="previous" type="button" aria-label="Changement précédent" title="Changement précédent">←</button>
+          <button id="next" type="button" aria-label="Changement suivant" title="Changement suivant">→</button>
+        </div>
+        <small class="hint" id="guide-hint">Déplacez le curseur ou touchez le graphique. Les flèches passent au changement de tête suivant ou précédent.</small>
+      </div>
+      <aside aria-label="Valeurs annuelles">
+        <div class="yearHead"><output id="picked" for="year">1966</output></div>
+        <table>
+          <thead><tr><th scope="col">Rang</th><th scope="col">Graphie</th><th scope="col">Part du Viewer × 10⁶</th></tr></thead>
+          <tbody id="order"></tbody>
+        </table>
+        <p id="movement" aria-live="polite" aria-atomic="true"></p>
+        <small>Le rang repose sur les fractions non arrondies.</small>
+      </aside>
+    </div>
+    <div class="readout">
+      <dl><div><dt>Changements en tête</dt><dd id="changes">—</dd></div>
+          <div><dt>Paires d’années comparables</dt><dd id="comparisons">—</dd></div></dl>
+    </div>
+  </div>
+  <script type="application/json" id="guide-explorer-model">{"lang":"fr","corpus":"fr","terms":["clé","clef"],"rows":[{"year":1900,"values":["2.624425178510137e-06","1.081843402062077e-05"]},{"year":1901,"values":["2.244165671072551e-06","9.997322194976732e-06"]},{"year":1902,"values":["1.3252642020233907e-05","1.9802577298833057e-05"]},{"year":1903,"values":["2.1410194221971324e-06","9.004324056149926e-06"]},{"year":1904,"values":["2.0626935111067723e-06","9.111185136134736e-06"]},{"year":1905,"values":["2.286215931235347e-06","9.264314030588139e-06"]},{"year":1906,"values":["2.268054004161968e-06","9.279089681513142e-06"]},{"year":1907,"values":["2.2217907371668844e-06","9.501975910097826e-06"]},{"year":1908,"values":["2.2604292553296546e-06","9.501419299340341e-06"]},{"year":1909,"values":["2.584940375527367e-06","9.43079521675827e-06"]},{"year":1910,"values":["2.773890628304798e-06","9.298306395066902e-06"]},{"year":1911,"values":["2.065823082375573e-06","9.042501005751546e-06"]},{"year":1912,"values":["2.5669260139693506e-06","8.785060344962403e-06"]},{"year":1913,"values":["3.219365453333012e-06","1.142428027378628e-05"]},{"year":1914,"values":["2.268540811201092e-06","9.13566691451706e-06"]},{"year":1915,"values":["1.811891479519545e-06","9.633248737372924e-06"]},{"year":1916,"values":["2.4624453089927556e-06","8.155540854204446e-06"]},{"year":1917,"values":["2.1876548998989165e-06","7.547549557784805e-06"]},{"year":1918,"values":["1.988958729270962e-06","7.421722784783924e-06"]},{"year":1919,"values":["2.29654665417911e-06","8.7595117292949e-06"]},{"year":1920,"values":["2.744468929449795e-06","8.494613211951219e-06"]},{"year":1921,"values":["2.60459205492225e-06","8.211027306970209e-06"]},{"year":1922,"values":["2.5831661787378835e-06","8.359142157132737e-06"]},{"year":1923,"values":["2.4623673198220786e-06","7.883445505285636e-06"]},{"year":1924,"values":["2.726200364122633e-06","8.455332135781646e-06"]},{"year":1925,"values":["3.37130200023239e-06","8.621644155937247e-06"]},{"year":1926,"values":["2.892450311264838e-06","9.312770089309197e-06"]},{"year":1927,"values":["2.6685984266805463e-06","8.384653483517468e-06"]},{"year":1928,"values":["3.060697281398461e-06","8.182194505934604e-06"]},{"year":1929,"values":["2.924729642472812e-06","8.027847798075527e-06"]},{"year":1930,"values":["2.953748889922281e-06","8.2496508184704e-06"]},{"year":1931,"values":["2.7807038804894546e-06","7.5509842645260505e-06"]},{"year":1932,"values":["2.761154519248521e-06","7.860888217692263e-06"]},{"year":1933,"values":["3.0579776648664847e-06","7.465618182322942e-06"]},{"year":1934,"values":["2.9744176117674215e-06","8.3363465819275e-06"]},{"year":1935,"values":["2.7712217161024455e-06","7.2512907536292914e-06"]},{"year":1936,"values":["2.8995154934818856e-06","7.195336820586817e-06"]},{"year":1937,"values":["3.1560377919959137e-06","7.496326361433603e-06"]},{"year":1938,"values":["3.2729290069255512e-06","7.667595127713867e-06"]},{"year":1939,"values":["3.0963312838139245e-06","7.5385200943856034e-06"]},{"year":1940,"values":["3.0971937121648807e-06","5.861537829332519e-06"]},{"year":1941,"values":["3.4096783565473743e-06","8.109677764878143e-06"]},{"year":1942,"values":["4.132297817704966e-06","8.893926860764623e-06"]},{"year":1943,"values":["4.5037222662358545e-06","8.605120456195436e-06"]},{"year":1944,"values":["5.112589860800654e-06","9.393256732437294e-06"]},{"year":1945,"values":["5.617622264253441e-06","9.055832379090134e-06"]},{"year":1946,"values":["4.944663032802055e-06","8.768522093305364e-06"]},{"year":1947,"values":["5.0145204113505315e-06","8.68244023877196e-06"]},{"year":1948,"values":["5.671838607668178e-06","8.771828106546309e-06"]},{"year":1949,"values":["5.404446710599586e-06","7.888947948231362e-06"]},{"year":1950,"values":["5.558211341849528e-06","8.44037003844278e-06"]},{"year":1951,"values":["5.743856036133366e-06","9.484891961619724e-06"]},{"year":1952,"values":["6.502113592432579e-06","8.584866009186953e-06"]},{"year":1953,"values":["5.8651139624998905e-06","8.344054549525026e-06"]},{"year":1954,"values":["6.407330147339962e-06","8.069907380559016e-06"]},{"year":1955,"values":["6.425866104109446e-06","8.166190127667505e-06"]},{"year":1956,"values":["6.99293786965427e-06","8.014339982764795e-06"]},{"year":1957,"values":["6.075384135328932e-06","6.962274255783996e-06"]},{"year":1958,"values":["6.567568561877124e-06","7.3823562161123846e-06"]},{"year":1959,"values":["6.743051017110702e-06","7.248515430546831e-06"]},{"year":1960,"values":["7.2639750214875676e-06","7.764630936435424e-06"]},{"year":1961,"values":["7.3552764661144465e-06","7.787838512740564e-06"]},{"year":1962,"values":["7.406258191622328e-06","8.080942279775627e-06"]},{"year":1963,"values":["7.767345778120216e-06","8.150780558935367e-06"]},{"year":1964,"values":["7.173802259785589e-06","7.787178219587076e-06"]},{"year":1965,"values":["7.364781595242675e-06","7.972378625709098e-06"]},{"year":1966,"values":["8.465991413686424e-06","8.143637387547642e-06"]},{"year":1967,"values":["8.120575330394786e-06","7.949268365337048e-06"]},{"year":1968,"values":["8.003181392268743e-06","7.949926839501131e-06"]},{"year":1969,"values":["7.532582003477728e-06","7.3029268605750985e-06"]},{"year":1970,"values":["7.833300514903385e-06","7.461386758222943e-06"]},{"year":1971,"values":["9.412438885192387e-06","8.042966328503098e-06"]},{"year":1972,"values":["8.591129699198063e-06","7.93798335507745e-06"]},{"year":1973,"values":["8.884997441782616e-06","7.896726856415626e-06"]},{"year":1974,"values":["9.27350720303366e-06","7.505413122999016e-06"]},{"year":1975,"values":["9.973575288313441e-06","7.625971193192527e-06"]},{"year":1976,"values":["9.440980647923425e-06","8.275042091554496e-06"]},{"year":1977,"values":["1.0249484148516785e-05","7.992471182660665e-06"]},{"year":1978,"values":["1.0221645425190218e-05","8.446581887255888e-06"]},{"year":1979,"values":["9.999257599702105e-06","7.90433659858536e-06"]},{"year":1980,"values":["1.0867164746741764e-05","8.445263119938318e-06"]},{"year":1981,"values":["1.2063849680998828e-05","7.873940376157407e-06"]},{"year":1982,"values":["1.107560092350468e-05","9.182628673443105e-06"]},{"year":1983,"values":["1.4471720533038024e-05","8.260928552772384e-06"]},{"year":1984,"values":["1.3200060493545607e-05","8.929708201321773e-06"]},{"year":1985,"values":["1.300139138038503e-05","7.838706551410723e-06"]},{"year":1986,"values":["1.384177721774904e-05","8.613914360466879e-06"]},{"year":1987,"values":["1.4267129699874204e-05","8.958795660873875e-06"]},{"year":1988,"values":["1.4145187378744595e-05","8.842982424539514e-06"]},{"year":1989,"values":["1.4269755411078222e-05","8.686355613463093e-06"]},{"year":1990,"values":["1.4878335605317261e-05","8.538344445696566e-06"]},{"year":1991,"values":["1.443414748791838e-05","8.50239121064078e-06"]},{"year":1992,"values":["1.4681637367175426e-05","8.885763236321509e-06"]},{"year":1993,"values":["1.4935498256818391e-05","8.558200534025673e-06"]},{"year":1994,"values":["1.626863559067715e-05","8.22087713459041e-06"]},{"year":1995,"values":["1.6367261196137406e-05","8.774965863267425e-06"]},{"year":1996,"values":["1.691639408818446e-05","8.880687346390914e-06"]},{"year":1997,"values":["1.6413352568633854e-05","8.403415449720342e-06"]},{"year":1998,"values":["1.7625827240408398e-05","8.760258424445055e-06"]},{"year":1999,"values":["1.6684312868164852e-05","8.767074177740142e-06"]},{"year":2000,"values":["1.718248677207157e-05","8.318782420246862e-06"]},{"year":2001,"values":["1.7955338989850134e-05","8.572004844609182e-06"]},{"year":2002,"values":["1.946967859112192e-05","8.162312951753847e-06"]},{"year":2003,"values":["1.9407973013585433e-05","8.467093721264973e-06"]},{"year":2004,"values":["2.0384368326631375e-05","8.225829333241563e-06"]},{"year":2005,"values":["2.3101152692106552e-05","8.97733752935892e-06"]},{"year":2006,"values":["2.2615920897806063e-05","8.55432062962791e-06"]},{"year":2007,"values":["2.3267723008757457e-05","8.882171641744208e-06"]},{"year":2008,"values":["2.2660817194264382e-05","8.651396456116345e-06"]},{"year":2009,"values":["2.6777317543746904e-05","8.730603440199047e-06"]},{"year":2010,"values":["2.8601536541827954e-05","9.569655048835557e-06"]},{"year":2011,"values":["3.252708847867325e-05","9.83082463790197e-06"]},{"year":2012,"values":["3.0463073926512152e-05","1.1143390111101326e-05"]},{"year":2013,"values":["2.987279549415689e-05","1.0633508281898685e-05"]},{"year":2014,"values":["2.9899500077590346e-05","1.1598735000006855e-05"]},{"year":2015,"values":["2.9881872251280583e-05","1.1148455087095499e-05"]},{"year":2016,"values":["2.6667183192330413e-05","1.2677985068876296e-05"]},{"year":2017,"values":["3.095735883107409e-05","9.616325769457035e-06"]},{"year":2018,"values":["3.2062471291283146e-05","9.522907021164428e-06"]},{"year":2019,"values":["3.0246597816585563e-05","1.1059766620746814e-05"]},{"year":2020,"values":["3.367575482116081e-05","1.0759254109871108e-05"]},{"year":2021,"values":["3.345045115565881e-05","1.0783577636175323e-05"]},{"year":2022,"values":["3.262323298258707e-05","1.0573462532192934e-05"]}],"focus":[1960,1971],"selected":1966,"labels":{"label":"Comparaison annuelle interactive","compare":"Comparer","frequency":"Fréquence","rank":"Rang","window":"Période","focus":"Extrait","full":"Période entière","fraction":"Part du Viewer × 10⁶","annual":"Par an · Sans lissage","year":"Année sélectionnée","reading":"Valeurs annuelles","form":"Graphie","note":"Le rang repose sur les fractions non arrondies.","play":"Lire","pause":"Pause","previous":"Changement précédent","next":"Changement suivant","changes":"Changements en tête","comparisons":"Paires d’années comparables","hint":"Déplacez le curseur ou touchez le graphique. Les flèches passent au changement de tête suivant ou précédent.","fallback":"Le graphique statique et le CSV annuel figurent sur cette page.","error":"Données interactives indisponibles. Consultez le graphique statique et le CSV.","first":"Première année de cette période.","same":"Même graphie en tête","change":"Nouvelle graphie en tête","gap":"Ces deux années consécutives sont incomparables.","unranked":"Aucun rang strict pour cette année."}}</script>
+</section>
+  <div class="guide-links"><a download href="data/pair-fr.csv">Données annuelles (CSV)</a><a href="media/pair-fr.svg">Figure statique</a><a download href="data/sources.json">Requêtes</a></div>
+  <article class="guide-reading" id="evidence" aria-label="Guide de lecture">
+    <div class="kicker">Guide de lecture</div>
+    <p>Dans le corpus français de Google Books Ngram Viewer, <em>clef</em> arrive en tête en 1965 et <em>clé</em> en 1966. Le relevé archivé le 22 décembre 2026 donne un seul changement de tête sur 1900–2022. Il porte sur les deux requêtes en minuscules, avec respect de la casse et sans lissage.</p>
+<figure class="static-chart"><img src="media/pair-fr.svg" alt="Parts annuelles par million dans le corpus français, de 1900 à 2022. La courbe continue de ‘clé’ dépasse la courbe en tirets de ‘clef’ en 1966."></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Données annuelles"><table>
+<thead>
+<tr>
+<th>Année</th>
+<th align="right"><em>clé</em></th>
+<th align="right"><em>clef</em></th>
+<th>Forme en tête</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1965</td>
+<td align="right">7,365</td>
+<td align="right">7,972</td>
+<td><em>clef</em></td>
+</tr>
+<tr>
+<td>1966</td>
+<td align="right">8,466</td>
+<td align="right">8,144</td>
+<td><em>clé</em></td>
+</tr>
+</tbody></table>
+</div>
+<p>Les <a download href="data/sources.json">requêtes archivées et leurs empreintes</a> permettent d’identifier ce relevé. Le tableau présente les fractions du Viewer multipliées par un million, arrondies à trois décimales. Les deux fréquences augmentent entre ces années. Le croisement vient de la hausse plus marquée de <em>clé</em>. Pour comprendre ce que recouvrent ces séries, examinez des passages de la même période où la forme désigne, par exemple, un objet qui ouvre une serrure ou un signe de notation musicale. Un changement dans la répartition des contextes pourrait modifier les deux courbes. La date du croisement ne permet pas de dater une réforme orthographique.</p>
+
+    <section id="reproduce"><h2>Refaire la lecture à partir du relevé</h2>
+<p>Créez un environnement dans un dossier vide avec Python 3.11 ou ultérieur et <code>python -m venv .venv</code>. Activez-le avec <code>.\.venv\Scripts\Activate.ps1</code> dans PowerShell ou <code>source .venv/bin/activate</code> sur macOS et Linux. Installez ensuite la version publique utilisée ici.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-1" data-success="Copié">Copier</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-1">python -m pip install &quot;ngram-dynamics==0.2.1&quot;
+python -c &quot;import ngram_dynamics as nd; print(nd.__version__)&quot;
+usage-frequency --version
+trd --version</code></pre></div>
+<p>Enregistrez le <a download href="data/pair-fr.csv">relevé annuel français (CSV)</a> sous <code>pair-fr.csv</code> dans ce dossier, puis lancez <code>trd pair-fr.csv --endpoint 2022 --diagnostics</code>. Une fois le paquet installé et le fichier enregistré, cette vérification se fait hors ligne, sans copie du dépôt. Le tableau contient une ligne par graphie et par année. <code>group</code> vaut <code>fr</code> et <code>frequency</code> conserve la fraction d’origine, avant conversion par million.</p>
+<p>Les deux commandes ont leurs propres numéros de version. Les exemples utilisent la distribution 0.2.1 et la bibliothèque standard. Le modèle de tendance est facultatif. Pour l’utiliser, installez <code>python -m pip install &quot;ngram-dynamics[trend]==0.2.1&quot;</code>. La version de développement propose des profils de langue et des diagnostics supplémentaires. Elle lit toujours le CSV à quatre colonnes.</p>
+<h3>Vérifier ce que le programme compte</h3>
+<p>Ce test local utilise cinq années fictives. Enregistrez le code dans le même dossier sous <code>demo-fr.py</code>, puis lancez <code>python demo-fr.py</code>. Il crée un CSV en UTF-8 et s’arrête si le fichier existe déjà.</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-2" data-success="Copié">Copier</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-2">import csv
+from ngram_dynamics import analyze, diagnose
+
+terms = (&quot;clé&quot;, &quot;clef&quot;)
+values = [(&quot;0.4&quot;, &quot;0.2&quot;), (&quot;0.1&quot;, &quot;0.3&quot;), (&quot;0&quot;, &quot;0.2&quot;), (&quot;&quot;, &quot;0.4&quot;), (&quot;0.3&quot;, &quot;0.1&quot;)]
+rows = [
+    dict(group=&quot;demo&quot;, year=year, variant=term, frequency=value)
+    for year, scores in enumerate(values, 2000)
+    for term, value in zip(terms, scores, strict=True)
+]
+with open(&quot;demo-fr.csv&quot;, &quot;x&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+    out = csv.DictWriter(f, fieldnames=[&quot;group&quot;, &quot;year&quot;, &quot;variant&quot;, &quot;frequency&quot;])
+    out.writeheader()
+    out.writerows(rows)
+
+report = analyze(rows, endpoint=2004, top_k=1)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+<p>Le résultat <code>1 1</code> se lit comme un changement de tête sur une transition annuelle comparable, de 2000 à 2001. Une fraction positive établit un rang seulement si les autres formes sont aussi observées et si leurs valeurs permettent un ordre strict. Une égalité interrompt ce classement. Le zéro renvoyé en 2002 et la valeur manquante en 2003 l’interrompent également, pour deux raisons distinctes.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-3" data-success="Copié">Copier</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-3">trd demo-fr.csv --endpoint 2004 --top-k 1 --diagnostics --compare-zeros</code></pre></div>
+<p>L’option <code>--compare-zeros</code> donne un résultat JSON distinct en plaçant le zéro renvoyé après toute fraction positive. Un champ vide reste inconnu. <code>trd</code> et <code>temporal-rank</code> lancent le même outil. Avec <code>--top-k 1</code>, la version 0.2.1 affiche la première forme après vérification de l’ordre strict sur l’ensemble des candidates.</p>
+<h2>Contrôler la graphie envoyée au Viewer</h2>
+<p>Conservez l’accent de <em>clé</em> et consignez le choix de normalisation. La version 0.2.1 accepte <em>café</em> avec un é précomposé et refuse la séquence décomposée équivalente. Si vous convertissez vos chaînes en NFC, gardez aussi les chaînes originales. Les apostrophes, comme celle de <em>l’amour</em>, demandent leur propre vérification de segmentation. Pour comparer des fréquences, fixez le corpus, la période et la casse. Le dénominateur annuel dépend de l’ordre du n-gramme.</p>
+<p>La commande suivante envoie les deux graphies et le témoin positif <code>le</code>. Choisissez un nouveau dossier de sortie. <code>verify</code> examine les fichiers locaux. Conservez ensemble le manifeste, les réponses brutes et la table annuelle. Une nouvelle requête peut donner d’autres valeurs après une mise à jour du corpus ou du service.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-4" data-success="Copié">Copier</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-4">usage-frequency fetch --corpus fr --control &quot;le&quot; --term &quot;clé&quot; --term &quot;clef&quot; --start-year 1900 --end-year 2022 --output books-fr
+usage-frequency verify books-fr</code></pre></div>
+<p>Le script recompte les changements à partir des deux séries vérifiées. L’archive donne <code>1 122</code>, soit une inversion en 122 passages d’une année à la suivante. La graphie <em>clef</em> devance <em>clé</em> de 1900 à 1965 (66 ans), puis <em>clé</em> reste en tête de 1966 à 2022 (57 ans). Ce constat dépend des ouvrages retenus et de la façon dont ils ont été indexés.</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-5" data-success="Copié">Copier</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-5">import csv
+from pathlib import Path
+from ngram_dynamics import analyze, diagnose, verify
+
+folder = Path(&quot;books-fr&quot;)
+verify(folder)
+with (folder / &quot;annual.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+    rows = [
+        dict(group=r[&quot;corpus&quot;], year=r[&quot;year&quot;], variant=r[&quot;key&quot;], frequency=r[&quot;fraction&quot;])
+        for r in csv.DictReader(source) if r[&quot;channel&quot;] == &quot;term&quot;
+    ]
+report = analyze(rows, start_year=1900, endpoint=2022)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+</section>
+    <section id="cite"><h2>Sources et citation</h2>
+<p><a href="index.html">Retour au projet</a> · <a href="https://pypi.org/project/ngram-dynamics/">PyPI</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/usage-frequency.md">Mesure des fréquences</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/temporal-rank.md">Analyse des rangs</a> · <a href="https://books.google.com/ngrams/info">Google Books Ngram Viewer</a></p>
+<p>Hu, Z. (2026). <em>Ngram Dynamics</em> (<a href="https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1">v0.2.1</a>). <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/LICENSE">Licence MIT</a>.</p>
+</section>
+  </article>
+</main>
+<footer class="wrap"><span>© 2026 Zhiwen Hu · MIT</span><a download href="README.fr.md">Markdown ↓</a><a href="https://github.com/Computational-social-science/ngram-dynamics">Code source ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,260 @@
+{
+  "source": "https://books.google.com/ngrams/info",
+  "archive": "ngram-dynamics 0.2.1 / Usage Frequency 1.0.2",
+  "frequency_unit": "Dimensionless fraction by query-order corpus total",
+  "fraction_encoding": "Original annual.csv fraction text preserved verbatim",
+  "columns": {
+    "group": "original corpus",
+    "year": "calendar year",
+    "variant": "annual.csv key",
+    "frequency": "annual.csv fraction, unchanged"
+  },
+  "raw_response_included": false,
+  "cases": [
+    {
+      "language": "en",
+      "corpus": "en",
+      "terms": [
+        "color",
+        "colour"
+      ],
+      "control": "the",
+      "year_start": 1900,
+      "year_end": 2022,
+      "smoothing": 0,
+      "case_policy": "case-sensitive; input spelling preserved",
+      "retrieved_utc": "2026-12-22T15:36:23.523316+00:00",
+      "request_url": "https://books.google.com/ngrams/json?content=color%2Ccolour%2Cthe&year_start=1900&year_end=2022&corpus=en&smoothing=0",
+      "raw_sha256": "261d0475c70e6bc37947529c42b9d6d8d49344d8ff70d32c7c547b13263252f2",
+      "manifest_sha256": "eba48ef3c979dbd4ed519a7d327238fbf6fd537d3d0bfe1d54bb582b8d40905e",
+      "annual_sha256": "7a5a6ef2ef4201b16f634c5ac36dcfaa587486e793cf433a1991946eddc46819",
+      "csv": "pair-en.csv",
+      "csv_sha256": "fc2809e5d7debd847c6a155cea8279efc33df9522f607f458cd4aaef37bf6aeb"
+    },
+    {
+      "language": "zh-CN",
+      "corpus": "zh",
+      "terms": [
+        "电脑",
+        "计算机"
+      ],
+      "control": "的",
+      "year_start": 1970,
+      "year_end": 2022,
+      "smoothing": 0,
+      "case_policy": "case-sensitive; input spelling preserved",
+      "retrieved_utc": "2026-12-22T15:37:26.316080+00:00",
+      "request_url": "https://books.google.com/ngrams/json?content=%E7%94%B5%E8%84%91%2C%E8%AE%A1%E7%AE%97%E6%9C%BA%2C%E7%9A%84&year_start=1970&year_end=2022&corpus=zh&smoothing=0",
+      "raw_sha256": "a1913e70f3aa3c112ca6df319b1d11ac929755d9f7bf6956fb62b9bcb4b641fd",
+      "manifest_sha256": "dafabbb5cae45e86571eb0f0821ca10f203d18c7648aee7b4b57e9781fafd9bb",
+      "annual_sha256": "c736e9360c98676ea6e116e37b89c9f188caca4ccbd1e085320aca72d5d3c04a",
+      "csv": "pair-zh-CN.csv",
+      "csv_sha256": "c693e83cf389175cac6e22f953157d70eca0ae96ed80ebeba6d7c1ecb176573b"
+    },
+    {
+      "language": "fr",
+      "corpus": "fr",
+      "terms": [
+        "clé",
+        "clef"
+      ],
+      "control": "le",
+      "year_start": 1900,
+      "year_end": 2022,
+      "smoothing": 0,
+      "case_policy": "case-sensitive; input spelling preserved",
+      "retrieved_utc": "2026-12-22T15:36:36.874563+00:00",
+      "request_url": "https://books.google.com/ngrams/json?content=cl%C3%A9%2Cclef%2Cle&year_start=1900&year_end=2022&corpus=fr&smoothing=0",
+      "raw_sha256": "df39e058bb3b4cd63916a40bd6b707aa5afe16ea247be47a57aa886286c145b1",
+      "manifest_sha256": "4b824a29b583995bcb7cead1eb84a2eccb4e4c2c49430a9bbead9748dae81a9c",
+      "annual_sha256": "f91c7378e79922c150a9d332f629b76b18ac0bf98c739885e1e8338dc2eb8b7b",
+      "csv": "pair-fr.csv",
+      "csv_sha256": "6364e6191957cfd0dd96c3d45b2d530598dc52261d7c52da9bbf6de08c2252da"
+    },
+    {
+      "language": "de",
+      "corpus": "de",
+      "terms": [
+        "Straße",
+        "Strasse"
+      ],
+      "control": "der",
+      "year_start": 1900,
+      "year_end": 2022,
+      "smoothing": 0,
+      "case_policy": "case-sensitive; input spelling preserved",
+      "retrieved_utc": "2026-12-22T15:36:40.125943+00:00",
+      "request_url": "https://books.google.com/ngrams/json?content=Stra%C3%9Fe%2CStrasse%2Cder&year_start=1900&year_end=2022&corpus=de&smoothing=0",
+      "raw_sha256": "07c00b8af2e1f5ec7e54cbaa98e0e4574ad58dd3eabd4ee39dd1286790c2efec",
+      "manifest_sha256": "fb49fc605a49787b9f211fd90eb762354b0c0c6a2e55dceaa9c814b24bf74393",
+      "annual_sha256": "43fa37a197b65245dee4155145eb8561bbf7b7ebfba31d82ee92aeedd03c4ca6",
+      "csv": "pair-de.csv",
+      "csv_sha256": "91b14284cb3a12c394c5f5f09154156549de498d568e50da3e283bb94cdf13c3"
+    },
+    {
+      "language": "es",
+      "corpus": "es",
+      "terms": [
+        "solo",
+        "sólo"
+      ],
+      "control": "el",
+      "year_start": 1900,
+      "year_end": 2022,
+      "smoothing": 0,
+      "case_policy": "case-sensitive; input spelling preserved",
+      "retrieved_utc": "2026-12-22T15:36:43.425230+00:00",
+      "request_url": "https://books.google.com/ngrams/json?content=solo%2Cs%C3%B3lo%2Cel&year_start=1900&year_end=2022&corpus=es&smoothing=0",
+      "raw_sha256": "aa96a422b23c6a26e07e018e2967ceb4784e13aaca1fed9257227a85c9be9c3f",
+      "manifest_sha256": "a893b257c59d9fc396b2b170d09d8ed1f9b490dff6b2a75994ea70e2aee703b7",
+      "annual_sha256": "1ac373dafaf6c0aa5309f04e7990ef553b0b903a58ba009395c05860502f6114",
+      "csv": "pair-es.csv",
+      "csv_sha256": "b11499bd47ff7d3628b99c4f58ae520593c21267d8c194e7ee66848aa9ed3685"
+    },
+    {
+      "language": "it",
+      "corpus": "it",
+      "terms": [
+        "computer",
+        "calcolatore"
+      ],
+      "control": "il",
+      "year_start": 1970,
+      "year_end": 2022,
+      "smoothing": 0,
+      "case_policy": "case-sensitive; input spelling preserved",
+      "retrieved_utc": "2026-12-22T15:37:29.975401+00:00",
+      "request_url": "https://books.google.com/ngrams/json?content=computer%2Ccalcolatore%2Cil&year_start=1970&year_end=2022&corpus=it&smoothing=0",
+      "raw_sha256": "f7e8a44db4ae960154b90141cde2a089046c2b230d411c22334b0c9df2a8b893",
+      "manifest_sha256": "4639b03acd65b591d19d1c83b7a22ad84fc9c1cf051eb885ab7fc8129a144ece",
+      "annual_sha256": "7ed16b7b61bb70abe940ce69e55ab7757ed5d4bc056cd8adba10dd0a0641c0cc",
+      "csv": "pair-it.csv",
+      "csv_sha256": "fc3ab84e0a7706e23d2dfdfdd12952aeed49af80039c62aa013a54ea935442a3"
+    },
+    {
+      "language": "ru",
+      "corpus": "ru",
+      "terms": [
+        "компьютер",
+        "ЭВМ"
+      ],
+      "control": "и",
+      "year_start": 1970,
+      "year_end": 2022,
+      "smoothing": 0,
+      "case_policy": "case-sensitive; input spelling preserved",
+      "retrieved_utc": "2026-12-22T15:37:33.486221+00:00",
+      "request_url": "https://books.google.com/ngrams/json?content=%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%2C%D0%AD%D0%92%D0%9C%2C%D0%B8&year_start=1970&year_end=2022&corpus=ru&smoothing=0",
+      "raw_sha256": "5a5029a7f517fa69c20e055b2c794c94220e7e095e88757aecb5ad77a0ff96e6",
+      "manifest_sha256": "b2fcf49e360432e1a28a374a8f4ba597ddfcd4fbd2b6c8b3d3429817abc4212c",
+      "annual_sha256": "673e9d5c1970c8353e76c14f735718d773035f24bc7c93e1e33e09762c1c330c",
+      "csv": "pair-ru.csv",
+      "csv_sha256": "56fe8286c81240018d801ce81aa58544ba78a1c8731bb34e68cb507fde4ad58c"
+    },
+    {
+      "language": "he",
+      "corpus": "iw",
+      "terms": [
+        "טלוויזיה",
+        "טלויזיה"
+      ],
+      "control": "של",
+      "year_start": 1970,
+      "year_end": 2022,
+      "smoothing": 0,
+      "case_policy": "case-sensitive; input spelling preserved",
+      "retrieved_utc": "2026-12-22T15:37:36.976574+00:00",
+      "request_url": "https://books.google.com/ngrams/json?content=%D7%98%D7%9C%D7%95%D7%95%D7%99%D7%96%D7%99%D7%94%2C%D7%98%D7%9C%D7%95%D7%99%D7%96%D7%99%D7%94%2C%D7%A9%D7%9C&year_start=1970&year_end=2022&corpus=iw&smoothing=0",
+      "raw_sha256": "788696df860a3016a1f80657bb1b753d0058c0d16e56a754b0bad35d6d830a89",
+      "manifest_sha256": "b0fde104d8370656f374511a1e009e0677b6539eaf6fdaf9b0770b4d97bdc683",
+      "annual_sha256": "9d4b7d9f246bd7269131c55bcf3e2c6653f9f1d80677e06829222d0472af658d",
+      "csv": "pair-he.csv",
+      "csv_sha256": "10c56359b92f7d14f54e7240383302b5115330cf549db11d079db689c579c9c3"
+    }
+  ],
+  "supplement": {
+    "csv": "english-collections.csv",
+    "csv_sha256": "0506cc65be264d81f63c452517de73be9c86259efa60fed064e2ab463ac5f979",
+    "group_rule": "Corpus code / first form in the pair",
+    "cases": [
+      {
+        "group": "en-US/color",
+        "corpus": "en-US",
+        "terms": [
+          "color",
+          "colour"
+        ],
+        "retrieved_utc": "2026-12-22T15:36:26.794009+00:00",
+        "request_url": "https://books.google.com/ngrams/json?content=color%2Ccolour%2Cthe&year_start=1900&year_end=2022&corpus=en-US&smoothing=0",
+        "raw_sha256": "b8cdb1cc52b65a03d1baee7fcc598a1fb690831a5be4312dd4a7e3c08205cf1a",
+        "manifest_sha256": "57a8abaeeb22e6a914b0fafabc80f6a84640b31932ce80224d1382289625d86c",
+        "annual_sha256": "9c557d40a77aac39fb0495d657ab8c007443bf0e6503272d37e0554ea7c140a0"
+      },
+      {
+        "group": "en-GB/color",
+        "corpus": "en-GB",
+        "terms": [
+          "color",
+          "colour"
+        ],
+        "retrieved_utc": "2026-12-22T15:36:30.076032+00:00",
+        "request_url": "https://books.google.com/ngrams/json?content=color%2Ccolour%2Cthe&year_start=1900&year_end=2022&corpus=en-GB&smoothing=0",
+        "raw_sha256": "46a2d9c7ea255a6dda097c0e1e9c28cc2fbb7d1ec7696e3cf907b4792fa5dbb8",
+        "manifest_sha256": "e9de1dbf46f0ee0ab393cdae855cbcb563159e692fb3518ac87be41b167a516f",
+        "annual_sha256": "c7822956b8c9497c5ed78c40ef37cd502b047b221bc1d8d79da570c0c75d9149"
+      },
+      {
+        "group": "en-fiction/color",
+        "corpus": "en-fiction",
+        "terms": [
+          "color",
+          "colour"
+        ],
+        "retrieved_utc": "2026-12-22T15:36:33.490456+00:00",
+        "request_url": "https://books.google.com/ngrams/json?content=color%2Ccolour%2Cthe&year_start=1900&year_end=2022&corpus=en-fiction&smoothing=0",
+        "raw_sha256": "c8b66916280dad1e54f9ec1f1b4e54c4db4b486bffe75c002c740dff8a8e72c0",
+        "manifest_sha256": "9612df38beddedaecaa86c0b91547d4c6e78a454c8435db23bfb776293e959bd",
+        "annual_sha256": "42c64df0f72ce23bd7e4d22c9651e53d7d39ee35fd48bf014bca343325fb0a92"
+      },
+      {
+        "group": "en/toward",
+        "corpus": "en",
+        "terms": [
+          "toward",
+          "towards"
+        ],
+        "retrieved_utc": "2026-12-22T15:38:47.588124+00:00",
+        "request_url": "https://books.google.com/ngrams/json?content=toward%2Ctowards%2Ccolor%2Ccolour%2Cthe&year_start=1900&year_end=2022&corpus=en&smoothing=0",
+        "raw_sha256": "598bfcf7ec62a6622b809a8379b2438763a7be8f0f5dd621ebae2f58d3caa2f1",
+        "manifest_sha256": "e0d83b47e6d051bd2bab4f9a6e871b03c238dcf4da25c6ab5773535fdf829ce6",
+        "annual_sha256": "366935856f48cec5de7474391207885d7d1c528e3047af005021b25f0c7d1128"
+      },
+      {
+        "group": "en-US/toward",
+        "corpus": "en-US",
+        "terms": [
+          "toward",
+          "towards"
+        ],
+        "retrieved_utc": "2026-12-22T15:38:39.299186+00:00",
+        "request_url": "https://books.google.com/ngrams/json?content=toward%2Ctowards%2Ccolor%2Ccolour%2Cthe&year_start=1900&year_end=2022&corpus=en-US&smoothing=0",
+        "raw_sha256": "4b3ab13f8ec17338b47d0a7c4175fc2866e8902d2ed065241b9d3ea1d7527977",
+        "manifest_sha256": "979a5d2babe070f420ed4bf7d0b52b484e58cc9879c534abf57f1f4a42f7af9c",
+        "annual_sha256": "fbfc4130c38fe341476ad7cd8d91843b16eddb15500cb350fed5812f7bc79e55"
+      },
+      {
+        "group": "en-GB/toward",
+        "corpus": "en-GB",
+        "terms": [
+          "toward",
+          "towards"
+        ],
+        "retrieved_utc": "2026-12-22T15:38:43.944786+00:00",
+        "request_url": "https://books.google.com/ngrams/json?content=toward%2Ctowards%2Ccolor%2Ccolour%2Cthe&year_start=1900&year_end=2022&corpus=en-GB&smoothing=0",
+        "raw_sha256": "c3fdc6efff2b549bf0a46f7c2f1f2a3230f1551a6ea06f655469a9f5839ac5b5",
+        "manifest_sha256": "d29331bc22ebe68c01517a67a01a9ec13399c36d019af14024edb0b21f57b4fe",
+        "annual_sha256": "fdd6d25a5a7c64647cc4b9c135a96f21198c16fab484f88121875b91812f1def"
+      }
+    ]
+  }
+}

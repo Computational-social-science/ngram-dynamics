@@ -64,6 +64,12 @@ def observation(row):
     if variant not in VARIANT_TYPES:
         raise ValueError(f"Unknown variant_type: {variant!r}")
     spelling_parts(key, variant, form)
+    cell = _count_observation(row)
+    source = {field: text(row.get(field), field, field != "source") for field in SOURCE_FIELDS}
+    return {"canonical_key": key, "variant_form": form, "variant_type": variant, **cell, **source}
+
+
+def _count_observation(row):
     year = integer(row["year"], "year")
     if not START_YEAR <= year <= END_YEAR:
         raise ValueError(f"Year {year} outside {START_YEAR}–{END_YEAR}")
@@ -82,11 +88,7 @@ def observation(row):
         raise ValueError(f"Inconsistent observation_status and counts: {status!r}")
     if volume is not None and volume > count:
         raise ValueError("volume_count exceeds match_count")
-    source = {field: text(row.get(field), field, field != "source") for field in SOURCE_FIELDS}
-    return {
-        "canonical_key": key, "variant_form": form, "variant_type": variant, "year": year,
-        "match_count": count, "volume_count": volume, "observation_status": status, **source
-    }
+    return dict(year=year, match_count=count, volume_count=volume, observation_status=status)
 
 
 def unique_object(items):
@@ -105,20 +107,24 @@ def csv_records(reader):
 
 def load_observations(input_path):
     """Read typed annual observations and reject malformed CSV or JSONL."""
+    return _load_observations(input_path, REQUIRED_FIELDS, observation)
+
+
+def _load_observations(input_path, required_fields, observer):
     input_path = Path(input_path)
     suffix = input_path.suffix.lower()
     with input_path.open(encoding="utf-8-sig", newline="") as stream:
         if suffix == ".csv":
             reader = csv.DictReader(stream, strict=True)
             names = reader.fieldnames or []
-            if len(names) != len(set(names)) or not REQUIRED_FIELDS <= set(names):
+            if len(names) != len(set(names)) or not required_fields <= set(names):
                 raise ValueError("CSV needs unique headers and all required fields")
             rows = csv_records(reader)
         elif suffix == ".jsonl":
             rows = (json.loads(line, object_pairs_hook=unique_object) for line in stream if line.strip())
         else:
             raise ValueError(f"Unsupported input format: {suffix}. Use CSV or JSONL.")
-        return [observation(row) for row in rows]
+        return [observer(row) for row in rows]
 
 
 def align_trivariant_series(rows, start_year=START_YEAR, end_year=END_YEAR, *,
@@ -234,31 +240,48 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write-sample", type=Path, help="Write the synthetic filmmaker example")
     mode.add_argument("--input", type=Path, help="Source-identified annual count CSV or JSONL")
-    parser.add_argument("--output-csv", type=Path, default=Path("trivariant_1800_2022_aligned.csv"))
-    parser.add_argument("--start-year", type=int, default=START_YEAR)
-    parser.add_argument("--end-year", type=int, default=END_YEAR)
-    parser.add_argument("--available-start-year", type=int, default=START_YEAR,
+    parser.add_argument("--roster", type=Path, help="Declared candidate roster JSON for long-form count alignment")
+    parser.add_argument("--output-csv", type=Path)
+    parser.add_argument("--start-year", type=int)
+    parser.add_argument("--end-year", type=int)
+    parser.add_argument("--available-start-year", type=int,
                         help="First year covered by every supplied source")
-    parser.add_argument("--available-end-year", type=int, default=END_YEAR,
+    parser.add_argument("--available-end-year", type=int,
                         help="Last year covered by every supplied source")
     parser.add_argument("--assume-compatible-exclusive-counts", action="store_true",
-                        help="Certify that the three raw match counts share a universe and do not overlap")
+                        help="Certify that candidate match counts share a universe and do not overlap")
     args = parser.parse_args(argv)
     try:
         if args.write_sample is not None:
+            if (any(value is not None for key, value in vars(args).items()
+                    if key not in {"write_sample", "input", "assume_compatible_exclusive_counts"})
+                    or args.assume_compatible_exclusive_counts):
+                parser.error("--write-sample cannot be combined with alignment options")
             create_sample_data(args.write_sample)
             print(f"Wrote synthetic filmmaker example to {args.write_sample}")
         else:
-            aligned = align_trivariant_series(
-                load_observations(args.input), args.start_year, args.end_year,
-                assume_compatible_exclusive_counts=args.assume_compatible_exclusive_counts,
-                available_start_year=args.available_start_year,
-                available_end_year=args.available_end_year,
-            )
-            write_aligned_csv(aligned, args.output_csv)
-            print(f"Wrote {len(aligned)} source-specific annual rows to {args.output_csv}")
+            _align_file(args)
     except (ValueError, OSError, csv.Error) as error:
         parser.error(str(error))
+
+
+def _align_file(args):
+    limits = dict(start_year=START_YEAR, end_year=END_YEAR,
+                  available_start_year=START_YEAR, available_end_year=END_YEAR)
+    settings = {key: value if getattr(args, key) is None else getattr(args, key)
+                for key, value in limits.items()}
+    settings["assume_compatible_exclusive_counts"] = args.assume_compatible_exclusive_counts
+    if args.roster is None:
+        rows = align_trivariant_series(load_observations(args.input), **settings)
+        output = args.output_csv or Path("trivariant_1800_2022_aligned.csv")
+        write_aligned_csv(rows, output)
+    else:
+        from .variants import VARIANT_OUTPUT_FIELDS, align_roster_file
+
+        rows = align_roster_file(args.input, args.roster, **settings)
+        output = args.output_csv or Path("variant_counts_aligned.csv")
+        write_csv(rows, output, VARIANT_OUTPUT_FIELDS)
+    print(f"Wrote {len(rows)} source-specific annual rows to {output}")
 
 
 if __name__ == "__main__":

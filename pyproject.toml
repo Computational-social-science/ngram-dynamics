@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ngram-dynamics"
-version = "0.2.1"
+version = "0.3.0.dev6"
 description = "Verified annual n-gram retrieval and temporal rank dynamics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -18,10 +18,13 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+inference = ["scipy>=1.11"]
 trend = ["numpy>=1.26", "scipy>=1.11", "statsmodels>=0.14"]
 test = ["pytest>=8", "numpy>=1.26", "scipy>=1.11", "statsmodels>=0.14"]
 
 [project.scripts]
+turning-years = "temporal_rank.__main__:turning_main"
+ngram-audit = "ngram_dynamics.audit:main"
 usage-frequency = "usage_frequency.cli:main"
 trd = "temporal_rank.__main__:main"
 temporal-rank = "temporal_rank.__main__:main"
@@ -36,6 +39,9 @@ packages = ["src/ngram_dynamics", "src/temporal_rank", "src/usage_frequency"]
 
 [tool.hatch.build.targets.sdist]
 include = [
+    "/docs/i18n/data", "/docs/rank-evidence.md", "/docs/multilingual-observations.md",
+    "/docs/language-review.csv", "/docs/usage-frequency.md", "/docs/edition-checks.json",
+    "/docs/temporal-rank.md", "/docs/uncertainty.md", "/scripts/check_external.py",
     "/src", "/tests", "/examples", "/LICENSE", "/README.md",
     "/CITATION.cff", "/CITATION.bib", "/pyproject.toml",
 ]

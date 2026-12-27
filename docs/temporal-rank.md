@@ -1,5 +1,7 @@
 # Temporal rank dynamics
 
+The [eight-language example](multilingual-observations.md) shows how to match annual transitions and check the evidence for a common denominator.
+
 Temporal Rank Dynamics (TRD) analyzes annual variant frequencies. It reports yearly ranks, rank occupant changes, leader runs and entry or exit from a displayed list. The empirical definitions follow [Iñiguez, Pineda, Gershenson and Barabási (2022), *Dynamics of ranking*, Nature Communications 13, 1646](https://www.nature.com/articles/s41467-022-29256-x), including Fig. 1 and [Supplementary Information §§S3.1–S3.6](https://pmc.ncbi.nlm.nih.gov/articles/PMC8960905/).
 
 ## Install and run

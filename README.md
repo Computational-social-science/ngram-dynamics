@@ -1,5 +1,7 @@
 # Ngram Dynamics
 
+**English** · [简体中文](docs/i18n/README.zh-CN.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Italiano](docs/i18n/README.it.md) · [Русский](docs/i18n/README.ru.md) · [עברית](docs/i18n/README.he.md)
+
 [![PyPI](https://img.shields.io/pypi/v/ngram-dynamics.svg)](https://pypi.org/project/ngram-dynamics/)
 
 [![Tests](https://github.com/Computational-social-science/ngram-dynamics/actions/workflows/ci.yml/badge.svg)](https://github.com/Computational-social-science/ngram-dynamics/actions/workflows/ci.yml)

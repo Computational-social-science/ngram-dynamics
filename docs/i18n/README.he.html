@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>איזה כתיב נשאר שכיח יותר בספרים בעברית? · Ngram Dynamics</title>
+  <meta name="description" content="בכל שנה מ־1970 עד 2022 היה הכתיב טלוויזיה שכיח יותר מהכתיב טלויזיה בספרים בעברית. כיצד השתנה הפער ביניהם?">
+  <link rel="stylesheet" href="../explorer.css">
+  <link rel="stylesheet" href="../cases.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="guide-motion.css">
+  <link rel="stylesheet" href="guide-explorer.css">
+  <script defer src="guide-lead.js"></script>
+  <script defer src="guide-explorer.js"></script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="home-banner">
+  <nav class="wrap home-nav" aria-label="ניווט">
+    <a class="brand" href="index.html"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </svg>Ngram Dynamics</a>
+    <a href="#explore">תרשימים</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">ציטוט</a>
+    <a class="repo" href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+  </nav>
+  <nav class="wrap guide-navigation" aria-label="בחירת שפה"><a lang="en" dir="auto" hreflang="en" href="index.html">English</a>
+<a lang="zh-CN" dir="auto" hreflang="zh-CN" href="README.zh-CN.html">简体中文</a>
+<a lang="fr" dir="auto" hreflang="fr" href="README.fr.html">Français</a>
+<a lang="de" dir="auto" hreflang="de" href="README.de.html">Deutsch</a>
+<a lang="es" dir="auto" hreflang="es" href="README.es.html">Español</a>
+<a lang="it" dir="auto" hreflang="it" href="README.it.html">Italiano</a>
+<a lang="ru" dir="auto" hreflang="ru" href="README.ru.html">Русский</a>
+<span lang="he" dir="auto" aria-current="page">עברית</span></nav>
+  <div class="wrap home-lead">
+    <div class="home-intro">
+      <p class="kicker">ספרים בעברית · <bdi>1970–2022</bdi></p>
+      <h1>שני כתיבים.<br><span>אותו סדר.</span></h1>
+      <p>בכל שנה מ־1970 עד 2022 היה הכתיב <i>טלוויזיה</i> שכיח יותר מהכתיב <i>טלויזיה</i> בספרים בעברית. כיצד השתנה הפער ביניהם?</p>
+      <div class="home-actions"><a class="primary" href="#explore">עיון בנתונים השנתיים <span aria-hidden="true">↓</span></a><a href="#reproduce">שחזור החישוב <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="lead-figure" aria-labelledby="lead-plot-caption" data-idle>
+    <figcaption id="lead-plot-caption">
+      <div class="lead-caption-bar"><span class="kicker">Google Books · עברית</span>
+        <button type="button" id="lead-replay" data-play="המשך" data-pause="השהיה" hidden>השהיה</button>
+      </div>
+      <strong>שכיחות למיליון</strong>
+    </figcaption>
+    <svg class="lead-chart guide-plot" dir="ltr" viewBox="0 0 476 220" role="img" aria-labelledby="lead-chart-title lead-chart-desc">
+      <title id="lead-chart-title">שכיחות למיליון · 1970–2022</title>
+      <desc id="lead-chart-desc">1970 · ‘טלוויזיה’ #1 · 5.15 / ‘טלויזיה’ #2 · 0.89. 2022 · ‘טלוויזיה’ #1 · 6.67 / ‘טלויזיה’ #2 · 1.46 (למיליון). הקווים מחברים רק את השנה הראשונה והאחרונה. את כל השנים אפשר לבדוק בתרשים למטה.</desc>
+      <path class="rank-guide" d="M78 166V30H449V166Z M78 98H449"/>
+    <path class="rank-guide rank-endpoints" d="M117 30V166 M409 30V166"/>
+    <path class="rank-year-highlight at-start" d="M117 30V166"/>
+    <path class="rank-year-highlight at-end" d="M409 30V166"/>
+    <g class="rank-axes">
+      <text x="62" y="37" text-anchor="end">8</text><text x="62" y="105" text-anchor="end">4</text><text x="62" y="173" text-anchor="end">0</text>
+      <text x="117" y="202" text-anchor="middle">1970</text><text x="409" y="202" text-anchor="middle">2022</text>
+    </g>
+    <g class="rank-track" data-series="0">
+      <defs><path id="curve-0" pathLength="100" d="M117 78.497C225 78.497 301 52.685 409 52.685"/></defs>
+      <use class="rank-line" href="#curve-0"/>
+      <use class="rank-trail rank-halo" href="#curve-0" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-0" aria-hidden="true"/>
+      <circle class="rank-endpoint is-leader" cx="117" cy="78.497" r="6"/><circle class="rank-endpoint is-leader" cx="409" cy="52.685" r="6"/>
+      <circle class="replay-marker" style="offset-path:path('M117 78.497C225 78.497 301 52.685 409 52.685')" r="7.5" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-0" aria-hidden="true"/>
+    </g>
+<g class="rank-track secondary" data-series="1">
+      <defs><path id="curve-1" pathLength="100" d="M117 150.909C225 150.909 301 141.259 409 141.259"/></defs>
+      <use class="rank-line" href="#curve-1"/>
+      <use class="rank-trail rank-halo" href="#curve-1" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-1" aria-hidden="true"/>
+      <path class="rank-endpoint rank-diamond" d="M117 150.909m0 -8 8 8-8 8-8-8Z"/><path class="rank-endpoint rank-diamond" d="M409 141.259m0 -8 8 8-8 8-8-8Z"/>
+      <path class="replay-marker rank-diamond" style="offset-path:path('M117 150.909C225 150.909 301 141.259 409 141.259')" d="M0 -9 9 0 0 9-9 0Z" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-1" aria-hidden="true"/>
+    </g>
+    </svg>
+    <ul class="lead-legend" dir="ltr"><li><button type="button" class="legend-key" data-series="0" aria-pressed="false" data-first="#1 · 5.15" data-last="#1 · 6.67" data-label="‘טלוויזיה’ · למיליון"><i class="legend-dot" aria-hidden="true"></i><bdi>‘טלוויזיה’</bdi></button></li><li><button type="button" class="legend-key" data-series="1" aria-pressed="false" data-first="#2 · 0.89" data-last="#2 · 1.46" data-label="‘טלויזיה’ · למיליון"><i class="legend-diamond" aria-hidden="true"></i><bdi>‘טלויזיה’</bdi></button></li></ul>
+    <div id="lead-reading" class="lead-reading">
+      <span class="reading-label">הכתיב השכיח בכל שנה</span>
+      <span class="reading-year" dir="ltr">1970 <strong><bdi>‘טלוויזיה’</bdi></strong></span><span class="reading-year" dir="ltr">2022 <strong><bdi>‘טלוויזיה’</bdi></strong></span>
+    </div>
+    <p class="lead-scope">הקווים מחברים רק את השנה הראשונה והאחרונה. את כל השנים אפשר לבדוק בתרשים למטה.</p>
+    <div class="lead-foot"><a href="#evidence">נתונים ושיטה</a><a href="data/pair-he.csv" download>CSV ↓</a></div>
+  </figure>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <header class="demo-lead">
+    <div class="kicker">Google Books &nbsp; / &nbsp; שכיחות ודירוג &nbsp; / &nbsp; <bdi>1970–2022</bdi></div>
+    <h2>איזה כתיב נשאר שכיח יותר בספרים בעברית?</h2>
+  </header>
+  <section id="explore" class="guide-explorer" lang="he" dir="rtl" data-view="both" aria-label="השוואה שנתית אינטראקטיבית">
+  <noscript><p class="guide-fallback">התרשים הסטטי וקובץ ה־CSV השנתי מופיעים בדף זה.</p></noscript>
+  <p class="guide-fallback" id="guide-error" role="status" hidden>הנתונים האינטראקטיביים לא נטענו. אפשר לעיין בתרשים הסטטי ובקובץ ה־CSV.</p>
+  <div id="guide-interactive" hidden>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="השוואה שנתית אינטראקטיבית">
+        <button type="button" data-mode="both" aria-pressed="true">השוואה</button><button type="button" data-mode="frequency" aria-pressed="false">שכיחות</button><button type="button" data-mode="rank" aria-pressed="false">דירוג</button>
+      </div>
+      <div class="windows" role="group" aria-label="תקופה">
+        <button type="button" data-window="focus" aria-pressed="true">חלון נבחר <bdi dir="ltr">2011–2022</bdi></button><button type="button" data-window="full" aria-pressed="false">כל התקופה <bdi dir="ltr">1970–2022</bdi></button>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="plotArea">
+        <div id="rawPanel">
+          <div class="chartTop"><span class="axis" id="guide-fraction">שיעור ב־Viewer × 10⁶</span><span>שנתי · ללא החלקה · <bdi>iw</bdi></span></div>
+          <svg id="rawPlot" dir="ltr" role="img" aria-labelledby="guide-fraction" aria-describedby="legend"></svg>
+        </div>
+        <div id="rankPanel">
+          <div class="chartTop"><span id="axis">דירוג</span></div>
+          <svg id="plot" dir="ltr" role="img" aria-labelledby="axis" aria-describedby="legend"></svg>
+        </div>
+        <ul id="legend"><li><i class="symbol s0" aria-hidden="true"></i><bdi>‘טלוויזיה’</bdi></li><li><i class="symbol s1" aria-hidden="true"></i><bdi>‘טלויזיה’</bdi></li></ul>
+        <div class="runner" dir="ltr">
+          <button id="play" type="button">הפעלה</button>
+          <label class="sr" for="year">השנה שנבחרה</label>
+          <input id="year" aria-describedby="guide-hint" type="range" min="2011" max="2022" value="2022" step="1">
+          <button id="previous" type="button" aria-label="החילוף הקודם" title="החילוף הקודם">←</button>
+          <button id="next" type="button" aria-label="החילוף הבא" title="החילוף הבא">→</button>
+        </div>
+        <small class="hint" id="guide-hint">גררו את המחוון או בחרו נקודה בגרף. החצים עוברים בין חילופים בראש הדירוג.</small>
+      </div>
+      <aside aria-label="נתונים לשנה">
+        <div class="yearHead"><output id="picked" for="year">2022</output></div>
+        <table>
+          <thead><tr><th scope="col">דירוג</th><th scope="col">צורה</th><th scope="col">שיעור ב־Viewer × 10⁶</th></tr></thead>
+          <tbody id="order"></tbody>
+        </table>
+        <p id="movement" aria-live="polite" aria-atomic="true"></p>
+        <small>הדירוג מבוסס על השיעורים לפני עיגול.</small>
+      </aside>
+    </div>
+    <div class="readout">
+      <dl><div><dt>חילופים בראש הדירוג</dt><dd id="changes">—</dd></div>
+          <div><dt>זוגות שנים שאפשר להשוות</dt><dd id="comparisons">—</dd></div></dl>
+    </div>
+  </div>
+  <script type="application/json" id="guide-explorer-model">{"lang":"he","corpus":"iw","terms":["טלוויזיה","טלויזיה"],"rows":[{"year":1970,"values":["5.147227966517676e-06","8.87681494532444e-07"]},{"year":1971,"values":["3.889582330884878e-06","7.969745183800114e-07"]},{"year":1972,"values":["2.7428784505900694e-06","6.970351478230441e-07"]},{"year":1973,"values":["5.938084541412536e-06","9.228924682247452e-07"]},{"year":1974,"values":["4.85154760099249e-06","1.0600019777484704e-06"]},{"year":1975,"values":["4.915237695968244e-06","1.7490352774984785e-06"]},{"year":1976,"values":["4.373093815956963e-06","1.2608920769707765e-06"]},{"year":1977,"values":["6.566634965565754e-06","2.2406422885978827e-06"]},{"year":1978,"values":["5.547430191654712e-06","1.5749801605124958e-06"]},{"year":1979,"values":["5.216179033595836e-06","1.8988074543813127e-06"]},{"year":1980,"values":["5.279959168547066e-06","2.7752641926781507e-06"]},{"year":1981,"values":["8.937564416555688e-06","1.799339543140377e-06"]},{"year":1982,"values":["5.5109558161348104e-06","4.486430498218397e-06"]},{"year":1983,"values":["4.008550149592338e-06","1.1367529850758729e-06"]},{"year":1984,"values":["5.242890892986907e-06","2.7781393328041304e-06"]},{"year":1985,"values":["5.544995019590715e-06","1.6494080909978948e-06"]},{"year":1986,"values":["7.30307647245354e-06","1.326492224507092e-06"]},{"year":1987,"values":["9.403184776601847e-06","2.8914394079038175e-06"]},{"year":1988,"values":["6.082034815335646e-06","1.16166870611778e-06"]},{"year":1989,"values":["5.767543370893691e-06","1.2407488156895852e-06"]},{"year":1990,"values":["4.269790224498138e-06","1.6672963738528779e-06"]},{"year":1991,"values":["5.1597012316051405e-06","1.6414855963375885e-06"]},{"year":1992,"values":["6.307566764007788e-06","1.4382638937604497e-06"]},{"year":1993,"values":["5.535893251362722e-06","1.748991394379118e-06"]},{"year":1994,"values":["1.0293480045220349e-05","2.7031196623283904e-06"]},{"year":1995,"values":["7.080054274410941e-06","9.218820196110755e-07"]},{"year":1996,"values":["8.031201105040964e-06","1.013180394693336e-06"]},{"year":1997,"values":["8.676332981849555e-06","8.338194561474666e-07"]},{"year":1998,"values":["8.847611752571538e-06","8.486917977279518e-07"]},{"year":1999,"values":["7.219731742225122e-06","6.132315206741623e-07"]},{"year":2000,"values":["8.022167094168253e-06","9.010152552946238e-07"]},{"year":2001,"values":["6.1843256844440475e-06","5.687924726771598e-07"]},{"year":2002,"values":["7.895624548837077e-06","4.281872065803327e-07"]},{"year":2003,"values":["9.579322068020701e-06","3.1101697572921694e-07"]},{"year":2004,"values":["9.129104910243768e-06","5.039420898356184e-07"]},{"year":2005,"values":["9.857591976469848e-06","1.0064394473374705e-06"]},{"year":2006,"values":["1.11709241537028e-05","5.910783897888905e-07"]},{"year":2007,"values":["1.3606363609142136e-05","2.531176050979411e-07"]},{"year":2008,"values":["9.357298040413298e-06","1.7439694488530222e-07"]},{"year":2009,"values":["9.358744136989117e-06","1.7594774703866278e-07"]},{"year":2010,"values":["6.774834673706209e-06","1.342573909823841e-07"]},{"year":2011,"values":["3.4890442748292116e-06","2.208255800439929e-08"]},{"year":2012,"values":["7.497046681237407e-06","2.357561754706694e-07"]},{"year":2013,"values":["5.8279083532397635e-06","1.714090672066959e-06"]},{"year":2014,"values":["3.147428515148931e-06","8.865995937412663e-08"]},{"year":2015,"values":["6.100232894823421e-06","1.487861709392746e-07"]},{"year":2016,"values":["1.502507871009584e-06","1.4658613167739531e-07"]},{"year":2017,"values":["1.0215930160484277e-05","8.238653492753656e-08"]},{"year":2018,"values":["1.836235128394037e-06","1.0201306110957375e-07"]},{"year":2019,"values":["5.508868525794242e-06","6.260077611841552e-08"]},{"year":2020,"values":["2.1865000690013403e-06","5.7539477182899645e-08"]},{"year":2021,"values":["3.717747176779085e-06","5.948395553900809e-08"]},{"year":2022,"values":["6.665569344477262e-06","1.4553644405168598e-06"]}],"focus":[2011,2022],"selected":2022,"labels":{"label":"השוואה שנתית אינטראקטיבית","compare":"השוואה","frequency":"שכיחות","rank":"דירוג","window":"תקופה","focus":"חלון נבחר","full":"כל התקופה","fraction":"שיעור ב־Viewer × 10⁶","annual":"שנתי · ללא החלקה","year":"השנה שנבחרה","reading":"נתונים לשנה","form":"צורה","note":"הדירוג מבוסס על השיעורים לפני עיגול.","play":"הפעלה","pause":"השהיה","previous":"החילוף הקודם","next":"החילוף הבא","changes":"חילופים בראש הדירוג","comparisons":"זוגות שנים שאפשר להשוות","hint":"גררו את המחוון או בחרו נקודה בגרף. החצים עוברים בין חילופים בראש הדירוג.","fallback":"התרשים הסטטי וקובץ ה־CSV השנתי מופיעים בדף זה.","error":"הנתונים האינטראקטיביים לא נטענו. אפשר לעיין בתרשים הסטטי ובקובץ ה־CSV.","first":"השנה הראשונה בתקופה שנבחרה.","same":"הצורה המובילה לא השתנתה","change":"הצורה המובילה התחלפה","gap":"אי אפשר להשוות בין שתי השנים הסמוכות.","unranked":"אין דירוג חד־משמעי לשנה זו."}}</script>
+</section>
+  <div class="guide-links"><a download href="data/pair-he.csv">נתונים שנתיים (CSV)</a><a href="media/pair-he.svg">תרשים סטטי</a><a download href="data/sources.json">שאילתות</a></div>
+  <article class="guide-reading" id="evidence" aria-label="מדריך לקריאה">
+    <div class="kicker">מדריך לקריאה</div>
+    <p>בכל אחת מ־53 השנים מ־1970 עד 2022, הכתיב <em>טלוויזיה</em> היה שכיח יותר מן הכתיב <em>טלויזיה</em> באוסף הספרים בעברית של Google Books Ngram Viewer. כך עולה מן התשובה שנשמרה ב־22 בדצמבר 2026. בבקשה הזאת מזהה האוסף הוא <code>iw</code>, נשמרת ההבחנה בין אותיות גדולות וקטנות, וההחלקה מבוטלת בעזרת <code>smoothing=0</code>.</p>
+<figure class="static-chart"><img src="media/pair-he.svg" alt="תדירויות שנתיות למיליון באוסף הספרים בעברית. הקו הרציף של ‘טלוויזיה’ נמצא מעל הקו המקווקו של ‘טלויזיה’ לאורך התקופה."></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="נתונים שנתיים"><table>
+<thead>
+<tr>
+<th>צורת כתיב</th>
+<th align="right">1970</th>
+<th align="right">2022</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>טלוויזיה</em></td>
+<td align="right">5.15</td>
+<td align="right">6.67</td>
+</tr>
+<tr>
+<td><em>טלויזיה</em></td>
+<td align="right">0.89</td>
+<td align="right">1.46</td>
+</tr>
+</tbody></table>
+</div>
+<p>הגרף והטבלה מציגים את השיעור השנתי של ה־Viewer כפול מיליון. מכנה השיעור הוא כלל רצפי המילים באותו אורך באוסף ובשנה הנתונים. הערכים בטבלה מעוגלים. הסדר נשמר בכל 52 זוגות השנים העוקבות שניתן להשוות, גם כשהפער בין שתי העקומות משתנה.</p>
+<p><a download href="data/pair-he.csv">הורדת סדרות התדירות בעברית כקובץ CSV</a> · <a download href="data/sources.json">פרטי הבקשה, תאריך וטביעות SHA-256</a></p>
+<h2>מה בודקים בכתיב עברי?</h2>
+<p>כאן משווים שתי מחרוזות ללא ניקוד, שנבדלות במספר אותיות הווי״ו. בבדיקה של צורות מנוקדות יש לשמור בנפרד את המחרוזת המקורית ואת המחרוזת שנשלחה, ולבדוק מה התקבל בתשובת ה־Viewer. סימני ניקוד עשויים להידחות בהכנת בקשה. אם הוסר ניקוד, יש לתעד זאת כפעולת עיבוד. התדירויות של שתי צורות הכתיב ללא ניקוד אינן מזהות את ההגייה. תצוגה מימין לשמאל נוגעת לאופן הקריאה בלבד. במחרוזות שבקוד ובקובץ שומרים על סדר התווים המקורי.</p>
+
+    <section id="reproduce"><h2>התקנה ושימוש בקובץ השמור</h2>
+<p>נדרשת גרסת Python 3.11 ומעלה. בתיקייה ריקה מריצים את הפקודה <code>python -m venv .venv</code>. ב־PowerShell מפעילים את הסביבה בעזרת <code>.\.venv\Scripts\Activate.ps1</code>, וב־macOS או ב־Linux בעזרת <code>source .venv/bin/activate</code>. גרסת החבילה היא 0.2.1, ולכל פקודה יש מספר גרסה משלה.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-1" data-success="הועתק">העתקה</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-1">python -m pip install &quot;ngram-dynamics==0.2.1&quot;
+python -c &quot;import ngram_dynamics as nd; print(nd.__version__)&quot;
+usage-frequency --version
+trd --version</code></pre></div>
+<p>לאחר ההתקנה מורידים את <code>pair-he.csv</code> לתיקייה הנוכחית ומריצים את הפקודה הבאה באותה תיקייה, בלי להוריד את מאגר הקוד ובלי לפנות שוב ל־Viewer.</p>
+<p><code>trd pair-he.csv --endpoint 2022 --diagnostics</code></p>
+<p>בקובץ יש שורה לכל צורת כתיב בכל שנה. העמודות הן <code>group</code>,‏ <code>year</code>,‏ <code>variant</code> ו־<code>frequency</code>. העמודה הראשונה מכילה את מזהה האוסף <code>iw</code>, והאחרונה את השיעור המקורי של ה־Viewer. בסעיף <code>leader_changes</code> של דוח ה־JSON מתקבלים אפס שינויים ב־52 זוגות שנים עוקבות שניתנים להשוואה.</p>
+<h2>איך מבדילים בין אפס לבין נתון חסר?</h2>
+<p>שומרים את קוד ה־Python בקובץ <code>demo.py</code> בקידוד UTF-8 ומריצים <code>python demo.py</code> ללא חיבור לרשת. הקוד כותב <strong>תדירויות מדומות</strong> לקובץ <code>demo-he.csv</code> ועוצר אם קובץ בשם זה כבר קיים.</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-2" data-success="הועתק">העתקה</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-2">import csv
+from ngram_dynamics import analyze, diagnose
+
+terms = (&quot;טלוויזיה&quot;, &quot;טלויזיה&quot;)
+values = [(&quot;0.4&quot;, &quot;0.2&quot;), (&quot;0.1&quot;, &quot;0.3&quot;), (&quot;0&quot;, &quot;0.2&quot;), (&quot;&quot;, &quot;0.4&quot;), (&quot;0.3&quot;, &quot;0.1&quot;)]
+rows = [
+    dict(group=&quot;demo&quot;, year=year, variant=term, frequency=value)
+    for year, scores in enumerate(values, 2000)
+    for term, value in zip(terms, scores, strict=True)
+]
+with open(&quot;demo-he.csv&quot;, &quot;x&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+    out = csv.DictWriter(f, fieldnames=[&quot;group&quot;, &quot;year&quot;, &quot;variant&quot;, &quot;frequency&quot;])
+    out.writeheader()
+    out.writerows(rows)
+
+report = analyze(rows, endpoint=2004, top_k=1)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+<p>הפלט <code>1 1</code> מציין שינוי אחד בזוג השנים היחיד שאפשר להשוות, 2000 ו־2001. כדי לקבוע סדר רגיל נדרשות תדירויות חיוביות ושונות לשתי הצורות. אפס שהוחזר ב־2002 ותא ריק ב־2003 קוטעים את הרצף. גם בשנה עם שוויון אין סדר חד־משמעי. החישוב משווה שנים עוקבות בלבד, ולכן אינו מדלג מעל הפער אל 2004.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-3" data-success="הועתק">העתקה</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-3">trd demo-he.csv --endpoint 2004 --top-k 1 --diagnostics --compare-zeros</code></pre></div>
+<p>הפקודות <code>trd</code> ו־<code>temporal-rank</code> מפעילות את אותו הכלי. בגרסה 0.2.1 גם <code>--top-k 1</code> דורש דירוג מלא ללא שוויון. האפשרות <code>--compare-zeros</code> מוסיפה חישוב שבו אפס שהוחזר מדורג מתחת לכל ערך חיובי. ערך חסר נשאר בלתי ידוע.</p>
+<h2>פנייה חדשה לאוסף הספרים</h2>
+<p>בוחרים תיקיית פלט חדשה. בבקשה המקוונת משתמשים ב־<code>iw</code> כמזהה האוסף בעברית וב־<code>של</code> כמילת ביקורת חיובית. שומרים את המניפסט עם התשובות המקוריות כדי לאמת אותן מקומית. תשובה חדשה עשויה להיות שונה מזו שנשמרה בארכיון.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-4" data-success="הועתק">העתקה</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-4">usage-frequency fetch --corpus iw --control &quot;של&quot; --term &quot;טלוויזיה&quot; --term &quot;טלויזיה&quot; --start-year 1970 --end-year 2022 --output books-he
+usage-frequency verify books-he</code></pre></div>
+<p>שומרים את הקוד הבא בתור <code>analyze.py</code> ומריצים <code>python analyze.py</code> מהתיקייה שמכילה את <code>books-he</code>. הקוד מאמת את התשובה ומחשב את השינויים בשתי הסדרות. עבור התשובה הארכיונית הפלט הוא <code>0 52</code>. המספר הראשון הוא מספר השינויים והמספר השני הוא מספר זוגות השנים העוקבות שניתן להשוות.</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-5" data-success="הועתק">העתקה</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-5">import csv
+from pathlib import Path
+from ngram_dynamics import analyze, diagnose, verify
+
+folder = Path(&quot;books-he&quot;)
+verify(folder)
+with (folder / &quot;annual.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+    rows = [
+        dict(group=r[&quot;corpus&quot;], year=r[&quot;year&quot;], variant=r[&quot;key&quot;], frequency=r[&quot;fraction&quot;])
+        for r in csv.DictReader(source) if r[&quot;channel&quot;] == &quot;term&quot;
+    ]
+report = analyze(rows, start_year=1970, endpoint=2022)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+</section>
+    <section id="cite"><h2>תיעוד וציטוט</h2>
+<p><a href="https://pypi.org/project/ngram-dynamics/">PyPI</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics">GitHub</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/usage-frequency.md">Usage Frequency</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/temporal-rank.md">Temporal Rank Dynamics</a> · <a href="https://books.google.com/ngrams/info">Google Books</a></p>
+<p>Hu, Z. (2026). <em>Ngram Dynamics</em> (<a href="https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1">v0.2.1</a>). <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/LICENSE">MIT</a>.</p>
+</section>
+  </article>
+</main>
+<footer class="wrap"><span>© 2026 Zhiwen Hu · MIT</span><a download href="README.he.md">Markdown ↓</a><a href="https://github.com/Computational-social-science/ngram-dynamics">קוד המקור ↗</a></footer>
+</body>
+</html>

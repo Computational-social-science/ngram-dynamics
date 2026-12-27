@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from temporal_rank import analyze, diagnose
+from temporal_rank import analyze, diagnose, rank_crossings, sorting_loss
 
 
 def panel(rows):
@@ -169,3 +169,197 @@ def test_dependency_free_cli_from_unrelated_directory(tmp_path, isolated_rank_en
     version = subprocess.run([*cmd[:5], "--version"], cwd=tmp_path, env=isolated_rank_env,
                              capture_output=True, text=True, check=True)
     assert version.stdout.strip() == "Temporal Rank Dynamics (TRD) 0.3.1"
+
+
+def test_rank_crossings_keep_exact_case_and_reveal_a_rank_preserving_exchange():
+    rows = panel({2000: (".4", ".3", ".2"), 2001: (".2", ".3", ".4"),
+                  2002: (".2", ".4", ".3")})
+    for row in rows:
+        if row["variant"] == "C":
+            row["variant"] = "a"
+    group, = analyze(rows, endpoint=2002, pairs="none")["groups"]
+    crossings = rank_crossings(group, variant="B")
+    assert crossings == [
+        dict(from_year=2000, to_year=2001, status="observed", rank_before=2, rank_after=2,
+             change=0, newly_above=["a"], no_longer_above=["A"], gross_crossings=2, offsetting_pairs=1),
+        dict(from_year=2001, to_year=2002, status="observed", rank_before=2, rank_after=1,
+             change=-1, newly_above=[], no_longer_above=["a"], gross_crossings=1, offsetting_pairs=0),
+    ]
+    for row in crossings:
+        assert row["change"] == len(row["newly_above"]) - len(row["no_longer_above"])
+        assert row["gross_crossings"] == abs(row["change"]) + 2 * row["offsetting_pairs"]
+
+
+def test_rank_crossings_leave_missing_zero_and_tied_windows_unknown():
+    rows = panel({2000: (".4", ".3", ".2"), 2002: (".2", ".3", ".1"),
+                  2003: (".4", ".3", "0"), 2004: (".4", ".3", ".3"),
+                  2005: (".4", ".3", ".2"), 2006: (".4", ".3", ".2")})
+    group, = analyze(rows, endpoint=2006, pairs="none")["groups"]
+    result = rank_crossings(group, variant="A")
+    assert [(row["from_year"], row["to_year"]) for row in result] == [
+        (year, year + 1) for year in range(2000, 2006)]
+    assert [(row["rank_before"], row["rank_after"]) for row in result] == [
+        (1, None), (None, 2), (2, None), (None, None), (None, 1), (1, 1)]
+    for row in result[:-1]:
+        assert row["status"] == "unknown"
+        assert all(row[field] is None for field in (
+            "change", "newly_above", "no_longer_above", "gross_crossings", "offsetting_pairs"))
+    assert result[-1] == dict(from_year=2005, to_year=2006, status="observed", rank_before=1,
+                              rank_after=1, change=0, newly_above=[], no_longer_above=[],
+                              gross_crossings=0, offsetting_pairs=0)
+
+
+def test_rank_crossings_reject_unknown_variants_and_truncated_groups():
+    rows = panel({2000: (".4", ".3", ".2"), 2001: (".2", ".4", ".3")})
+    group, = analyze(rows, endpoint=2001, pairs="none")["groups"]
+    with pytest.raises(ValueError, match="Unknown variant"):
+        rank_crossings(group, variant="a")
+    truncated, = analyze(rows, endpoint=2001, top_k=2, pairs="none")["groups"]
+    with pytest.raises(ValueError, match="top-k"):
+        rank_crossings(truncated, variant="A")
+
+
+@pytest.mark.parametrize(("corruption", "message"), [
+    ("skipped_year", "consecutive annual calendar"),
+    ("duplicate_variant", "variant in ranked positions"),
+    ("outside_variant", "variant in ranked positions"),
+    ("wrong_ordinal", "ordinal in ranked positions"),
+    ("missing_position", "complete ranked positions"),
+    ("ranks_for_missing", "unknown rank observation"),
+])
+def test_rank_crossings_reject_malformed_ledgers(corruption, message):
+    rows = panel({2000: (".4", ".3", ".2"), 2001: (".2", ".4", ".3")})
+    group, = analyze(rows, endpoint=2001, pairs="none")["groups"]
+    second = group["years"][1]
+    if corruption == "skipped_year":
+        second["year"] += 1
+    elif corruption == "duplicate_variant":
+        second["ranks"][1]["variant"] = second["ranks"][0]["variant"]
+    elif corruption == "outside_variant":
+        second["ranks"][0]["variant"] = "other"
+    elif corruption == "wrong_ordinal":
+        second["ranks"][0]["rank"] = True
+    elif corruption == "missing_position":
+        second["ranks"].pop()
+    else:
+        second["status"] = "missing"
+    with pytest.raises(ValueError, match=message):
+        rank_crossings(group, variant="A")
+
+
+def test_sorting_loss_attested_two_year_slices():
+    # Published Google Books English, unsmoothed exact case, 2008 and 2009.
+    pairs = (
+        (("a", "in"), ("0.011728622019290924", "0.012035679072141647"),
+         ("0.01223743986338377", "0.012108121998608112"),
+         ("0.0002906303852796555", "0.0002906303852796555", "0")),
+        (("are", "I"), ("0.0030669658444821835", "0.0030624892096966505"),
+         ("0.0030627583619207144", "0.003682415932416916"),
+         ("0.0003120671026408673", "0.0003078596200793982", "0.0000042074825614691")),
+    )
+    for (left, right), before, after, (named, ranked, loss) in pairs:
+        records = [dict(group="Books", year=year, variant=label, frequency=score)
+                   for year, scores in ((2008, before), (2009, after))
+                   for label, score in zip((left, right), scores, strict=True)]
+        group, = analyze(records, endpoint=2009, pairs="none")["groups"]
+        assert sorting_loss(group) == [
+            dict(from_year=2008, to_year=2009, status="observed", named=named,
+                 blocked=ranked, ranked=ranked, loss=loss, between="0"),
+        ]
+        separated, = sorting_loss(group, blocks={left: "left", right: "right"})
+        assert (separated["blocked"], separated["between"]) == (named, loss)
+
+
+def test_sorting_loss_keeps_ties_and_zeros_and_breaks_at_a_gap():
+    rows = panel({2000: (".2", ".2", "0"), 2001: (".2", "0", ".2"),
+                  2003: (".1", ".1", ".1"), 2004: (".2", ".1", "0")})
+    group, = analyze(rows, endpoint=2004, pairs="none")["groups"]
+    result = sorting_loss(group, blocks={"A": "one", "B": "two", "C": "two"})
+    assert [row["status"] for row in result] == ["observed", "unknown", "unknown", "observed"]
+    assert result[0] == dict(from_year=2000, to_year=2001, status="observed", named="0.2",
+                             blocked="0", ranked="0", loss="0.2", between="0")
+    assert result[-1] == dict(from_year=2003, to_year=2004, status="observed", named="0.1",
+                              blocked="0.1", ranked="0.1", loss="0", between="0")
+    assert all(row[key] is None for row in result[1:3]
+               for key in ("named", "blocked", "ranked", "loss", "between"))
+
+
+def test_sorting_loss_stays_exact_at_low_caller_precision():
+    from decimal import Inexact, localcontext
+
+    rows = panel({2000: (".1", "1e-70", "0"), 2001: (".1", "0", "0")})
+    group, = analyze(rows, endpoint=2001, pairs="none")["groups"]
+    with localcontext() as context:
+        context.prec = 2
+        context.Emin = -5
+        context.traps[Inexact] = True
+        observed, = sorting_loss(group)
+    expected = "0." + 70 * "0" + "5"
+    assert (observed["named"], observed["blocked"], observed["ranked"]) == (expected,) * 3
+    assert (observed["loss"], observed["between"]) == ("0", "0")
+
+
+@pytest.mark.parametrize("blocks", [{"A": "1", "B": "2"}, {"A": "", "B": "2", "C": "1"},
+                                   {"A": 1, "B": "2", "C": "1"}, ["A", "B", "C"]])
+def test_sorting_loss_rejects_bad_block_metadata(blocks):
+    group, = analyze(panel({2000: (".1", ".2", ".3")}), endpoint=2000, pairs="none")["groups"]
+    with pytest.raises(ValueError, match="block mapping"):
+        sorting_loss(group, blocks=blocks)
+
+
+@pytest.mark.parametrize(("corruption", "message"), [
+    ("gap", "consecutive annual calendar"), ("truncation", "top-k"),
+    ("alias", "Fraction keys"), ("duplicate", "unique variants"),
+    ("sum", "Total fraction exceeds one"),
+    ("negative", "outside"), ("nonfinite", "outside"), ("bad_decimal", "Invalid frequency"),
+])
+def test_sorting_loss_rejects_bad_fraction_ledgers(corruption, message):
+    rows = panel({2000: (".1", ".2", ".3"), 2001: (".2", ".3", ".4")})
+    group, = analyze(rows, endpoint=2001, pairs="none",
+                     top_k=2 if corruption == "truncation" else None)["groups"]
+    last = group["years"][1]
+    if corruption == "gap":
+        last["year"] = 2002
+    elif corruption == "duplicate":
+        group["variants"][-1] = "A"
+    elif corruption == "alias":
+        last["fractions"]["a"] = last["fractions"].pop("A")
+    elif corruption in ("sum", "negative", "nonfinite", "bad_decimal"):
+        last["fractions"]["A"] = {"sum": ".8", "negative": "-.1",
+                                  "nonfinite": "Infinity", "bad_decimal": "a"}[corruption]
+    with pytest.raises(ValueError, match=message):
+        sorting_loss(group)
+
+
+def test_sorting_loss_separates_within_block_and_between_block_components():
+    records = [dict(group="example", year=year, variant=variant, frequency=frequency)
+               for year, scores in ((2000, (".4", ".3", ".2", ".1")),
+                                    (2001, (".3", ".4", ".1", ".2")))
+               for variant, frequency in zip("ABCD", scores, strict=True)]
+    group, = analyze(records, endpoint=2001, pairs="none")["groups"]
+    row, = sorting_loss(group, blocks={"A": "pair", "B": "pair", "C": "single C", "D": "single D"})
+    assert (row["named"], row["blocked"], row["ranked"], row["loss"], row["between"]) == (
+        "0.2", "0.1", "0", "0.2", "0.1")
+
+
+def test_sorting_loss_lag_respects_the_calendar_and_endpoint_missingness():
+    rows = panel({2000: (".4", ".3", ".2"), 2010: (".2", ".3", ".4")})
+    group, = analyze(rows, start_year=2000, endpoint=2011, pairs="none")["groups"]
+    first, second = sorting_loss(group, lag=10)
+    assert first == dict(from_year=2000, to_year=2010, status="observed", named="0.2",
+                         blocked="0", ranked="0", loss="0.2", between="0")
+    assert second == dict(from_year=2001, to_year=2011, status="unknown", named=None,
+                          blocked=None, ranked=None, loss=None, between=None)
+    assert all(row["status"] == "unknown" for row in sorting_loss(group))
+    assert sorting_loss(group, lag=20) == []
+
+    group["years"].pop(5)
+    with pytest.raises(ValueError, match="consecutive annual calendar"):
+        sorting_loss(group, lag=20)
+
+
+@pytest.mark.parametrize("lag", [0, -1, True, 10.0, "10"])
+def test_sorting_loss_rejects_invalid_lag(lag):
+    group, = analyze(panel({2000: (".4", ".3", ".2")}), endpoint=2000, pairs="none")["groups"]
+    with pytest.raises(ValueError, match="positive integer"):
+        sorting_loss(group, lag=lag)

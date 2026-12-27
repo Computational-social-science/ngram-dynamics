@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Explore the [eight language guides](https://computational-social-science.github.io/ngram-dynamics/i18n/) and replay the paired annual observations offline.
+- [Declare candidate sets](docs/multilingual-observations.md), check Unicode identities, intersect usable annual transitions and distinguish verified count denominators from Viewer fractions.
+- Verify historical edition labels, audit cache and control coverage, and withhold calibration for repeated or untraceable selected responses.
+- Extend count alignment to arbitrary sets of forms while preserving missing values, reported zeros and exact within-group ratios.
+
 ## 0.2.1 — 2026-12-20
 
 - Restore offline verification of Viewer 1.0.0 and 1.0.1 archives whose positive controls agreed at the original floating-point precision. New captures retain decimal control checks. Reject malformed query lists, totals and request metadata.

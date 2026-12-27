@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Когда компьютер обошёл ЭВМ по частоте в книгах? · Ngram Dynamics</title>
+  <meta name="description" content="В 2000 году в русскоязычных книгах слово компьютер обошло по частоте аббревиатуру ЭВМ. Как изменились частоты обеих форм?">
+  <link rel="stylesheet" href="../explorer.css">
+  <link rel="stylesheet" href="../cases.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="guide-motion.css">
+  <link rel="stylesheet" href="guide-explorer.css">
+  <script defer src="guide-lead.js"></script>
+  <script defer src="guide-explorer.js"></script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">К содержанию</a>
+<header class="home-banner">
+  <nav class="wrap home-nav" aria-label="Навигация">
+    <a class="brand" href="index.html"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </svg>Ngram Dynamics</a>
+    <a href="#explore">Графики</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">Цитирование</a>
+    <a class="repo" href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+  </nav>
+  <nav class="wrap guide-navigation" aria-label="Выбрать язык"><a lang="en" dir="auto" hreflang="en" href="index.html">English</a>
+<a lang="zh-CN" dir="auto" hreflang="zh-CN" href="README.zh-CN.html">简体中文</a>
+<a lang="fr" dir="auto" hreflang="fr" href="README.fr.html">Français</a>
+<a lang="de" dir="auto" hreflang="de" href="README.de.html">Deutsch</a>
+<a lang="es" dir="auto" hreflang="es" href="README.es.html">Español</a>
+<a lang="it" dir="auto" hreflang="it" href="README.it.html">Italiano</a>
+<span lang="ru" dir="auto" aria-current="page">Русский</span>
+<a lang="he" dir="auto" hreflang="he" href="README.he.html">עברית</a></nav>
+  <div class="wrap home-lead">
+    <div class="home-intro">
+      <p class="kicker">Книги на русском языке · <bdi>1970–2022</bdi></p>
+      <h1>Две формы.<br><span>Смена лидера.</span></h1>
+      <p>В 2000 году в русскоязычных книгах слово <i>компьютер</i> обошло по частоте аббревиатуру <i>ЭВМ</i>. Как изменились частоты обеих форм?</p>
+      <div class="home-actions"><a class="primary" href="#explore">Данные по годам <span aria-hidden="true">↓</span></a><a href="#reproduce">Повторить расчёт <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="lead-figure" aria-labelledby="lead-plot-caption" data-idle>
+    <figcaption id="lead-plot-caption">
+      <div class="lead-caption-bar"><span class="kicker">Google Books · Русский</span>
+        <button type="button" id="lead-replay" data-play="Продолжить" data-pause="Пауза" hidden>Пауза</button>
+      </div>
+      <strong>Когда сменился лидер</strong>
+    </figcaption>
+    <svg class="lead-chart guide-plot" dir="ltr" viewBox="0 0 476 220" role="img" aria-labelledby="lead-chart-title lead-chart-desc">
+      <title id="lead-chart-title">Когда сменился лидер · 1999–2000</title>
+      <desc id="lead-chart-desc">1999 · ‘компьютер’ #2 · 5,34 / ‘ЭВМ’ #1 · 5,87. 2000 · ‘компьютер’ #1 · 6,90 / ‘ЭВМ’ #2 · 4,28 (на миллион). Сравниваются только две формы. Линии соединяют их позиции в двух соседних годах.</desc>
+      <path class="rank-guide" d="M78 166V30H449V166Z M78 98H449"/>
+    <path class="rank-guide rank-endpoints" d="M117 30V166 M409 30V166"/>
+    <path class="rank-year-highlight at-start" d="M117 30V166"/>
+    <path class="rank-year-highlight at-end" d="M409 30V166"/>
+    <g class="rank-axes">
+      <text x="62" y="62" text-anchor="end">1</text><text x="62" y="143" text-anchor="end">2</text>
+      <text x="117" y="202" text-anchor="middle">1999</text><text x="409" y="202" text-anchor="middle">2000</text>
+    </g>
+    <g class="rank-track" data-series="0">
+      <defs><path id="curve-0" pathLength="100" d="M117 136C225 136 301 55 409 55"/></defs>
+      <use class="rank-line" href="#curve-0"/>
+      <use class="rank-trail rank-halo" href="#curve-0" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-0" aria-hidden="true"/>
+      <circle class="rank-endpoint" cx="117" cy="136" r="6"/><circle class="rank-endpoint is-leader" cx="409" cy="55" r="6"/>
+      <circle class="replay-marker" style="offset-path:path('M117 136C225 136 301 55 409 55')" r="7.5" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-0" aria-hidden="true"/>
+    </g>
+<g class="rank-track secondary" data-series="1">
+      <defs><path id="curve-1" pathLength="100" d="M117 55C225 55 301 136 409 136"/></defs>
+      <use class="rank-line" href="#curve-1"/>
+      <use class="rank-trail rank-halo" href="#curve-1" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-1" aria-hidden="true"/>
+      <path class="rank-endpoint is-leader rank-diamond" d="M117 55m0 -8 8 8-8 8-8-8Z"/><path class="rank-endpoint rank-diamond" d="M409 136m0 -8 8 8-8 8-8-8Z"/>
+      <path class="replay-marker rank-diamond" style="offset-path:path('M117 55C225 55 301 136 409 136')" d="M0 -9 9 0 0 9-9 0Z" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-1" aria-hidden="true"/>
+    </g>
+    </svg>
+    <ul class="lead-legend" dir="ltr"><li><button type="button" class="legend-key" data-series="0" aria-pressed="false" data-first="#2 · 5,34" data-last="#1 · 6,90" data-label="‘компьютер’ · на миллион"><i class="legend-dot" aria-hidden="true"></i><bdi>‘компьютер’</bdi></button></li><li><button type="button" class="legend-key" data-series="1" aria-pressed="false" data-first="#1 · 5,87" data-last="#2 · 4,28" data-label="‘ЭВМ’ · на миллион"><i class="legend-diamond" aria-hidden="true"></i><bdi>‘ЭВМ’</bdi></button></li></ul>
+    <div id="lead-reading" class="lead-reading">
+      <span class="reading-label">Лидер по годам</span>
+      <span class="reading-year" dir="ltr">1999 <strong><bdi>‘ЭВМ’</bdi></strong></span><span class="reading-year" dir="ltr">2000 <strong><bdi>‘компьютер’</bdi></strong></span>
+    </div>
+    <p class="lead-scope">Сравниваются только две формы. Линии соединяют их позиции в двух соседних годах.</p>
+    <div class="lead-foot"><a href="#evidence">Данные и метод</a><a href="data/pair-ru.csv" download>CSV ↓</a></div>
+  </figure>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <header class="demo-lead">
+    <div class="kicker">Google Books &nbsp; / &nbsp; Частота и ранг &nbsp; / &nbsp; <bdi>1970–2022</bdi></div>
+    <h2>Когда <em>компьютер</em> обошёл <em>ЭВМ</em> по частоте в книгах?</h2>
+  </header>
+  <section id="explore" class="guide-explorer" lang="ru" dir="ltr" data-view="both" aria-label="Интерактивное сравнение по годам">
+  <noscript><p class="guide-fallback">На странице есть статический график и годовые данные CSV.</p></noscript>
+  <p class="guide-fallback" id="guide-error" role="status" hidden>Интерактивные данные недоступны. См. статический график и CSV.</p>
+  <div id="guide-interactive" hidden>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Интерактивное сравнение по годам">
+        <button type="button" data-mode="both" aria-pressed="true">Сравнение</button><button type="button" data-mode="frequency" aria-pressed="false">Частота</button><button type="button" data-mode="rank" aria-pressed="false">Место</button>
+      </div>
+      <div class="windows" role="group" aria-label="Период">
+        <button type="button" data-window="focus" aria-pressed="true">Фрагмент <bdi dir="ltr">1994–2005</bdi></button><button type="button" data-window="full" aria-pressed="false">Весь период <bdi dir="ltr">1970–2022</bdi></button>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="plotArea">
+        <div id="rawPanel">
+          <div class="chartTop"><span class="axis" id="guide-fraction">Доля Viewer × 10⁶</span><span>По годам · Без сглаживания · <bdi>ru</bdi></span></div>
+          <svg id="rawPlot" dir="ltr" role="img" aria-labelledby="guide-fraction" aria-describedby="legend"></svg>
+        </div>
+        <div id="rankPanel">
+          <div class="chartTop"><span id="axis">Место</span></div>
+          <svg id="plot" dir="ltr" role="img" aria-labelledby="axis" aria-describedby="legend"></svg>
+        </div>
+        <ul id="legend"><li><i class="symbol s0" aria-hidden="true"></i><bdi>‘компьютер’</bdi></li><li><i class="symbol s1" aria-hidden="true"></i><bdi>‘ЭВМ’</bdi></li></ul>
+        <div class="runner" dir="ltr">
+          <button id="play" type="button">Пуск</button>
+          <label class="sr" for="year">Выбранный год</label>
+          <input id="year" aria-describedby="guide-hint" type="range" min="1994" max="2005" value="2000" step="1">
+          <button id="previous" type="button" aria-label="Предыдущая смена лидера" title="Предыдущая смена лидера">←</button>
+          <button id="next" type="button" aria-label="Следующая смена лидера" title="Следующая смена лидера">→</button>
+        </div>
+        <small class="hint" id="guide-hint">Переместите ползунок или выберите точку на графике. Стрелки ведут к соседним сменам лидера.</small>
+      </div>
+      <aside aria-label="Данные за год">
+        <div class="yearHead"><output id="picked" for="year">2000</output></div>
+        <table>
+          <thead><tr><th scope="col">Место</th><th scope="col">Форма</th><th scope="col">Доля Viewer × 10⁶</th></tr></thead>
+          <tbody id="order"></tbody>
+        </table>
+        <p id="movement" aria-live="polite" aria-atomic="true"></p>
+        <small>Места определяются по долям без округления.</small>
+      </aside>
+    </div>
+    <div class="readout">
+      <dl><div><dt>Смены лидера</dt><dd id="changes">—</dd></div>
+          <div><dt>Сопоставимые пары лет</dt><dd id="comparisons">—</dd></div></dl>
+    </div>
+  </div>
+  <script type="application/json" id="guide-explorer-model">{"lang":"ru","corpus":"ru","terms":["компьютер","ЭВМ"],"rows":[{"year":1970,"values":["9.346714335833894e-08","2.4148750526364893e-05"]},{"year":1971,"values":["1.5503688644002978e-07","3.194915916537866e-05"]},{"year":1972,"values":["2.49038748734165e-07","3.802123319474049e-05"]},{"year":1973,"values":["2.472819744525623e-07","4.66971832793206e-05"]},{"year":1974,"values":["2.9233731879685365e-07","5.659915768774226e-05"]},{"year":1975,"values":["3.252530120789743e-07","6.080029561417177e-05"]},{"year":1976,"values":["2.638345222294447e-07","6.217058398760855e-05"]},{"year":1977,"values":["2.569845776179136e-07","6.51841692160815e-05"]},{"year":1978,"values":["3.427940100664273e-07","6.722564285155386e-05"]},{"year":1979,"values":["3.137594433155755e-07","6.774840585421771e-05"]},{"year":1980,"values":["3.345778623042861e-07","6.047831629985012e-05"]},{"year":1981,"values":["3.5942233012065117e-07","6.823270814493299e-05"]},{"year":1982,"values":["3.340849445976346e-07","6.932295218575746e-05"]},{"year":1983,"values":["4.863688900513807e-07","5.7776054745772853e-05"]},{"year":1984,"values":["5.847202260156337e-07","6.178585317684337e-05"]},{"year":1985,"values":["7.924469969111669e-07","6.399522681022063e-05"]},{"year":1986,"values":["1.3970474128655042e-06","6.896231207065284e-05"]},{"year":1987,"values":["1.7238033933608676e-06","6.726046558469534e-05"]},{"year":1988,"values":["1.6374124243156984e-06","5.083825089968741e-05"]},{"year":1989,"values":["2.1948019366391236e-06","4.780789458891377e-05"]},{"year":1990,"values":["2.3140623852668796e-06","3.939310772693716e-05"]},{"year":1991,"values":["2.6591919777274597e-06","3.206962355761789e-05"]},{"year":1992,"values":["2.9425834782159654e-06","2.580972432042472e-05"]},{"year":1993,"values":["2.745670371950837e-06","1.549582157167606e-05"]},{"year":1994,"values":["3.1415790999744786e-06","1.3423620657704305e-05"]},{"year":1995,"values":["3.607623057177989e-06","1.062346655089641e-05"]},{"year":1996,"values":["5.1299134611326735e-06","9.160288755083457e-06"]},{"year":1997,"values":["4.437663847056683e-06","6.331169061013497e-06"]},{"year":1998,"values":["5.593604328169022e-06","6.955899607419269e-06"]},{"year":1999,"values":["5.3444746299646795e-06","5.871078883501468e-06"]},{"year":2000,"values":["6.902818313392345e-06","4.275133051123703e-06"]},{"year":2001,"values":["5.363667241908843e-06","4.482983968046028e-06"]},{"year":2002,"values":["6.0234042393858545e-06","4.590720436681295e-06"]},{"year":2003,"values":["6.803076757933013e-06","5.246153705229517e-06"]},{"year":2004,"values":["7.293676389963366e-06","4.0537006498198025e-06"]},{"year":2005,"values":["7.463236670446349e-06","3.966281383327441e-06"]},{"year":2006,"values":["8.628739124105778e-06","3.4361337384325452e-06"]},{"year":2007,"values":["9.280435733671766e-06","2.8730569283652585e-06"]},{"year":2008,"values":["1.2966149370186031e-05","3.0510307169606676e-06"]},{"year":2009,"values":["1.1755840205296408e-05","4.386551609059097e-06"]},{"year":2010,"values":["1.4929287317499984e-05","3.7341540064517176e-06"]},{"year":2011,"values":["1.9489994883770123e-05","4.2714259507192764e-06"]},{"year":2012,"values":["2.4724808099563234e-05","3.3419464671169408e-06"]},{"year":2013,"values":["7.5925877354166005e-06","2.3683996914769523e-06"]},{"year":2014,"values":["1.0733614544733427e-05","3.5005971312784823e-06"]},{"year":2015,"values":["1.2280107512196992e-05","4.8733295443526e-06"]},{"year":2016,"values":["1.187336692964891e-05","5.32572494194028e-06"]},{"year":2017,"values":["1.247240652446635e-05","3.073306970691192e-06"]},{"year":2018,"values":["1.1726356206054334e-05","2.0107579530304065e-06"]},{"year":2019,"values":["1.288897510676179e-05","2.6991910999640822e-06"]},{"year":2020,"values":["1.2460731340979692e-05","2.42765668190259e-06"]},{"year":2021,"values":["1.1479961358418223e-05","2.791875431285007e-06"]},{"year":2022,"values":["1.15802904474549e-05","2.9293380521266954e-06"]}],"focus":[1994,2005],"selected":2000,"labels":{"label":"Интерактивное сравнение по годам","compare":"Сравнение","frequency":"Частота","rank":"Место","window":"Период","focus":"Фрагмент","full":"Весь период","fraction":"Доля Viewer × 10⁶","annual":"По годам · Без сглаживания","year":"Выбранный год","reading":"Данные за год","form":"Форма","note":"Места определяются по долям без округления.","play":"Пуск","pause":"Пауза","previous":"Предыдущая смена лидера","next":"Следующая смена лидера","changes":"Смены лидера","comparisons":"Сопоставимые пары лет","hint":"Переместите ползунок или выберите точку на графике. Стрелки ведут к соседним сменам лидера.","fallback":"На странице есть статический график и годовые данные CSV.","error":"Интерактивные данные недоступны. См. статический график и CSV.","first":"Первый год выбранного периода.","same":"Лидер не изменился","change":"Новый лидер","gap":"Соседние годы нельзя сравнить.","unranked":"За этот год строгий порядок не определён."}}</script>
+</section>
+  <div class="guide-links"><a download href="data/pair-ru.csv">Годовые данные (CSV)</a><a href="media/pair-ru.svg">Статичный график</a><a download href="data/sources.json">Запросы</a></div>
+  <article class="guide-reading" id="evidence" aria-label="Как читать график">
+    <div class="kicker">Как читать график</div>
+    <p>В русскоязычном корпусе Google Books Ngram Viewer (<code>ru</code>) строчная форма <em>компьютер</em> обошла аббревиатуру <em>ЭВМ</em> в 2000 году. В ответе, архивированном 22 декабря 2026 года, это единственная смена лидера за 52 сопоставимых перехода между соседними годами с 1970 по 2022 год. Запрос учитывает регистр и использует <code>smoothing=0</code>.</p>
+<figure class="static-chart"><img src="media/pair-ru.svg" alt="Две годовые частоты Viewer на миллион в русскоязычном корпусе. Сплошная линия ‘компьютер’ поднимается выше пунктирной линии ‘ЭВМ’ в 2000 году."></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Годовые данные"><table>
+<thead>
+<tr>
+<th>Год</th>
+<th align="right"><em>компьютер</em></th>
+<th align="right"><em>ЭВМ</em></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1999</td>
+<td align="right">5,34</td>
+<td align="right">5,87</td>
+</tr>
+<tr>
+<td>2000</td>
+<td align="right">6,90</td>
+<td align="right">4,28</td>
+</tr>
+</tbody></table>
+</div>
+<p>На графике и в таблице годовая доля Viewer умножена на 10⁶. Знаменатель исходной доли — общее число n-грамм той же длины в соответствующем корпусе и году. В таблице значения округлены.</p>
+<p><a download href="data/pair-ru.csv">Скачать годовые ряды в CSV</a> · <a download href="data/sources.json">Точный запрос, дата и контрольные суммы SHA-256</a></p>
+<h2>Какие формы участвуют в сравнении</h2>
+<p>Запрос <em>компьютер</em> не охватывает формы <em>компьютера</em> и <em>компьютеры</em>. В запросе <em>ЭВМ</em> важен регистр, а полное название машины в этот ряд не входит. Чтобы сравнить термины во всех формах, заранее перечислите падежи, числа, варианты регистра и расшифровки. По контексту проверьте, когда оба обозначения относятся к одному типу устройств.</p>
+<p>У <em>компьютер</em> и <em>ЭВМ</em> разное число букв, но обе строки состоят из одного слова. Если добавить запрос <em>электронная вычислительная машина</em>, у него будет другой знаменатель. Viewer нормирует частоту такого сочетания по числу триграмм за год, а частоту отдельного слова — по числу униграмм.</p>
+
+    <section id="reproduce"><h2>Расчёт по архивному CSV</h2>
+<p>Для установки нужен Python 3.11 или новее. В пустой папке создайте окружение командой <code>python -m venv .venv</code>. Активируйте его командой <code>.\.venv\Scripts\Activate.ps1</code> в PowerShell или <code>source .venv/bin/activate</code> в macOS и Linux. У пакета версия 0.2.1, у каждой утилиты своя нумерация.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-1" data-success="Скопировано">Копировать</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-1">python -m pip install &quot;ngram-dynamics==0.2.1&quot;
+python -c &quot;import ngram_dynamics as nd; print(nd.__version__)&quot;
+usage-frequency --version
+trd --version</code></pre></div>
+<p>После установки скачайте <code>pair-ru.csv</code> в текущую папку и выполните <code>trd pair-ru.csv --endpoint 2022 --diagnostics</code>. Для этого расчёта достаточно CSV и установленного пакета, без репозитория и сетевого запроса. Файл содержит столбцы <code>group</code>, <code>year</code>, <code>variant</code> и <code>frequency</code>. На каждую форму в каждом году приходится одна строка с группой <code>ru</code> и исходной долей Viewer. В разделе <code>leader_changes</code> будет одна смена за 52 сопоставимых перехода.</p>
+<h2>Как пропуск влияет на подсчёт</h2>
+<p>Проверить правило можно на <strong>условных частотах</strong> за пять лет. Сохраните блок в UTF-8 как <code>demo.py</code> и запустите <code>python demo.py</code>. Программа создаст <code>demo-ru.csv</code> в текущей папке. Если файл уже есть, запись остановится.</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-2" data-success="Скопировано">Копировать</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-2">import csv
+from ngram_dynamics import analyze, diagnose
+
+terms = (&quot;компьютер&quot;, &quot;ЭВМ&quot;)
+values = [(&quot;0.4&quot;, &quot;0.2&quot;), (&quot;0.1&quot;, &quot;0.3&quot;), (&quot;0&quot;, &quot;0.2&quot;), (&quot;&quot;, &quot;0.4&quot;), (&quot;0.3&quot;, &quot;0.1&quot;)]
+rows = [
+    dict(group=&quot;demo&quot;, year=year, variant=term, frequency=value)
+    for year, scores in enumerate(values, 2000)
+    for term, value in zip(terms, scores, strict=True)
+]
+with open(&quot;demo-ru.csv&quot;, &quot;x&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+    out = csv.DictWriter(f, fieldnames=[&quot;group&quot;, &quot;year&quot;, &quot;variant&quot;, &quot;frequency&quot;])
+    out.writeheader()
+    out.writerows(rows)
+
+report = analyze(rows, endpoint=2004, top_k=1)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+<p>Строка <code>1 1</code> означает, что сравнить удалось одну пару соседних лет, 2000 и 2001, и в ней лидер сменился. Для обычного ранжирования нужны положительные и различные частоты обеих форм. Возвращённый ноль за 2002 год и пропуск за 2003 год прерывают ряд. При равенстве положительных частот строгого порядка тоже нет. Переход к 2004 году через разрыв не учитывается.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-3" data-success="Скопировано">Копировать</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-3">trd demo-ru.csv --endpoint 2004 --top-k 1 --diagnostics --compare-zeros</code></pre></div>
+<p><code>trd</code> и <code>temporal-rank</code> запускают одну утилиту. В версии 0.2.1 даже <code>--top-k 1</code> требует строгого порядка всех форм. С флагом <code>--compare-zeros</code> в JSON появляется отдельный расчёт, где возвращённый ноль ниже положительной частоты, а пропуск остаётся неизвестным.</p>
+<h2>Новый запрос и проверка ответа</h2>
+<p>Для запроса с подключением к сети выберите новую папку вывода. Запрос использует <code>и</code> как положительный контроль. Сохраните манифест и исходные ответы вместе. Проверка выполняется локально. Текущий ответ Viewer может отличаться от архивного.</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-4" data-success="Скопировано">Копировать</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-4">usage-frequency fetch --corpus ru --control &quot;и&quot; --term &quot;компьютер&quot; --term &quot;ЭВМ&quot; --start-year 1970 --end-year 2022 --output books-ru
+usage-frequency verify books-ru</code></pre></div>
+<p>Сохраните следующий блок как <code>analyze.py</code> и выполните <code>python analyze.py</code> из папки, содержащей <code>books-ru</code>. После проверки скрипт берёт из экспорта только строки для двух форм. На архивных данных он печатает <code>1 52</code>, то есть число смен и число сопоставимых пар соседних лет.</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-5" data-success="Скопировано">Копировать</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-5">import csv
+from pathlib import Path
+from ngram_dynamics import analyze, diagnose, verify
+
+folder = Path(&quot;books-ru&quot;)
+verify(folder)
+with (folder / &quot;annual.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+    rows = [
+        dict(group=r[&quot;corpus&quot;], year=r[&quot;year&quot;], variant=r[&quot;key&quot;], frequency=r[&quot;fraction&quot;])
+        for r in csv.DictReader(source) if r[&quot;channel&quot;] == &quot;term&quot;
+    ]
+report = analyze(rows, start_year=1970, endpoint=2022)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+</section>
+    <section id="cite"><h2>Документация и цитирование</h2>
+<p><a href="https://pypi.org/project/ngram-dynamics/">PyPI</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics">GitHub</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/usage-frequency.md">Usage Frequency</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/temporal-rank.md">Temporal Rank Dynamics</a> · <a href="https://books.google.com/ngrams/info">Google Books</a></p>
+<p>Hu, Z. (2026). <em>Ngram Dynamics</em> (<a href="https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1">v0.2.1</a>). <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/LICENSE">MIT</a>.</p>
+</section>
+  </article>
+</main>
+<footer class="wrap"><span>© 2026 Zhiwen Hu · MIT</span><a download href="README.ru.md">Markdown ↓</a><a href="https://github.com/Computational-social-science/ngram-dynamics">Исходный код ↗</a></footer>
+</body>
+</html>

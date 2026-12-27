@@ -1,5 +1,7 @@
 # Usage frequency
 
+The [multilingual examples](multilingual-observations.md) show how to declare candidates, check historical captures and align counts for two or more forms.
+
 `usage-frequency` retrieves annual observations from the Google Books Ngram Viewer and verifies saved runs. The `ngram-dynamics` distribution provides this command and the `usage_frequency` Python package. It requires Python 3.11 or later.
 
 ## Install

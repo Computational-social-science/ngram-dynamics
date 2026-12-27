@@ -8,17 +8,57 @@ import sys
 
 from .area import _FREQUENCY_CONTEXT, _integrate_decimal
 from .dynamics import analyze as _analyze
-from .inputs import panel, pair_state
+from .inputs import _panel, panel, pair_state, parse_roster
 from .measures import from_group
 
 
-def analyze(records, *, endpoint, start_year=None, top_k=None, c=.5, lags=(1,), stride=1):
-    """Compare observed ranks and compute the empirical SI measures by group."""
-    result = _analyze(records, endpoint=endpoint, start_year=start_year, top_k=top_k)
+def turning_years(records, *, start_year, endpoint, roster=None, normalization="NFC"):
+    """Date both directions in each two-variant group on a closed calendar."""
+    from .turning import PERSISTENCE, classify_pair, summarize_takeovers
+
+    declared, relations = parse_roster(roster, normalization)
+    years, groups = _panel(records, start_year, endpoint, declared, normalization)
+    results = []
+    for group, forms in groups.items():
+        if len(forms) != 2:
+            qualifier = "declared" if declared else "in-window"
+            raise ValueError(f"Expected two {qualifier} variants in {group!r}")
+        terms = tuple(forms)
+        a, b = terms
+        states = {year: classify_pair(x, y, terms)
+                  for year, x, y in zip(years, forms[a], forms[b], strict=True)}
+        results.append(dict(group=group, terms=list(terms), directions={
+            term: summarize_takeovers(states, start_year=years.start, end_year=years.stop - 1,
+                                      terms=terms, leader=term) for term in terms}))
+        if group in relations:
+            results[-1]["relation"] = relations[group]
+    report = dict(schema="turning-years/1", years=[years.start, years.stop - 1],
+                  persistence_years=PERSISTENCE, groups=results)
+    if normalization != "NFC":
+        report["normalization"] = normalization
+    return report
+
+
+def analyze(records, *, endpoint, start_year=None, top_k=None, c=.5, lags=(1,), stride=1,
+            pairs="all", rank_evidence=False, relative_error=None, roster=None, normalization="NFC"):
+    """Compare observed ranks and compute the empirical SI measures by group.
+
+    pairs accepts "all", "none", or oriented (group, first, second) triples.
+    rank_evidence adds annual full-order, unique-leader and set comparisons.
+    relative_error enables that report with deterministic perturbation bounds.
+    roster fixes raw candidate identities in each group. Unrecorded cells remain unknown.
+    normalization rejects NFC-equivalent raw aliases by default without changing labels.
+    """
+    result = _analyze(records, endpoint=endpoint, start_year=start_year, top_k=top_k,
+                      pairs=pairs, rank_evidence=rank_evidence, relative_error=relative_error,
+                      roster=roster, normalization=normalization)
     lags = tuple(lags) if hasattr(lags, "__iter__") else lags
     for group in result["groups"]:
+        group["comparability"] = dict(status="unknown", basis="scores_only")
         group["measures"] = from_group(group, c=c, lags=lags, stride=stride)
     result["measure_scope"] = "Dynamics of ranking SI §§S1, S3.1–S3.6 and S5.3"
+    if normalization != "NFC":
+        result["normalization"] = normalization
     return result
 
 

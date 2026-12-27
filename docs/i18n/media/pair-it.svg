@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" xml:lang="it" role="img" aria-labelledby="title desc">
+<title id="title">Frequenze annuali nei libri in italiano (it)</title>
+<desc id="desc">Quote annuali di Google Books Ngram Viewer, con distinzione tra maiuscole e minuscole e senza smussamento. ‘computer’ ━, ‘calcolatore’ ┄. 1970–2022. ×10⁶.</desc>
+<rect width="560" height="300" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'Microsoft YaHei', 'Noto Sans Hebrew', sans-serif" font-size="20" fill="#182630">
+<text x="58" y="26" font-weight="bold">Quota del Viewer ×10⁶</text>
+<text x="532" y="26" text-anchor="end">it</text>
+<path d="M58 245H532" stroke="#DEE4E8"/>
+<text x="49" y="251" text-anchor="end">0</text>
+<path d="M58 203H532" stroke="#DEE4E8"/>
+<text x="49" y="209" text-anchor="end">20</text>
+<path d="M58 161H532" stroke="#DEE4E8"/>
+<text x="49" y="167" text-anchor="end">40</text>
+<path d="M58 119H532" stroke="#DEE4E8"/>
+<text x="49" y="125" text-anchor="end">60</text>
+<path d="M58 77H532" stroke="#DEE4E8"/>
+<text x="49" y="83" text-anchor="end">80</text>
+<path d="M58 245v5" stroke="#59646D"/>
+<text x="58" y="272" text-anchor="middle">1970</text>
+<path d="M240.308 245v5" stroke="#59646D"/>
+<text x="240.308" y="272" text-anchor="middle">1990</text>
+<path d="M422.615 245v5" stroke="#59646D"/>
+<text x="422.615" y="272" text-anchor="middle">2010</text>
+<path d="M532 245v5" stroke="#59646D"/>
+<text x="532" y="272" text-anchor="middle">2022</text>
+<path d="M58 77V245H532" fill="none" stroke="#59646D"/>
+<polyline fill="none" stroke="#005A9C" stroke-width="2.9" stroke-linecap="round" points="58.000,241.150 67.115,242.066 76.231,240.184 85.346,241.709 94.462,241.615 103.577,241.096 112.692,240.329 121.808,239.658 130.923,238.995 140.038,236.071 149.154,234.914 158.269,232.689 167.385,227.851 176.500,218.394 185.615,206.816 194.731,202.653 203.846,212.872 212.962,211.941 222.077,218.774 231.192,214.572 240.308,218.388 249.423,219.734 258.538,218.986 267.654,215.622 276.769,212.877 285.885,211.553 295.000,205.321 304.115,209.246 313.231,209.616 322.346,205.638 331.462,194.997 340.577,190.971 349.692,196.757 358.808,189.753 367.923,192.409 377.038,186.438 386.154,179.643 395.269,189.702 404.385,196.028 413.500,197.951 422.615,165.831 431.731,171.873 440.846,163.630 449.962,173.213 459.077,163.396 468.192,168.486 477.308,165.267 486.423,165.350 495.538,160.150 504.654,167.617 513.769,171.847 522.885,172.941 532.000,165.909"/>
+<polyline fill="none" stroke="#963C12" stroke-dasharray="7 5" stroke-width="2.9" stroke-linecap="round" points="58.000,232.738 67.115,235.287 76.231,233.349 85.346,235.466 94.462,236.526 103.577,236.433 112.692,236.348 121.808,237.523 130.923,237.250 140.038,237.257 149.154,237.244 158.269,237.761 167.385,237.608 176.500,236.427 185.615,237.563 194.731,237.562 203.846,238.600 212.962,238.601 222.077,240.716 231.192,239.445 240.308,241.656 249.423,240.472 258.538,241.357 267.654,241.236 276.769,241.977 285.885,242.048 295.000,242.332 304.115,241.975 313.231,242.074 322.346,242.198 331.462,241.889 340.577,241.662 349.692,242.062 358.808,240.446 367.923,241.972 377.038,242.039 386.154,241.128 395.269,242.781 404.385,242.854 413.500,243.139 422.615,241.979 431.731,241.734 440.846,242.521 449.962,241.751 459.077,241.458 468.192,242.128 477.308,242.493 486.423,242.294 495.538,242.452 504.654,241.939 513.769,242.003 522.885,241.645 532.000,241.803"/>
+<path d="M58 54h32" stroke="#005A9C" stroke-width="2.9" stroke-linecap="round"/>
+<text x="100" y="60">‘computer’</text>
+<path d="M309 54h32" stroke="#963C12" stroke-dasharray="7 5" stroke-width="2.9" stroke-linecap="round"/>
+<text x="351" y="60">‘calcolatore’</text>
+<text x="295" y="295" text-anchor="middle">Anno</text>
+</g>
+</svg>

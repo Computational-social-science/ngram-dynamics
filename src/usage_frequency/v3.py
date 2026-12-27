@@ -74,7 +74,7 @@ def local_file(directory, name):
     return (directory / path).resolve()
 
 
-def manifest_data(path, shard_dir, totals_dir, requested_orders):
+def manifest_data(path, shard_dir, totals_dir, requested_orders, *, source=None):
     raw = path.read_bytes()
     entries = json.loads(raw, object_pairs_hook=nonduplicated_object)
     require(isinstance(entries, list) and entries, "Manifest must be a nonempty array of shard records")
@@ -82,6 +82,8 @@ def manifest_data(path, shard_dir, totals_dir, requested_orders):
     used = set()
     for entry in entries:
         require(isinstance(entry, dict), "Invalid shard manifest record")
+        for key, value in (source or {}).items():
+            require(key not in entry or entry[key] == value, f"Conflicting manifest {key} declaration")
         order = entry.get("order")
         require(type(order) is int and order >= 1, "Manifest order must be a positive integer")
         if order not in requested_orders:
@@ -158,7 +160,7 @@ def scan(path, metadata, target_keys, found, timeout):
     return {**metadata, "size": compressed.size, "digests": actual, "scanned_rows": line_count}
 
 
-def yearly_rows(key, order, entry, totals, years):
+def yearly_rows(key, order, entry, totals, years, *, include_rates=True):
     recorded = entry[0] if entry else {}
     for year, (count, volumes) in recorded.items():
         require(year in totals and 0 <= count <= totals[year][0] and totals[year][0] > 0,
@@ -177,11 +179,42 @@ def yearly_rows(key, order, entry, totals, years):
             status = "unreported"
         else:
             status = "reported_zero" if count == 0 else "positive"
-        yield {
+        row = {
             "ngram": key, "order": order, "year": year, "status": status, "match_count": count,
             "volume_count": volumes, "order_total": denominator,
-            "per_billion": count * 1_000_000_000 / denominator if count is not None else None,
         }
+        if include_rates:
+            row["per_billion"] = count * 1_000_000_000 / denominator if count is not None else None
+        yield row
+
+
+def read_pinned(manifest, targets, *, years, shard_dir=None, totals_dir=None,
+                timeout_seconds=300, source=None, include_rates=True):
+    """Read exact target rows once and return their pinned integer evidence."""
+    directory = manifest.resolve().parent
+    order_keys = defaultdict(list)
+    for key, order in targets.items():
+        order_keys[order].append(key)
+    shards, totals, manifest_sha = manifest_data(
+        manifest, shard_dir or directory, totals_dir or directory, set(order_keys), source=source
+    )
+    artifact = dict(manifest_sha256=manifest_sha, targets=targets, orders={}, records={}, rows=[])
+    for order, keys in sorted(order_keys.items()):
+        total_file, total_pin = totals[order]
+        total_raw = total_file.read_bytes()
+        require(hashlib.sha256(total_raw).hexdigest() == total_pin, f"Totals digest mismatch: {total_file.name}")
+        _, order_totals = parse_compact(total_raw, total=True)
+        found = {}
+        scanned = [scan(path, meta, keys, found, timeout_seconds) for path, meta in shards[order]]
+        artifact["orders"][str(order)] = {
+            "totals_file": total_file.name, "totals_sha256": total_pin,
+            "first_total_year": min(order_totals), "last_total_year": max(order_totals), "shards": scanned,
+        }
+        for key in keys:
+            entry = found.get(key)
+            artifact["records"][key] = entry[1] if entry else None
+            artifact["rows"].extend(yearly_rows(key, order, entry, order_totals, years, include_rates=include_rates))
+    return artifact
 
 
 def run(args):
@@ -191,36 +224,16 @@ def run(args):
     require(not args.output.exists(), f"Output already exists: {args.output}")
     require(args.corpus.strip() and args.release.strip(), "Corpus and release labels are required")
     targets, targets_file_sha256 = target_set(args)
-    directory = args.manifest.resolve().parent
-    order_keys = defaultdict(list)
-    for key, order in targets.items():
-        order_keys[order].append(key)
-    shards, totals, manifest_sha = manifest_data(
-        args.manifest, args.shard_dir or directory, args.totals_dir or directory, set(order_keys)
-    )
+    data = read_pinned(args.manifest, targets, years=range(args.start_year, args.end_year + 1),
+                       shard_dir=args.shard_dir, totals_dir=args.totals_dir,
+                       timeout_seconds=args.timeout_seconds)
     artifact = {
         "schema": 1, "backend": "google_books_v3_compact", "corpus": args.corpus,
         "release": args.release, "scope": "exact targets within the supplied pinned shards",
-        "manifest_sha256": manifest_sha, "targets_file_sha256": targets_file_sha256,
+        "manifest_sha256": data["manifest_sha256"], "targets_file_sha256": targets_file_sha256,
         "targets": targets, "years": [args.start_year, args.end_year],
-        "orders": {}, "records": {}, "rows": [],
+        "orders": data["orders"], "records": data["records"], "rows": data["rows"],
     }
-    years = range(args.start_year, args.end_year + 1)
-    for order, keys in sorted(order_keys.items()):
-        total_file, total_pin = totals[order]
-        total_raw = total_file.read_bytes()
-        require(hashlib.sha256(total_raw).hexdigest() == total_pin, f"Totals digest mismatch: {total_file.name}")
-        _, order_totals = parse_compact(total_raw, total=True)
-        found = {}
-        scanned = [scan(path, meta, keys, found, args.timeout_seconds) for path, meta in shards[order]]
-        artifact["orders"][str(order)] = {
-            "totals_file": total_file.name, "totals_sha256": total_pin,
-            "first_total_year": min(order_totals), "last_total_year": max(order_totals), "shards": scanned,
-        }
-        for key in keys:
-            entry = found.get(key)
-            artifact["records"][key] = entry[1] if entry else None
-            artifact["rows"].extend(yearly_rows(key, order, entry, order_totals, years))
     with args.output.open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(artifact, stream, ensure_ascii=False, indent=2, allow_nan=False)
         stream.write("\n")

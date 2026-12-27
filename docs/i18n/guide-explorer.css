@@ -1,0 +1,44 @@
+#explore.guide-explorer [hidden]{display:none!important}
+.guide-explorer .guide-fallback{padding:14px 22px}
+.guide-explorer .windows{flex-wrap:wrap}
+.guide-explorer .windows bdi{font-weight:400}
+.guide-explorer .guide-grid{fill:#53636b;font:12px var(--sans)}
+.guide-explorer .guide-grid line{stroke:#dce4e4}
+.guide-explorer .guide-grid .guide-baseline{stroke:#c2cbce}
+.guide-explorer .guide-grid .guide-tick{stroke:#a6b4b9}
+.guide-explorer .guide-cursor{stroke:#76888e;stroke-width:1.1}
+.guide-explorer .guide-series{stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.guide-explorer .guide-motion.guide-live{transition:transform .18s ease-out}
+.guide-explorer #plot,.guide-explorer #rawPlot{direction:ltr}
+.guide-explorer #year{direction:ltr}
+.guide-explorer #movement{min-height:3.1em}
+.guide-explorer .readout dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0 auto}
+.guide-explorer #order td:last-child{overflow-wrap:anywhere;text-align:end}
+.guide-explorer #order td:nth-child(2){overflow-wrap:anywhere}
+.guide-explorer[dir=rtl] aside{border-left:0;border-inline-start:1px solid var(--line);padding-left:0;padding-inline-start:25px}
+.guide-explorer[dir=rtl] #legend i{margin-right:0;margin-inline-end:8px}
+.guide-explorer[dir=rtl] table{text-align:start}
+.guide-explorer[dir=rtl] #picked{margin-right:0;margin-inline-end:auto}
+.guide-explorer[dir=rtl] #movement{border-left:0;border-inline-start:3px solid #4c8b83;border-radius:6px 0 0 6px}
+.guide-explorer .readout dl div+div{border-left:0;border-inline-start:1px solid var(--line)}
+@media(max-width:790px){
+  .guide-explorer[dir=rtl] aside{border-inline-start:0;padding-inline-start:0}
+}
+@media(max-width:580px){
+  .guide-explorer .windows{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:475px){
+  .guide-explorer .toolbar{padding-inline:11px;gap:6px}
+  .guide-explorer .visual{padding-inline:12px}
+  .guide-explorer .segment button,.guide-explorer .windows button{font-size:12px;padding-inline:6px}
+  .guide-explorer .readout{padding-inline:12px}
+  .guide-explorer :is(th,td){font-size:13px;padding-inline:3px}
+  .guide-explorer thead th{white-space:normal}
+  .guide-explorer .chartTop{flex-wrap:wrap}
+}
+@media(pointer:coarse){
+  .guide-explorer :is(.toolbar,.runner) button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .guide-explorer .guide-motion.guide-live{transition:none}
+}

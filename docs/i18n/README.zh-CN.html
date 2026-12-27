@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电脑 领先以后，为什么还要追踪下一年？ · Ngram Dynamics</title>
+  <meta name="description" content="2013 年，电脑在这组中文图书中首次超过计算机。四年后，计算机重新领先。2020 年，次序又翻转了一次。">
+  <link rel="stylesheet" href="../explorer.css">
+  <link rel="stylesheet" href="../cases.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="guide-motion.css">
+  <link rel="stylesheet" href="guide-explorer.css">
+  <script defer src="guide-lead.js"></script>
+  <script defer src="guide-explorer.js"></script>
+</head>
+<body class="guide-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="home-banner">
+  <nav class="wrap home-nav" aria-label="导航">
+    <a class="brand" href="index.html"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </svg>Ngram Dynamics</a>
+    <a href="#explore">图表</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">引用</a>
+    <a class="repo" href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+  </nav>
+  <nav class="wrap guide-navigation" aria-label="选择语言"><a lang="en" dir="auto" hreflang="en" href="index.html">English</a>
+<span lang="zh-CN" dir="auto" aria-current="page">简体中文</span>
+<a lang="fr" dir="auto" hreflang="fr" href="README.fr.html">Français</a>
+<a lang="de" dir="auto" hreflang="de" href="README.de.html">Deutsch</a>
+<a lang="es" dir="auto" hreflang="es" href="README.es.html">Español</a>
+<a lang="it" dir="auto" hreflang="it" href="README.it.html">Italiano</a>
+<a lang="ru" dir="auto" hreflang="ru" href="README.ru.html">Русский</a>
+<a lang="he" dir="auto" hreflang="he" href="README.he.html">עברית</a></nav>
+  <div class="wrap home-lead">
+    <div class="home-intro">
+      <p class="kicker">中文图书 · <bdi>1970–2022</bdi></p>
+      <h1>第一次领先，<br><span>能保持多久？</span></h1>
+      <p>2013 年，<i>电脑</i>在这组中文图书中首次超过<i>计算机</i>。四年后，<i>计算机</i>重新领先。2020 年，次序又翻转了一次。</p>
+      <div class="home-actions"><a class="primary" href="#explore">探索年度数据 <span aria-hidden="true">↓</span></a><a href="#reproduce">查看复现步骤 <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="lead-figure" aria-labelledby="lead-plot-caption" data-idle>
+    <figcaption id="lead-plot-caption">
+      <div class="lead-caption-bar"><span class="kicker">Google Books · 简体中文</span>
+        <button type="button" id="lead-replay" data-play="继续播放" data-pause="暂停动画" hidden>暂停动画</button>
+      </div>
+      <strong>第一次换位</strong>
+    </figcaption>
+    <svg class="lead-chart guide-plot" dir="ltr" viewBox="0 0 476 220" role="img" aria-labelledby="lead-chart-title lead-chart-desc">
+      <title id="lead-chart-title">第一次换位 · 2012–2013</title>
+      <desc id="lead-chart-desc">2012 · ‘电脑’ #2 · 12.53 / ‘计算机’ #1 · 18.66. 2013 · ‘电脑’ #1 · 16.05 / ‘计算机’ #2 · 12.59 (每百万份额). 仅比较这两个词形。曲线连接两年的排名，圆点和菱形标出年度观测。</desc>
+      <path class="rank-guide" d="M78 166V30H449V166Z M78 98H449"/>
+    <path class="rank-guide rank-endpoints" d="M117 30V166 M409 30V166"/>
+    <path class="rank-year-highlight at-start" d="M117 30V166"/>
+    <path class="rank-year-highlight at-end" d="M409 30V166"/>
+    <g class="rank-axes">
+      <text x="62" y="62" text-anchor="end">1</text><text x="62" y="143" text-anchor="end">2</text>
+      <text x="117" y="202" text-anchor="middle">2012</text><text x="409" y="202" text-anchor="middle">2013</text>
+    </g>
+    <g class="rank-track" data-series="0">
+      <defs><path id="curve-0" pathLength="100" d="M117 136C225 136 301 55 409 55"/></defs>
+      <use class="rank-line" href="#curve-0"/>
+      <use class="rank-trail rank-halo" href="#curve-0" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-0" aria-hidden="true"/>
+      <circle class="rank-endpoint" cx="117" cy="136" r="6"/><circle class="rank-endpoint is-leader" cx="409" cy="55" r="6"/>
+      <circle class="replay-marker" style="offset-path:path('M117 136C225 136 301 55 409 55')" r="7.5" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-0" aria-hidden="true"/>
+    </g>
+<g class="rank-track secondary" data-series="1">
+      <defs><path id="curve-1" pathLength="100" d="M117 55C225 55 301 136 409 136"/></defs>
+      <use class="rank-line" href="#curve-1"/>
+      <use class="rank-trail rank-halo" href="#curve-1" aria-hidden="true"/>
+      <use class="rank-trail rank-streak" href="#curve-1" aria-hidden="true"/>
+      <path class="rank-endpoint is-leader rank-diamond" d="M117 55m0 -8 8 8-8 8-8-8Z"/><path class="rank-endpoint rank-diamond" d="M409 136m0 -8 8 8-8 8-8-8Z"/>
+      <path class="replay-marker rank-diamond" style="offset-path:path('M117 55C225 55 301 136 409 136')" d="M0 -9 9 0 0 9-9 0Z" aria-hidden="true"/>
+      <use class="rank-hit" href="#curve-1" aria-hidden="true"/>
+    </g>
+    </svg>
+    <ul class="lead-legend" dir="ltr"><li><button type="button" class="legend-key" data-series="0" aria-pressed="false" data-first="#2 · 12.53" data-last="#1 · 16.05" data-label="‘电脑’ · 每百万份额"><i class="legend-dot" aria-hidden="true"></i><bdi>‘电脑’</bdi></button></li><li><button type="button" class="legend-key" data-series="1" aria-pressed="false" data-first="#1 · 18.66" data-last="#2 · 12.59" data-label="‘计算机’ · 每百万份额"><i class="legend-diamond" aria-hidden="true"></i><bdi>‘计算机’</bdi></button></li></ul>
+    <div id="lead-reading" class="lead-reading">
+      <span class="reading-label">各年领先词形</span>
+      <span class="reading-year" dir="ltr">2012 <strong><bdi>‘计算机’</bdi></strong></span><span class="reading-year" dir="ltr">2013 <strong><bdi>‘电脑’</bdi></strong></span>
+    </div>
+    <p class="lead-scope">仅比较这两个词形。曲线连接两年的排名，圆点和菱形标出年度观测。</p>
+    <div class="lead-foot"><a href="#evidence">数据与方法</a><a href="data/pair-zh-CN.csv" download>CSV ↓</a></div>
+  </figure>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <header class="demo-lead">
+    <div class="kicker">Google Books &nbsp; / &nbsp; 词频与排名 &nbsp; / &nbsp; <bdi>1970–2022</bdi></div>
+    <h2><em>电脑</em> 领先以后，为什么还要追踪下一年？</h2>
+  </header>
+  <section id="explore" class="guide-explorer" lang="zh-CN" dir="ltr" data-view="both" aria-label="年度互动比较">
+  <noscript><p class="guide-fallback">本页提供静态图和年度 CSV。</p></noscript>
+  <p class="guide-fallback" id="guide-error" role="status" hidden>无法加载交互数据。请查看静态图和 CSV。</p>
+  <div id="guide-interactive" hidden>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="年度互动比较">
+        <button type="button" data-mode="both" aria-pressed="true">对比</button><button type="button" data-mode="frequency" aria-pressed="false">频率</button><button type="button" data-mode="rank" aria-pressed="false">排名</button>
+      </div>
+      <div class="windows" role="group" aria-label="时间范围">
+        <button type="button" data-window="focus" aria-pressed="true">局部 <bdi dir="ltr">2010–2022</bdi></button><button type="button" data-window="full" aria-pressed="false">全期 <bdi dir="ltr">1970–2022</bdi></button>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="plotArea">
+        <div id="rawPanel">
+          <div class="chartTop"><span class="axis" id="guide-fraction">Viewer 份额 × 10⁶</span><span>逐年 · 无平滑 · <bdi>zh</bdi></span></div>
+          <svg id="rawPlot" dir="ltr" role="img" aria-labelledby="guide-fraction" aria-describedby="legend"></svg>
+        </div>
+        <div id="rankPanel">
+          <div class="chartTop"><span id="axis">排名</span></div>
+          <svg id="plot" dir="ltr" role="img" aria-labelledby="axis" aria-describedby="legend"></svg>
+        </div>
+        <ul id="legend"><li><i class="symbol s0" aria-hidden="true"></i><bdi>‘电脑’</bdi></li><li><i class="symbol s1" aria-hidden="true"></i><bdi>‘计算机’</bdi></li></ul>
+        <div class="runner" dir="ltr">
+          <button id="play" type="button">播放</button>
+          <label class="sr" for="year">所选年份</label>
+          <input id="year" aria-describedby="guide-hint" type="range" min="2010" max="2022" value="2013" step="1">
+          <button id="previous" type="button" aria-label="上一次首位更替" title="上一次首位更替">←</button>
+          <button id="next" type="button" aria-label="下一次首位更替" title="下一次首位更替">→</button>
+        </div>
+        <small class="hint" id="guide-hint">拖动滑块或点按图表选择年份。箭头可跳到相邻的首位更替。</small>
+      </div>
+      <aside aria-label="年度读数">
+        <div class="yearHead"><output id="picked" for="year">2013</output></div>
+        <table>
+          <thead><tr><th scope="col">排名</th><th scope="col">词形</th><th scope="col">Viewer 份额 × 10⁶</th></tr></thead>
+          <tbody id="order"></tbody>
+        </table>
+        <p id="movement" aria-live="polite" aria-atomic="true"></p>
+        <small>排名按查询返回的未舍入份额计算。</small>
+      </aside>
+    </div>
+    <div class="readout">
+      <dl><div><dt>首位更替次数</dt><dd id="changes">—</dd></div>
+          <div><dt>可比较年对</dt><dd id="comparisons">—</dd></div></dl>
+    </div>
+  </div>
+  <script type="application/json" id="guide-explorer-model">{"lang":"zh-CN","corpus":"zh","terms":["电脑","计算机"],"rows":[{"year":1970,"values":["6.399722529693008e-09","7.679666680360242e-09"]},{"year":1971,"values":["1.2020793249689632e-08","5.289149029863438e-08"]},{"year":1972,"values":["1.2956260064811431e-08","6.620649060096184e-07"]},{"year":1973,"values":["1.091212542547737e-08","9.263181937058107e-07"]},{"year":1974,"values":["1.16751843748375e-08","1.4838097968095099e-06"]},{"year":1975,"values":["5.811033432223667e-08","3.16254318022402e-06"]},{"year":1976,"values":["1.8916043842409636e-08","3.222821078452398e-06"]},{"year":1977,"values":["3.472051446351543e-08","2.2221129256649874e-06"]},{"year":1978,"values":["3.1047460424815654e-07","7.289403583854437e-06"]},{"year":1979,"values":["5.633125397253025e-07","1.2905263247375842e-05"]},{"year":1980,"values":["1.1985188166363514e-06","2.3373180738417432e-05"]},{"year":1981,"values":["1.6218518794630654e-06","1.6490479538333602e-05"]},{"year":1982,"values":["1.8825141978595639e-06","2.27639884542441e-05"]},{"year":1983,"values":["2.1053599539300194e-06","2.1482619558810256e-05"]},{"year":1984,"values":["7.47787771615549e-06","4.2759413190651685e-05"]},{"year":1985,"values":["6.585708433703985e-06","3.860362994601019e-05"]},{"year":1986,"values":["6.671537448710296e-06","3.464631299721077e-05"]},{"year":1987,"values":["5.713944119634107e-06","3.730069875018671e-05"]},{"year":1988,"values":["6.631673386436887e-06","3.7562720535788685e-05"]},{"year":1989,"values":["6.192763976287097e-06","3.169058618368581e-05"]},{"year":1990,"values":["5.654757387674181e-06","2.9419612474157475e-05"]},{"year":1991,"values":["6.084708275011508e-06","2.8748943805112503e-05"]},{"year":1992,"values":["9.425384632777423e-06","3.6352612369228154e-05"]},{"year":1993,"values":["1.2746129868901335e-05","3.270742672611959e-05"]},{"year":1994,"values":["1.467867423343705e-05","3.7170211726333946e-05"]},{"year":1995,"values":["1.4769344488740899e-05","2.9089163945172913e-05"]},{"year":1996,"values":["2.0185238099657e-05","3.964261486544274e-05"]},{"year":1997,"values":["2.050639159278944e-05","3.609040140872821e-05"]},{"year":1998,"values":["2.7180389224668033e-05","4.776573405251838e-05"]},{"year":1999,"values":["2.866495015041437e-05","5.1369788707233965e-05"]},{"year":2000,"values":["3.4884727938333526e-05","5.378643618314527e-05"]},{"year":2001,"values":["3.4562708606244996e-05","5.3737068810733035e-05"]},{"year":2002,"values":["2.5172070309054106e-05","4.417432865011506e-05"]},{"year":2003,"values":["2.2056050511309877e-05","3.824514351435937e-05"]},{"year":2004,"values":["2.076555938401725e-05","3.9971353544387966e-05"]},{"year":2005,"values":["2.6598700060276315e-05","8.180240547517315e-05"]},{"year":2006,"values":["1.8961529349326156e-05","5.803591920994222e-05"]},{"year":2007,"values":["1.6177655197679996e-05","2.6315461582271382e-05"]},{"year":2008,"values":["1.8602018826641142e-05","2.8509890398709103e-05"]},{"year":2009,"values":["2.2682246708427556e-05","3.3010393963195384e-05"]},{"year":2010,"values":["1.6250678527285345e-05","2.1546395146287978e-05"]},{"year":2011,"values":["1.281301592825912e-05","2.0023489923914894e-05"]},{"year":2012,"values":["1.2529894775070716e-05","1.866438651632052e-05"]},{"year":2013,"values":["1.6046318705775775e-05","1.2587802302732598e-05"]},{"year":2014,"values":["1.6472553397761658e-05","9.255942131858319e-06"]},{"year":2015,"values":["1.3861862498742994e-05","8.415127012995072e-06"]},{"year":2016,"values":["7.107161763997283e-06","6.7682572080229875e-06"]},{"year":2017,"values":["7.096496119629592e-06","8.102831088763196e-06"]},{"year":2018,"values":["1.065910419129068e-05","1.7844246031017974e-05"]},{"year":2019,"values":["6.151301477075322e-06","1.0407986337668262e-05"]},{"year":2020,"values":["5.034052264818456e-06","4.689010438596597e-06"]},{"year":2021,"values":["2.885376034100773e-06","2.5514136723359115e-06"]},{"year":2022,"values":["4.195977908239001e-06","2.8971526262466796e-06"]}],"focus":[2010,2022],"selected":2013,"labels":{"label":"年度互动比较","compare":"对比","frequency":"频率","rank":"排名","window":"时间范围","focus":"局部","full":"全期","fraction":"Viewer 份额 × 10⁶","annual":"逐年 · 无平滑","year":"所选年份","reading":"年度读数","form":"词形","note":"排名按查询返回的未舍入份额计算。","play":"播放","pause":"暂停","previous":"上一次首位更替","next":"下一次首位更替","changes":"首位更替次数","comparisons":"可比较年对","hint":"拖动滑块或点按图表选择年份。箭头可跳到相邻的首位更替。","fallback":"本页提供静态图和年度 CSV。","error":"无法加载交互数据。请查看静态图和 CSV。","first":"这是所选时段的第一年。","same":"首位不变","change":"新的首位","gap":"相邻年份无法比较。","unranked":"本年无法确定严格排名。"}}</script>
+</section>
+  <div class="guide-links"><a download href="data/pair-zh-CN.csv">年度数据 (CSV)</a><a href="media/pair-zh-CN.svg">静态图</a><a download href="data/sources.json">原始查询</a></div>
+  <article class="guide-reading" id="evidence" aria-label="阅读指南">
+    <div class="kicker">阅读指南</div>
+    <p>在 Google Books 以简体中文图书为主的语料中，<em>电脑</em> 在 1970–2022 年的观测期内第一次超过 <em>计算机</em> 是在 2013 年。四年后，<em>计算机</em> 重回首位。2020 年，<em>电脑</em> 再度领先。</p>
+<p>如果把“持续领先”定义为连续五年排在前面，第一次领先在第五年就被打断，第二次只观察到 2022 年，还缺两年的数据。Ngram Dynamics 可以把每次换位和此后持续的年数分开列出。这份 Google Books Ngram Viewer 快照采于 2026 年 12 月 22 日，使用区分大小写的原始查询，平滑参数为 0。</p>
+<figure class="static-chart"><img src="media/pair-zh-CN.svg" alt="中文图书语料 1970–2022 年的年度 Viewer 份额，以百万分之一为单位。‘电脑’为实线，‘计算机’为虚线，在 2013、2017 和 2020 年更换首位。"></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="年度数据"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>领先词形</th>
+<th align="right">年数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1970–2012</td>
+<td><em>计算机</em></td>
+<td align="right">43</td>
+</tr>
+<tr>
+<td>2013–2016</td>
+<td><em>电脑</em></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>2017–2019</td>
+<td><em>计算机</em></td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>2020–2022</td>
+<td><em>电脑</em></td>
+<td align="right">3</td>
+</tr>
+</tbody></table>
+</div>
+<p>从<a download href="data/sources.json">查询参数和校验值</a>可以查到这两条曲线的来源。要判断一个词是否逐渐替代另一个词，还得回到原书。例如，在技术教材和日常生活类图书中，两者是否指同一种设备？两类书的占比是否变了？中文分词也会影响检索结果，单凭查询串中的空格无法还原书页上的词界。</p>
+
+    <section id="reproduce"><h2>先打开归档表</h2>
+<p>准备 Python 3.11 或更高版本。在空目录运行 <code>python -m venv .venv</code>。Windows PowerShell 用 <code>.\.venv\Scripts\Activate.ps1</code> 激活环境，macOS 或 Linux 用 <code>source .venv/bin/activate</code>。然后安装发行版。</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-1" data-success="已复制">复制</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-1">python -m pip install &quot;ngram-dynamics==0.2.1&quot;
+python -c &quot;import ngram_dynamics as nd; print(nd.__version__)&quot;
+usage-frequency --version
+trd --version</code></pre></div>
+<p>本页使用公开发行的 0.2.1，两个命令各有自己的版本号。开发版增加了可选的语种配置和排名诊断，仍可读取这里的四列 CSV。常规分析使用 Python 标准库。如需拟合趋势，再运行 <code>python -m pip install &quot;ngram-dynamics[trend]==0.2.1&quot;</code>。</p>
+<p>把<a download href="data/pair-zh-CN.csv">中文图书年度词频表</a>保存为当前目录下的 <code>pair-zh-CN.csv</code>，运行 <code>trd pair-zh-CN.csv --endpoint 2022 --diagnostics</code>。安装完成并保存 CSV 后，无需下载仓库或向 Google Books 取数。表中每个词形每年一行，<code>group</code> 标记语料 <code>zh</code>，<code>frequency</code> 是 Viewer 的原始小数份额。图中将该份额乘以一百万。</p>
+<h2>用五年模拟数据辨认中断</h2>
+<p>把下面的代码保存为当前目录下的 <code>demo-zh-CN.py</code>，运行 <code>python demo-zh-CN.py</code>。它创建 UTF-8 CSV，遇到已存在的同名文件就停止。这里用的是模拟值。</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-2" data-success="已复制">复制</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-2">import csv
+from ngram_dynamics import analyze, diagnose
+
+terms = (&quot;电脑&quot;, &quot;计算机&quot;)
+values = [(&quot;0.4&quot;, &quot;0.2&quot;), (&quot;0.1&quot;, &quot;0.3&quot;), (&quot;0&quot;, &quot;0.2&quot;), (&quot;&quot;, &quot;0.4&quot;), (&quot;0.3&quot;, &quot;0.1&quot;)]
+rows = [
+    dict(group=&quot;demo&quot;, year=year, variant=term, frequency=value)
+    for year, scores in enumerate(values, 2000)
+    for term, value in zip(terms, scores, strict=True)
+]
+with open(&quot;demo-zh-CN.csv&quot;, &quot;x&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+    out = csv.DictWriter(f, fieldnames=[&quot;group&quot;, &quot;year&quot;, &quot;variant&quot;, &quot;frequency&quot;])
+    out.writeheader()
+    out.writerows(rows)
+
+report = analyze(rows, endpoint=2004, top_k=1)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+<p>输出 <code>1 1</code>。2000 年与 2001 年是唯一可比较的一对相邻年份，首位发生了一次更替。默认比较要求各候选都有正值且次序严格。2002 年有返回零值，2003 年有缺失值，两年各自打断比较，2004 年从头计算。两个正值完全相等时也会中断，不能据此判定换位。</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-3" data-success="已复制">复制</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-3">trd demo-zh-CN.csv --endpoint 2004 --top-k 1 --diagnostics --compare-zeros</code></pre></div>
+<p><code>trd</code> 与 <code>temporal-rank</code> 是同一工具。<code>--compare-zeros</code> 在 JSON 中另列一种结果，把已返回的零放在正值之后。空白仍表示未知，Viewer 返回的零也不能证明原书里绝无该词。0.2.1 的 <code>--top-k 1</code> 要求先排出所有候选的严格顺序，再显示第一名。</p>
+<h2>重新查询并核验</h2>
+<p>查询会向 Google Books 发送两个词形及阳性对照 <code>的</code>。使用新的输出目录，保留清单和原始响应，便于用 <code>verify</code> 在本地重放。Viewer 的返回可能随版本或服务状态变动，重查所得与归档可能不同。</p>
+<div class="guide-code"><div class="code-head"><span>CLI</span>
+      <button hidden type="button" aria-controls="example-4" data-success="已复制">复制</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-4">usage-frequency fetch --corpus zh --control &quot;的&quot; --term &quot;电脑&quot; --term &quot;计算机&quot; --start-year 1970 --end-year 2022 --output books-zh-CN
+usage-frequency verify books-zh-CN</code></pre></div>
+<p>以下代码从已核验的 <code>annual.csv</code> 读取词形数据。归档运行输出 <code>3 52</code>，即 52 对相邻年份中的 3 次首位更替。读表时应固定语料、字形、候选表和时间范围，确认查询阶数及其分母。不同阶数的份额可能无法直接比较。这里的图书语料也无法代表一个地区的全部读者或说话人。</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-5" data-success="已复制">复制</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-5">import csv
+from pathlib import Path
+from ngram_dynamics import analyze, diagnose, verify
+
+folder = Path(&quot;books-zh-CN&quot;)
+verify(folder)
+with (folder / &quot;annual.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+    rows = [
+        dict(group=r[&quot;corpus&quot;], year=r[&quot;year&quot;], variant=r[&quot;key&quot;], frequency=r[&quot;fraction&quot;])
+        for r in csv.DictReader(source) if r[&quot;channel&quot;] == &quot;term&quot;
+    ]
+report = analyze(rows, start_year=1970, endpoint=2022)
+stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
+print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
+<h2>补充案例 · 名次相同，差距可以改变</h2>
+<p>主 CSV 保留两项中文词频。<a download href="data/english-collections.csv">英文语料补充表</a>另列 <em>toward</em> 与 <em>towards</em> 的综合、美、英三组，以及 <em>color</em> 与 <em>colour</em> 的美、英和小说三组。把补充表保存为当前目录下的 <code>english-collections.csv</code>，运行 <code>trd english-collections.csv --endpoint 2022 --diagnostics</code> 即可离线复核。组名由语料代码和词对的第一项组成，如 <code>en-GB/toward</code>。JSON 中 <code>diagnostics.groups</code> 下的 <code>leader_changes</code> 列出首位更替次数和可比较的相邻年份对数。计算下表时，先在每组同一年内计算频率比，再求各十年的几何平均值。</p>
+<p>以英美图书中的 <em>toward</em> 与 <em>towards</em> 为例。每个比值都在同一语料内部计算，两次查询至少间隔 2.1 秒。代码也复核 <em>color</em> 与 <em>colour</em>。</p>
+<div class="guide-code"><div class="code-head"><span>Python</span>
+      <button hidden type="button" aria-controls="example-6" data-success="已复制">复制</button></div>
+      <pre tabindex="0" dir="ltr"><code id="example-6">import csv
+import time
+from decimal import Decimal
+from math import exp, log
+from pathlib import Path
+from statistics import fmean
+from ngram_dynamics import fetch, verify
+
+for code in (&quot;en-US&quot;, &quot;en-GB&quot;):
+    if code == &quot;en-GB&quot;:
+        time.sleep(2.5)
+    folder = Path(&quot;contrast-&quot; + code)
+    fetch(folder, terms=[&quot;toward&quot;, &quot;towards&quot;, &quot;color&quot;, &quot;colour&quot;],
+          corpus=code, control=&quot;the&quot;, start_year=1900, end_year=2022)
+    verify(folder)
+    with (folder / &quot;annual.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        data = {(int(r[&quot;year&quot;]), r[&quot;key&quot;]): Decimal(r[&quot;fraction&quot;])
+                for r in csv.DictReader(f) if r[&quot;status&quot;] == &quot;positive&quot;}
+    for a, b in [(&quot;toward&quot;, &quot;towards&quot;), (&quot;color&quot;, &quot;colour&quot;)]:
+        if any((year, term) not in data for year in range(1900, 2023) for term in (a, b)):
+            raise ValueError(&quot;Incomplete positive series&quot;)
+        ratios = [data[y, a] / data[y, b] for y in range(1900, 2023)]
+        means = [exp(fmean(log(x) for x in block)) for block in (ratios[:10], ratios[-10:])]
+        print(code, a, sum(x &gt; 1 for x in ratios), *(round(v, 3) for v in means))</code></pre></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="年度数据"><table>
+<thead>
+<tr>
+<th>语料</th>
+<th>年度频率比</th>
+<th align="right">分子领先年数</th>
+<th align="right">1900–1909</th>
+<th align="right">2013–2022</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>en-US</td>
+<td><em>toward</em> / <em>towards</em></td>
+<td align="right">123</td>
+<td align="right">2.717</td>
+<td align="right">3.725</td>
+</tr>
+<tr>
+<td>en-GB</td>
+<td><em>toward</em> / <em>towards</em></td>
+<td align="right">0</td>
+<td align="right">0.106</td>
+<td align="right">0.523</td>
+</tr>
+<tr>
+<td>en-US</td>
+<td><em>color</em> / <em>colour</em></td>
+<td align="right">123</td>
+<td align="right">18.913</td>
+<td align="right">9.721</td>
+</tr>
+<tr>
+<td>en-GB</td>
+<td><em>color</em> / <em>colour</em></td>
+<td align="right">0</td>
+<td align="right">0.036</td>
+<td align="right">0.680</td>
+</tr>
+</tbody></table>
+</div>
+<p>末两列是归档年度频率比的十年几何平均值。英国语料中 <em>towards</em> 连续 123 年领先，<em>toward</em> / <em>towards</em> 的后一个十年均值约为前一个的 4.92 倍。综合英语语料里的同一词对发生了 7 次首位更替。出版地域无法直接表明作者国籍或读者偏好。</p>
+<figure class="static-chart"><img src="media/english-ratios.svg" alt="英美两套图书语料中两组英文词形的年度频率比"></figure>
+</section>
+    <section id="cite"><h2>文档与引用</h2>
+<p><a href="index.html">返回项目 README</a> · <a href="https://pypi.org/project/ngram-dynamics/">PyPI</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/usage-frequency.md">词频查询</a> · <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/docs/temporal-rank.md">时序排名分析</a> · <a href="https://books.google.com/ngrams/info">Google Books Ngram Viewer</a></p>
+<p>Hu, Z. (2026). <em>Ngram Dynamics</em> (<a href="https://github.com/Computational-social-science/ngram-dynamics/releases/tag/v0.2.1">v0.2.1</a>). <a href="https://github.com/Computational-social-science/ngram-dynamics/blob/main/LICENSE">MIT</a>.</p>
+</section>
+  </article>
+</main>
+<footer class="wrap"><span>© 2026 Zhiwen Hu · MIT</span><a download href="README.zh-CN.md">Markdown ↓</a><a href="https://github.com/Computational-social-science/ngram-dynamics">查看源码 ↗</a></footer>
+</body>
+</html>
