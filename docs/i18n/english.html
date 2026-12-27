@@ -33,6 +33,24 @@
   <main class="wrap">
     <section id="chart" aria-label="Google Books">
       <div id="workspace" hidden>
+        <nav class="reading-guide" id="reading-guide" aria-label="Guided views">
+          <div class="guide-steps">
+            <button type="button" data-guide="full" aria-controls="plot-area" data-zh="1 · 四词排名">1 · Four-word ranking</button>
+            <button type="button" data-guide="direction" aria-controls="plot-area" data-zh="2 · 词对竞争">2 · Word-pair competition</button>
+            <button type="button" data-guide="regions" aria-controls="plot-area" data-zh="3 · 出版地对照">3 · Publication regions</button>
+          </div>
+          <div class="guide-options" data-guide-panel="pair" hidden>
+            <button type="button" data-guide="direction" aria-controls="plot-area">‘toward’ / ‘towards’ · 2020</button>
+            <button type="button" data-guide="spelling" aria-controls="plot-area">‘color’ / ‘colour’ · 1885</button>
+          </div>
+          <div class="guide-options" data-guide-panel="regions" hidden>
+            <span data-zh="同看 2020 年">Compare 2020</span>
+            <button type="button" data-guide="us" aria-controls="plot-area" data-zh="美国">United States</button>
+            <button type="button" data-guide="gb" aria-controls="plot-area" data-zh="英国">Great Britain</button>
+            <button type="button" data-guide="regions" aria-controls="plot-area" data-zh="综合英语">Pooled English</button>
+            <a id="guide-editions" href="lab.html?lang=en&amp;edition=current&amp;scope=three&amp;mode=rank&amp;from=1900&amp;to=2008&amp;year=2008" data-zh="另看 ‘color’ / ‘colour’ 的三个版本">Compare ‘color’ / ‘colour’ across three editions</a>
+          </div>
+        </nav>
         <div class="actions">
           <label><span data-zh="图书语料">Book collection</span>
             <select id="corpus">

@@ -4,6 +4,14 @@
 
 A word can rise without overtaking another word. A four-word ranking can also change while both pairs retain their internal order. Choose the corpus, the forms and the years before interpreting a reversal. All results below describe observed book frequencies. The counts of years are descriptive. They do not measure independent replications, statistical significance, author nationality or reader preference.
 
+## A three-step reading path
+
+1. **Start with the pooled English ranking in 2000.** [Open all four words at 2000](i18n/english.html?corpus=en&start=1800&roster=all&mode=rank&year=2000) and inspect the 1999 to 2000 transition, when *towards* passes *color* while both focal pairs keep their internal order.
+2. **Follow a single pair.** In [pooled English in 2020](i18n/english.html?corpus=en&start=1800&roster=direction&mode=frequency&year=2020), *towards* overtakes *toward*. Advance one year to see the lead reverse again. For a second example, [inspect the spelling pair in 1885](i18n/english.html?corpus=en&start=1800&roster=spelling&mode=frequency&year=1885).
+3. **Hold the pair and year fixed.** Compare *toward* and *towards* in [US books](i18n/english.html?corpus=en-US&start=1800&roster=direction&mode=frequency&year=2020) and [books published in Great Britain](i18n/english.html?corpus=en-GB&start=1800&roster=direction&mode=frequency&year=2020). Neither collection changes leader in 2020.
+
+To examine edition differences separately, [compare *color* and *colour* over 1900–2008](i18n/lab.html?lang=en&edition=current&scope=three&mode=rank&from=1900&to=2008&year=2008), the years covered by all three English Viewer series.
+
 ## Why pooled English and regional series differ
 
 In the [pooled English query](https://books.google.com/ngrams/graph?content=toward%2Ctowards%2Ccolor%2Ccolour&year_start=1800&year_end=2022&corpus=en&smoothing=0), compare the annual frequency of *toward* with *towards* and of *color* with *colour*. Use the four literal, lower-case words, with smoothing set to zero. The [complete annual fractions](i18n/data/english-four.csv) include all three collections. The [capture record](i18n/english-four.js) retains the query, extra control *the*, retrieval time and digests. The 1,476 values shared with the earlier 1900–2022 captures match exactly. This is an archive consistency check.

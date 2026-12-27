@@ -6,6 +6,27 @@
   'use strict';
   const rosters = { all: [0, 1, 2, 3], direction: [0, 1], spelling: [2, 3] };
 
+  const guidePresets = {
+    full: ['full', 'en', 'all', 'rank', 2000],
+    direction: ['pair', 'en', 'direction', 'frequency', 2020],
+    spelling: ['pair', 'en', 'spelling', 'frequency', 1885],
+    regions: ['regions', 'en', 'direction', 'frequency', 2020],
+    us: ['regions', 'en-US', 'direction', 'frequency', 2020],
+    gb: ['regions', 'en-GB', 'direction', 'frequency', 2020],
+  };
+
+  function guidePreset(key) {
+    if (!Object.hasOwn(guidePresets, key)) return null;
+    const [layer, corpus, roster, mode, year] = guidePresets[key];
+    return { layer, corpus, roster, mode, year, start: 1800 };
+  }
+
+  function guideLayer({ corpus, roster, mode }, preferred) {
+    if (roster === 'all') return corpus === 'en' && mode === 'rank' ? 'full' : null;
+    if (roster === 'direction' && (corpus !== 'en' || preferred === 'regions')) return 'regions';
+    return corpus === 'en' ? 'pair' : null;
+  }
+
   function rank(row, ids) {
     if (ids.some(id => !row.values[id]?.digits)) return null;
     const sorted = [...ids].sort((i, j) => {
@@ -69,8 +90,15 @@
     const colors = ['#1758a8', '#ac3e31', '#007565', '#95520b'];
     const dashes = ['none', '7 3', '3 3', '9 3 2 3'];
     const views = [...document.querySelectorAll('[data-show]')];
+    const guideButtons = [...document.querySelectorAll('[data-guide]')];
+    const guidePanels = [...document.querySelectorAll('[data-guide-panel]')];
+    const initial = guidePreset('full');
+    let guide = q.get('guide');
     let at = Number(q.get('year')) || 2020;
-    let format = q.get('mode') === 'rank' ? 'rank' : 'frequency';
+    const requestedMode = q.get('mode');
+    const requestedPair = ['direction', 'spelling'].includes(q.get('roster'));
+    let format = ['rank', 'frequency'].includes(requestedMode) ? requestedMode :
+      requestedPair ? 'frequency' : initial.mode;
     let groups, sample, source, start, scope, chart, timer, download;
     if (zh) {
       document.documentElement.lang = 'zh-CN';
@@ -80,12 +108,25 @@
       $('locale').textContent = 'English';
       $('back').href = 'lab.html?lang=en&ui=zh-CN';
       $('slider').setAttribute('aria-label', '年份');
+      $('reading-guide').setAttribute('aria-label', '分步导读');
+      $('guide-editions').href = 'lab.html?lang=en&edition=current&scope=three&mode=rank&from=1900&to=2008&year=2008&ui=zh-CN';
     }
     for (const id of ['corpus', 'start', 'roster']) {
       const control = $(id);
       if ([...control.options].some(o => o.value === q.get(id))) control.value = q.get(id);
       control.addEventListener('change', update);
     }
+
+    for (const button of guideButtons) button.addEventListener('click', () => {
+      const preset = guidePreset(button.dataset.guide);
+      $('corpus').value = preset.corpus;
+      $('roster').value = preset.roster;
+      $('start').value = preset.start;
+      at = preset.year;
+      format = preset.mode;
+      guide = preset.layer;
+      update();
+    });
 
     function tag(parent, name, attrs, text) {
       const node = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -97,6 +138,15 @@
     function reflect() {
       const args = new URLSearchParams({ ui: zh ? 'zh-CN' : 'en', corpus: source.corpus,
         start, roster: scope, mode: format, year: at });
+      guide = guideLayer({ corpus: source.corpus, roster: scope, mode: format }, guide);
+      if (guide) args.set('guide', guide);
+      for (const panel of guidePanels) panel.hidden = panel.dataset.guidePanel !== guide;
+      for (const button of guideButtons) {
+        const preset = guidePreset(button.dataset.guide);
+        const active = preset.layer === guide && (button.parentElement.classList.contains('guide-steps') ||
+          (preset.corpus === source.corpus && preset.roster === scope));
+        button.setAttribute('aria-pressed', String(active));
+      }
       try { history.replaceState(null, '', '?' + args + location.hash); }
       catch { /* Local reading also works in file viewers that block replaceState. */ }
       args.set('ui', zh ? 'en' : 'zh-CN');
@@ -347,5 +397,5 @@
     }).observe($('plot-area'));
   }
 
-  return { analyze, splitChanges, transitions, mount };
+  return { analyze, splitChanges, transitions, guidePreset, guideLayer, mount };
 });

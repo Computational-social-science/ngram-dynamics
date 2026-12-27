@@ -239,7 +239,8 @@ with (folder / &quot;annual.csv&quot;).open(encoding=&quot;utf-8&quot;, newline=
 report = analyze(rows, start_year=1970, endpoint=2022)
 stats = diagnose(report)[&quot;groups&quot;][0][&quot;leader_changes&quot;]
 print(stats[&quot;changes&quot;], stats[&quot;comparable_annual_transitions&quot;])</code></pre></div>
-<h2>补充案例 · 英语中究竟换了几次名次？</h2>
+<h2>四词排名、词形竞争与出版地差异</h2>
+<p><a href="english.html?ui=zh-CN&corpus=en&start=1800&roster=all&mode=rank&year=2000">四词排名 · 2000</a> · <a href="english.html?ui=zh-CN&corpus=en&start=1800&roster=direction&mode=frequency&year=2020">词对换位 · 2020</a> · <a href="english.html?ui=zh-CN&corpus=en-US&start=1800&roster=direction&mode=frequency&year=2020">美国出版物</a> · <a href="english.html?ui=zh-CN&corpus=en-GB&start=1800&roster=direction&mode=frequency&year=2020">英国出版物</a></p>
 <p><a href="english.html?ui=zh-CN">对照三套语料和两个时段 ↗</a> · <a download href="data/english-four.csv">四个词的逐年频率 (CSV)</a> · <a href="https://books.google.com/ngrams/graph?content=toward%2Ctowards%2Ccolor%2Ccolour&year_start=1800&year_end=2022&corpus=en&smoothing=0">在 Google Books 查看原查询 ↗</a></p>
 <p>先看综合英语（English）。从 1800 到 2022 年，把 <em>toward</em>、<em>towards</em>、<em>color</em> 和 <em>colour</em> 按每年频率排序，相邻年份共可比较 222 次。其中 51 次至少有一个名次改变，16 次换了第一名。若只问两种写法谁更常见，就应分别比较各自的词对。</p>
 <p>2026 年 12 月 27 日，我们用这四个词直接查询 Google 图表。223 年的 892 个频率值与项目 CSV 逐项一致。下面按未取整的年度数值比较，每次换位记在后一年的名下。</p>

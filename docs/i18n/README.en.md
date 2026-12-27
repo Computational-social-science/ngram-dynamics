@@ -52,7 +52,9 @@ trd demo-en.csv --endpoint 2004 --top-k 1 --diagnostics --compare-zeros
 
 `trd` and `temporal-rank` are aliases. The JSON includes the original ranking and a separate comparison that counts a recorded zero below a positive value. A blank remains unknown. In this release `--top-k 1` selects the leader only after the full list can be ordered.
 
-## Compare American and British spelling in books
+## How do four words change places in English books?
+
+[Four ranks in 2000](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en&corpus=en&start=1800&roster=all&mode=rank&year=2000) · [A pair reverses in 2020](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en&corpus=en&start=1800&roster=direction&mode=frequency&year=2020) · [US books](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en&corpus=en-US&start=1800&roster=direction&mode=frequency&year=2020) · [British books](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en&corpus=en-GB&start=1800&roster=direction&mode=frequency&year=2020)
 
 [Explore the four forms in pooled English first, then compare publication regions and start years ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=en) · [Annual fractions, 1800–2022 (CSV)](data/english-four.csv)
 

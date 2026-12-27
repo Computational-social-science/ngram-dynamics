@@ -102,7 +102,9 @@ stats = diagnose(report)["groups"][0]["leader_changes"]
 print(stats["changes"], stats["comparable_annual_transitions"])
 ```
 
-## 补充案例 · 英语中究竟换了几次名次？
+## 四词排名、词形竞争与出版地差异
+
+[四词排名 · 2000](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=zh-CN&corpus=en&start=1800&roster=all&mode=rank&year=2000) · [词对换位 · 2020](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=zh-CN&corpus=en&start=1800&roster=direction&mode=frequency&year=2020) · [美国出版物](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=zh-CN&corpus=en-US&start=1800&roster=direction&mode=frequency&year=2020) · [英国出版物](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=zh-CN&corpus=en-GB&start=1800&roster=direction&mode=frequency&year=2020)
 
 [对照三套语料和两个时段 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=zh-CN) · [四个词的逐年频率 (CSV)](data/english-four.csv) · [在 Google Books 查看原查询 ↗](https://books.google.com/ngrams/graph?content=toward%2Ctowards%2Ccolor%2Ccolour&year_start=1800&year_end=2022&corpus=en&smoothing=0)
 

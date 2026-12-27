@@ -12,6 +12,15 @@
 }
 .four .intro p:not(.kicker) { color: var(--night-muted); max-width: 71ch; font-size: 18px }
 .four #chart { margin-top: -92px; border: 1px solid var(--line); background: #fff; border-radius: 16px; box-shadow: 0 12px 36px #1734530c; scroll-margin-top: 15px }
+.four .reading-guide { padding: 14px clamp(14px,2.7vw,32px); border-bottom: 1px solid #d9e4ee; background: #f5f9fc; border-radius: 15px 15px 0 0 }
+.four .guide-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px }
+.four .guide-steps button { text-align: center; overflow-wrap: anywhere }
+.four .guide-steps button[aria-pressed=true] { background: #154e72; border-color: #154e72; color: white }
+.four .guide-options[hidden] { display: none }
+.four .guide-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 10px; color: var(--muted); font-size: 13px }
+.four .guide-options button { padding-inline: 8px; min-height: 34px; font-size: 13px }
+.four .guide-options button[aria-pressed=true] { background: #e2eff8; border-color: #618aab; color: #174564 }
+.four .guide-options a { padding-block: 5px; font-weight: 600 }
 .four .actions { display: grid; grid-template-columns: 1.25fr 1.15fr .95fr auto; gap: 12px 20px; align-items: end; border-bottom: 1px solid #d9e4ee }
 .four :is(.actions,.chart-note,.scrubber,#order-year,#statistics,#unavailable) { padding: 17px clamp(14px,2.7vw,32px) }
 .four label { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 600; min-width: 0 }
@@ -75,6 +84,8 @@
   .four .intro p:not(.kicker) { font-size: 16px }
   .four .home-nav { gap: 8px 15px; font-size: 13px }
   .four .home-nav .repo { padding: 4px 6px }
+  .four .guide-steps button { padding-inline: 5px; font-size: 13px; min-height: 44px }
+  .four .guide-options button { min-height: 40px }
   .four .actions { gap: 10px }
   .four .actions :is(button,select),.four .scrubber button { font-size: 13px; padding-inline: 6px }
   .four .chart-note { font-size: 13px }
@@ -102,3 +113,10 @@
 }
 @media(prefers-reduced-motion: reduce) { .four .ink { animation: none } }
 @media print { .four .ink { animation: none } .four .scrubber button,.four .home-nav { display: none } .four #chart { break-inside: avoid } }
+
+.four .reading-guide :is(button,a) { white-space: normal; overflow-wrap: anywhere; max-width: 100% }
+.four .guide-steps button[aria-pressed=true]:hover:enabled { background: #103d5a }
+@media (max-width: 560px) {
+  .four .guide-steps { grid-template-columns: 1fr; gap: 4px }
+  .four .guide-steps button { min-height: 42px; text-align: start; padding: 7px 12px }
+}

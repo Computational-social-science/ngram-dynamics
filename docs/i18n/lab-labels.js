@@ -89,7 +89,7 @@ window.NGRAM_LAB_LABELS = {
     "aid": "These selected examples aid interpretation. They are not additional independent tests.",
     "derived": "GSDSimp was converted from traditional GSD and corrected. Its word boundaries need separate review.",
     "switchCount": "Changes",
-    "four": "Four English words"
+    "four": "Four-word ranking"
   },
   "zh-CN": {
     "skip": "跳到主要内容",
@@ -180,7 +180,7 @@ window.NGRAM_LAB_LABELS = {
     "aid": "补充样本仅用于辅助阅读，不能作为独立验证。",
     "derived": "GSDSimp 由繁体 GSD 转换并校订，分词边界仍须单独复核。",
     "switchCount": "换位",
-    "four": "英语四词对照"
+    "four": "四词排名"
   },
   "fr": {
     "skip": "Aller au contenu principal",
@@ -271,7 +271,7 @@ window.NGRAM_LAB_LABELS = {
     "aid": "Ces exemples facilitent la lecture. Ils ne constituent pas des tests indépendants.",
     "derived": "GSDSimp est issu de la conversion et de la correction du GSD en chinois traditionnel. La segmentation reste à vérifier.",
     "switchCount": "Bascules",
-    "four": "Quatre mots anglais"
+    "four": "Classement de quatre mots"
   },
   "de": {
     "skip": "Zum Hauptinhalt springen",
@@ -362,7 +362,7 @@ window.NGRAM_LAB_LABELS = {
     "aid": "Diese ausgewählten Beispiele dienen als Lesehilfe. Sie erlauben keine unabhängige Prüfung.",
     "derived": "GSDSimp wurde aus GSD in Langzeichen übertragen und korrigiert. Die Wortgrenzen sind gesondert zu prüfen.",
     "switchCount": "Wechsel",
-    "four": "Vier englische Wörter"
+    "four": "Rangfolge von vier Wörtern"
   },
   "es": {
     "skip": "Saltar al contenido principal",
@@ -453,7 +453,7 @@ window.NGRAM_LAB_LABELS = {
     "aid": "Estos ejemplos ayudan a interpretar los datos. No son pruebas independientes.",
     "derived": "GSDSimp procede de la conversión y revisión del GSD en chino tradicional. Los límites de las palabras requieren una revisión aparte.",
     "switchCount": "Cambios",
-    "four": "Cuatro palabras inglesas"
+    "four": "Clasificación de cuatro palabras"
   },
   "it": {
     "skip": "Vai al contenuto principale",
@@ -544,7 +544,7 @@ window.NGRAM_LAB_LABELS = {
     "aid": "Questi esempi aiutano a leggere i dati. Non costituiscono verifiche indipendenti.",
     "derived": "GSDSimp deriva da una conversione con correzioni di GSD in cinese tradizionale. I confini delle parole vanno verificati separatamente.",
     "switchCount": "Cambi",
-    "four": "Quattro parole inglesi"
+    "four": "Classifica di quattro parole"
   },
   "ru": {
     "skip": "Перейти к содержанию",
@@ -635,7 +635,7 @@ window.NGRAM_LAB_LABELS = {
     "aid": "Примеры помогают в интерпретации. Они не дают независимой проверки.",
     "derived": "GSDSimp получен преобразованием GSD с традиционными иероглифами и последующей правкой. Границы слов требуют отдельной проверки.",
     "switchCount": "Смены",
-    "four": "Четыре английских слова"
+    "four": "Рейтинг четырёх слов"
   },
   "he": {
     "skip": "דילוג לתוכן",
@@ -726,6 +726,6 @@ window.NGRAM_LAB_LABELS = {
     "aid": "דוגמאות אלו נועדו לסייע בקריאה. הן אינן בדיקה עצמאית נוספת.",
     "derived": "GSDSimp נוצר מהמרה ותיקון של GSD בכתב סיני מסורתי. נדרשת בדיקה נפרדת של גבולות המילים.",
     "switchCount": "חילופים",
-    "four": "ארבע מילים באנגלית"
+    "four": "דירוג ארבע מילים"
   }
 };

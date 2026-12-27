@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const folder = path.resolve(__dirname, '../docs/i18n');
-const { analyze, splitChanges, transitions } = require(path.join(folder, 'english.js'));
+const { analyze, splitChanges, transitions, guidePreset, guideLayer } = require(path.join(folder, 'english.js'));
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(folder, 'english-four.js'), 'utf8'), context, { timeout: 1500 });
 const data = JSON.parse(JSON.stringify(context.window.NGRAM_ENGLISH));
@@ -105,4 +105,30 @@ test('Selected archive windows separate focal reversals from other crossings', (
   const pooled = groupsOf(data.series[0].rows.filter(([year]) => year === 1999 || year === 2000));
   assert.deepEqual(pooled.all.points.map(p => p.order), [[0, 2, 1, 3], [0, 1, 2, 3]]);
   assert.deepEqual(splitChanges(pooled), { total: 1, withinPair: 0, crossPairOnly: 1 });
+});
+
+
+
+test('The guide uses exact archived presets and keeps 2020 matched across regions', () => {
+  const full = guidePreset('full');
+  const direction = guidePreset('direction');
+  const spelling = guidePreset('spelling');
+  assert.deepEqual(full, { layer: 'full', corpus: 'en', roster: 'all', mode: 'rank', year: 2000, start: 1800 });
+  assert.deepEqual(direction, { layer: 'pair', corpus: 'en', roster: 'direction', mode: 'frequency',
+    year: 2020, start: 1800 });
+  assert.deepEqual(spelling, { ...direction, roster: 'spelling', year: 1885 });
+  assert.equal(guidePreset('toString'), null);
+  for (const [key, corpus] of [['regions', 'en'], ['us', 'en-US'], ['gb', 'en-GB']]) {
+    const preset = guidePreset(key);
+    assert.deepEqual(preset, { ...direction, layer: 'regions', corpus });
+    assert.equal(guideLayer(preset, preset.layer), 'regions');
+    assert.ok(data.series.find(s => s.corpus === corpus).rows.some(([year]) => year === preset.year));
+  }
+  assert.equal(guideLayer(direction, 'pair'), 'pair');
+  assert.equal(guideLayer({ ...full, mode: 'frequency' }, 'full'), null);
+  const html = fs.readFileSync(path.join(folder, 'english.html'), 'utf8');
+  assert.match(html, /id="slider"[^>]*value="2020"/);
+  assert.match(html, /href="lab.html[?]lang=en&amp;edition=current&amp;scope=three&amp;mode=rank&amp;from=1900&amp;to=2008&amp;year=2008"/);
+  assert.deepEqual(new Set([...html.matchAll(/data-guide="([^"]+)"/g)].map(match => match[1])),
+    new Set(['full', 'direction', 'spelling', 'regions', 'us', 'gb']));
 });
