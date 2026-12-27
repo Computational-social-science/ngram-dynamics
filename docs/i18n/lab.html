@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language lab · Ngram Dynamics</title>
+  <meta name="description" content="Compare eight pairs in Google Books. Replay annual frequencies and ranks, inspect coverage and check how long a lead lasts across three Viewer editions and the v3 counts.">
+  <link rel="stylesheet" href="../explorer.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="pair-values.js"></script>
+  <script defer src="lab-model.js"></script>
+  <script defer src="lab-data.js"></script>
+  <script defer src="lab-counts.js"></script>
+  <script defer src="review-data.js"></script>
+  <script defer src="supplement-data.js"></script>
+  <script defer src="lab-labels.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body class="guide-page lab">
+  <a class="skip" href="#main" data-m="skip">Skip to main content</a>
+  <header class="home-banner">
+    <nav class="wrap home-nav" aria-label="Main">
+      <a class="brand" href="index.html" dir="ltr"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </svg>Ngram Dynamics</a>
+      <a href="#compare" data-m="compare">Compare</a>
+      <a href="#sources" data-m="sources">Sources</a>
+      <a href="english.html" id="four-words" data-m="four">Four English words</a>
+      <a href="index.html" id="guide" data-m="guide">Read the guide</a>
+      <label class="ui-picker" hidden><span aria-hidden="true">文 / A</span><select id="ui" aria-label="Interface language"></select></label>
+    </nav>
+    <nav class="wrap guide-navigation" id="languages" aria-label="Corpus">
+      <a lang="en" href="lab.html?lang=en">English</a>
+      <a lang="zh-CN" href="lab.html?lang=zh-CN">简体中文</a>
+      <a lang="fr" href="lab.html?lang=fr">Français</a>
+      <a lang="de" href="lab.html?lang=de">Deutsch</a>
+      <a lang="es" href="lab.html?lang=es">Español</a>
+      <a lang="it" href="lab.html?lang=it">Italiano</a>
+      <a lang="ru" href="lab.html?lang=ru">Русский</a>
+      <a lang="he" href="lab.html?lang=he">עברית</a>
+    </nav>
+    <div class="wrap home-lead" id="main">
+      <div class="home-intro">
+        <p class="kicker"><span data-m="lab">Language lab</span> &nbsp; / &nbsp; Google Books</p>
+        <h1><b data-m="who">Who leads?</b><br><span data-m="howLong">For how long?</span></h1>
+        <p class="question" data-m="intro">Choose a pair and trace its history. Change the edition or compare only years with a clear leader in every selected series.</p>
+        <div class="settings" id="settings" hidden>
+          <label><span data-m="edition">Data source</span>
+            <select id="edition">
+              <option value="current" data-m="current">Viewer · current</option>
+              <option value="2019">Viewer · 2019</option>
+              <option value="2012">Viewer · 2012</option>
+              <option value="v3" data-m="counts">v3 · counts</option>
+            </select>
+          </label>
+          <label><span data-m="scope">Comparable years</span>
+            <select id="scope">
+              <option value="pair" data-m="pair">This pair</option>
+              <option value="eight" data-m="eight">8 languages</option>
+              <option value="three" data-m="three">This pair · 3 editions</option>
+              <option value="all" data-m="all">8 languages · 3 editions</option>
+            </select>
+          </label>
+          <div class="dates">
+            <label><span data-m="from">From</span><input id="from" type="number" inputmode="numeric" required></label>
+            <label><span data-m="to">To</span><input id="to" type="number" inputmode="numeric" required></label>
+            <button id="reset" type="button" data-m="full">Full range</button>
+          </div>
+          <p id="range-error" role="alert" hidden></p>
+        </div>
+      </div>
+      <figure class="lead-figure" id="panel" hidden>
+        <figcaption>
+          <div class="lead-caption-bar">
+            <span class="kicker" id="chart-series"></span>
+            <div class="scale-choice">
+              <button type="button" data-mode="frequency" data-m="frequency">Frequency</button>
+              <button type="button" data-mode="rank" data-m="rank">Rank</button>
+            </div>
+          </div>
+          <div class="chart-head">
+            <output id="picked-year" for="year" dir="ltr"></output>
+            <span id="axis-unit"></span>
+          </div>
+        </figcaption>
+        <div id="chart-area" dir="ltr">
+          <svg id="history" role="img" aria-labelledby="chart-title chart-desc"></svg>
+        </div>
+        <div id="values" class="values"></div>
+        <div class="player">
+          <button id="play" type="button" data-m="play">Play</button>
+          <input type="range" min="1970" max="2022" step="1" value="2013" id="year" dir="ltr" aria-label="Year">
+          <button id="next" type="button" data-m="next">Next change</button>
+        </div>
+        <p id="reading" class="lead-scope" role="status" aria-atomic="true"></p>
+      </figure>
+      <div id="fallback">
+        <p>Annual data · CSV</p>
+        <div class="fallback-links">
+          <a href="data/pair-en.csv">English</a><a href="data/pair-zh-CN.csv">简体中文</a>
+          <a href="data/pair-fr.csv">Français</a><a href="data/pair-de.csv">Deutsch</a>
+          <a href="data/pair-es.csv">Español</a><a href="data/pair-it.csv">Italiano</a>
+          <a href="data/pair-ru.csv">Русский</a><a href="data/pair-he.csv">עברית</a>
+        </div>
+        <p><a href="../language-lab.md">Methods and coverage</a></p>
+        <noscript>Enable JavaScript for the timeline or open the CSV files above.</noscript>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="results" hidden>
+    <section id="compare">
+      <div class="section-line">
+        <div><p class="kicker" id="window"></p><h2 data-m="comparison">Years we can compare</h2></div>
+        <a download id="csv" data-m="export">Annual data ↓ CSV</a>
+      </div>
+      <p id="support"></p>
+      <div class="track-list" id="tracks"></div>
+      <div class="key"><span><i></i><span data-m="first">First form leads</span></span>
+        <span><i></i><span data-m="second">Second form leads</span></span>
+        <span><i></i><span data-m="blocked">Excluded year</span></span></div>
+      <details id="gaps">
+        <summary data-m="why">Why were years excluded?</summary>
+        <p data-m="gapRule">Both forms need positive, unequal values in both years of every series. A gap breaks the comparison on either side.</p>
+        <ul id="gap-list"></ul>
+      </details>
+    </section>
+    <section id="persistence">
+      <p class="kicker" id="focus"></p>
+      <h2 data-m="runHeading">How long did each lead last?</h2>
+      <p id="changes"></p>
+      <div id="runs"></div>
+      <p class="note" data-m="fiveRule">Count the year of a change as year one. A gap or the end of the window can leave the fifth year unobserved. A lead already in progress has no observed start here.</p>
+    </section>
+    <section class="evidence" id="sources">
+      <div>
+        <p class="kicker" data-m="sourceTitle">Data and denominator</p>
+        <h2 id="edition-label"></h2>
+        <p id="denominator"></p>
+        <div id="raw-values"></div>
+        <details>
+          <summary data-m="record">Source record</summary>
+          <div id="provenance" dir="ltr"></div>
+        </details>
+      </div>
+      <div>
+        <p class="kicker" data-m="review">Language review</p>
+        <h2 data-m="pending">Awaiting two readers</h2>
+        <p id="review-note"></p>
+        <div id="words"></div>
+        <p class="note" data-m="wordRule">Exact syntactic words in a modern test sample cannot establish historical meaning or Google Books tokenization. Zero means no match in that sample.</p>
+        <a id="ud" href="https://universaldependencies.org/"></a>
+        <details id="extras">
+          <summary data-m="extra">Additional reading samples</summary>
+          <p id="dependence"></p>
+          <div id="samples"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span dir="ltr">Ngram Dynamics · Google Books · Universal Dependencies</span>
+    <a href="../language-lab.md" data-m="methods">Methods</a>
+    <a href="../language-review.md" data-m="review">Language review</a>
+    <a href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+[
+  {
+    "corpus": "ru",
+    "release": "20200217",
+    "order": 1,
+    "file": "1-00001-of-00002.gz",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/rus/1-00001-of-00002.gz",
+    "generation": "1584137000243204",
+    "md5": "a0553d1679d7c4c351626da555bf5ed5",
+    "size": 1441632930,
+    "sha256": "966d2f3379d1c72ba5355046b1462cba0a697d5de79721e7e83ce872a6591573",
+    "total_file": "totalcounts-1",
+    "total_url": "https://storage.googleapis.com/books/ngrams/books/20200217/rus/totalcounts-1",
+    "total_generation": "1594745573728458",
+    "total_md5": "59c289a9c3d5b5bd0c3bc4cf31c431f4",
+    "total_size": 9759,
+    "total_sha256": "fe9a01cd08612c9b4f3f642fbb267928ccd1ebae6d252482940cc6349bf7113d",
+    "index_url": "https://storage.googleapis.com/books/ngrams/books/20200217/rus/rus-1-ngrams_exports.html",
+    "index_sha256": "f74cf320817ce01a6ed02b0e1de1721871efb328b3e7c2834eb6ad9486cca270"
+  }
+]

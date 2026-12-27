@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four words in English · Ngram Dynamics</title>
+  <meta name="description" content="Check changes of rank in English books between 1800 and 2022. Compare the pooled collection with books published in the United States and Great Britain.">
+  <link rel="stylesheet" href="../explorer.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="english.css">
+  <script src="pair-values.js" defer></script>
+  <script src="english-four.js" defer></script>
+  <script src="english.js" defer></script>
+</head>
+<body class="guide-page four">
+  <a class="skip" href="#chart" data-zh="跳到交互图">Skip to the chart</a>
+  <header class="home-banner">
+    <nav class="wrap home-nav" aria-label="Ngram Dynamics">
+      <a class="brand" href="index.html"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+        <path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/>
+        <path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/>
+      </svg>Ngram Dynamics</a>
+      <a id="back" href="lab.html?lang=en" data-zh="跨语言实验室">Language lab</a>
+      <a href="#regions" data-zh="出版地对照">Regional comparison</a>
+      <a id="locale" class="repo" lang="zh-CN" href="?ui=zh-CN">简体中文</a>
+    </nav>
+    <div class="wrap intro">
+      <p class="kicker">Google Books &nbsp; / &nbsp; English &nbsp; / &nbsp; 1800–2022</p>
+      <h1><b data-zh="四条曲线，">Four lines.</b> <span data-zh="几次换位？">How many reversals?</span></h1>
+      <p data-zh="先看综合英语，再切换出版地。把四个词一起排序，或单独比较一组写法，答案会不同。">Start with English books from all countries. Rank all four words together, then follow just one pair and compare the publication regions.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="chart" aria-label="Google Books">
+      <div id="workspace" hidden>
+        <div class="actions">
+          <label><span data-zh="图书语料">Book collection</span>
+            <select id="corpus">
+              <option value="en" data-zh="English · 综合英语">English · all countries</option>
+              <option value="en-US" data-zh="American English · 美国">American English</option>
+              <option value="en-GB" data-zh="British English · 英国">British English</option>
+            </select>
+          </label>
+          <label><span data-zh="比较对象">Compare</span>
+            <select id="roster">
+              <option value="all" data-zh="四个词的完整排序">All four words</option>
+              <option value="direction">‘toward’ / ‘towards’</option>
+              <option value="spelling">‘color’ / ‘colour’</option>
+            </select>
+          </label>
+          <label><span data-zh="时间窗口">Time window</span>
+            <select id="start"><option value="1800">1800–2022</option><option value="1900">1900–2022</option></select>
+          </label>
+          <div class="view">
+            <button data-show="frequency" type="button" data-zh="频率">Frequency</button>
+            <button data-show="rank" type="button" data-zh="排名">Rank</button>
+          </div>
+        </div>
+        <div class="chart-note">
+          <span id="measure"></span>
+          <a href="https://books.google.com/ngrams/info" target="_blank" rel="noopener" id="official" data-zh="在 Google Books 打开 ↗">Open in Google Books ↗</a>
+        </div>
+        <div id="plot-area"><svg id="lines" role="img" aria-labelledby="title desc"></svg></div>
+        <div class="scrubber">
+          <output id="at" for="slider"></output>
+          <input type="range" id="slider" min="1800" max="2022" value="2020" aria-label="Year">
+          <button id="play-years" data-zh="播放">Play</button>
+          <button id="change" data-zh="下次换位">Next reversal</button>
+        </div>
+        <div id="order-year" aria-live="polite"></div>
+        <div id="transition"></div>
+        <div id="statistics">
+          <div><strong id="steps"></strong><span data-zh="可比的相邻年份对">Comparable year pairs</span></div>
+          <div><strong id="swaps"></strong><span data-zh="排序改变的年份数">Years with a rank change</span></div>
+          <div><strong id="winners"></strong><span data-zh="首位更替次数">Changes of leader</span></div>
+        </div>
+      </div>
+      <p id="unavailable"><a href="data/english-four.csv">Annual fractions · CSV</a> ·
+        <a href="https://books.google.com/ngrams/graph?content=toward%2Ctowards%2Ccolor%2Ccolour&amp;year_start=1800&amp;year_end=2022&amp;corpus=en&amp;smoothing=0">English · Google Books ↗</a></p>
+    </section>
+    <section id="evidence">
+      <p class="kicker" data-zh="01 &nbsp; / &nbsp; 怎样计数">01 &nbsp; / &nbsp; Counting rank changes</p>
+      <h2 data-zh="两组写法，六种两两比较">Two word pairs, six possible comparisons</h2>
+      <p data-zh="四个词可以组成六对。例如，仅看综合英语语料，从 1999 到 2000 年，‘towards’ 超过 ‘color’，两词在第二和第三名之间换位，但 ‘toward’ 与 ‘towards’、‘color’ 与 ‘colour’ 的组内次序都没变。同一年发生多次交叉，排序改变仍只计一次，以后一年为准。">Four words form six possible pairs. In pooled English, from 1999 to 2000, ‘towards’ passed ‘color’ and they swapped second and third place. The order within each of the two focal pairs stayed the same. Count each transition once, using the later year, even when several pairs cross.</p>
+      <p class="collection" id="selected-source"></p>
+      <p id="rank-breakdown" aria-live="polite" hidden></p>
+      <div id="events"></div>
+      <a id="transition-csv" download data-zh="下载本次比较的逐年名次与换位 ↓ CSV">Download annual ranks and reversals for this selection ↓ CSV</a>
+      <p class="aside" data-zh="综合英语中，‘color’ 和 ‘colour’ 的五次换位都在 1900 年之前。将起始年改成 1900 年，就看不到这五次变化。">In pooled English all five reversals between ‘color’ and ‘colour’ precede 1900. Starting in 1900 removes those five events from view.</p>
+    </section>
+    <section id="regions">
+      <p class="kicker" data-zh="02 &nbsp; / &nbsp; 语料范围">02 &nbsp; / &nbsp; Corpus scope</p>
+      <h2 data-zh="为什么还要分出版地？">Why look at publication regions?</h2>
+      <p data-zh="只想知道综合英语何时换位，看 English 就够了。要判断美国和英国出版的书中是否出现同样的变化，才需分别检查。下面列出 ‘toward’ 除以 ‘towards’ 的年度频率比。大于 1 表示 ‘toward’ 领先。">English alone answers when the pooled series reverses. Use the regional collections to ask whether the same change appears in books published in each place. The table divides the annual frequency of ‘toward’ by that of ‘towards’. Values above one put ‘toward’ ahead.</p>
+      <table class="ratios"><thead><tr><th scope="col" data-zh="出版地">Publication region</th>
+        <th scope="col">2019</th><th scope="col">2020</th><th scope="col">2021</th></tr></thead>
+        <tbody id="region-rows">
+          <tr><th scope="row" data-zh="所有国家">All countries</th><td>1.113</td><td>0.812</td><td>1.281</td></tr>
+          <tr><th scope="row" data-zh="美国">United States</th><td>3.414</td><td>3.593</td><td>3.708</td></tr>
+          <tr><th scope="row" data-zh="英国">Great Britain</th><td>0.471</td><td>0.494</td><td>0.538</td></tr>
+        </tbody>
+      </table>
+      <p data-zh="2020 年，综合英语的比值跌破 1，两地的比值却都在上升。综合英语还包括在其他国家出版的书。分组比值无法直接平均，也不足以区分出版构成、收录变化和实际用法变化。出版地不能说明作者国籍。">In 2020 the pooled ratio fell below one while both regional ratios rose. English includes books published elsewhere. These ratios cannot be averaged to reconstruct the pooled series or isolate changes in coverage, publication mix or usage. Publication location does not establish author nationality.</p>
+      <p class="aside"><a href="https://books.google.com/ngrams/info" data-zh="Google 的语料定义 ↗">Google’s corpus definitions ↗</a> &nbsp; · &nbsp;
+        <a href="data/english-four.csv" download data-zh="全部 2,676 条频率记录 ↓ CSV">All 2,676 fractions ↓ CSV</a></p>
+      <details><summary data-zh="核对查询与归档">Inspect the query and capture</summary>
+        <p data-zh="每套语料都同时查询四个词，另加 ‘the’ 检查各年是否返回数据。2026 年 12 月 27 日，我们在 Google 的综合英语图表中只查这四个词。223 年共 892 个频率值与这里的记录逐项一致。">We queried all four words together in each collection, adding ‘the’ as a positive control. On 27 December 2026 we also checked the Google graph for pooled English using only the four words. All 892 annual values over 223 years matched the archive.</p>
+        <p data-zh="图中百分比按原始份额乘以 100，排名用未取整的年度值比较。折线只连接相邻的年度观测。">Percentages multiply each fraction by 100. Ranks compare the unrounded annual values. Lines connect adjacent annual observations.</p>
+        <div id="record"></div>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Ngram Dynamics · Google Books</span>
+    <a href="../language-lab.md" data-zh="方法说明">Methods</a>
+    <a href="https://github.com/Computational-social-science/ngram-dynamics">GitHub ↗</a>
+  </footer>
+</body>
+</html>

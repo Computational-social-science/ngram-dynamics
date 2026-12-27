@@ -2,6 +2,8 @@
 
 This development interface separates observed changes in archival data from uncertainty under a sampling model. All examples use a local installation of this checkout. The PyPI 0.2.1 quickstarts are separate.
 
+The [language lab](language-lab.md) aligns the recorded years of all eight pairs and three Viewer editions. The [four-word English example](i18n/english.html) separates changes of the complete order from changes within each preselected pair.
+
 ## Compare verified snapshots
 
 The first two commands contact Google Books. Use distinct output paths, one request at a time. The last command works offline.

@@ -1,5 +1,7 @@
 # Comparing annual observations across eight languages
 
+[Open the language lab](i18n/lab.html) · [Compare pooled and regional English](i18n/english.html) · [Check the shared calendars, count denominators and review status](language-lab.md)
+
 When does a change of leader have a usable denominator? Three questions matter. Which forms were eligible, which consecutive years can be compared, and what population does each observed value describe?
 
 Run the examples from this checkout after `python -m pip install .` in a fresh Python 3.11+ environment. These tools belong to the development version. The eight [reading guides](https://computational-social-science.github.io/ngram-dynamics/i18n/) retain the published 0.2.1 quickstarts.

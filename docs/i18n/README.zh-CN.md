@@ -4,7 +4,7 @@
 
 <a href="https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/lead-zh-CN-still.svg"><img src="media/lead-zh-CN.svg" alt="‘电脑’和‘计算机’在 2012 和 2013 年交换了名次。两端为年度观测。"></picture></a>
 
-**[在线交互图 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html)** · **[在本地打开交互图 ↗](README.zh-CN.html)** · [年度数据 (CSV)](data/pair-zh-CN.csv)
+**[在线交互图 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/README.zh-CN.html)** · **[在本地打开交互图 ↗](README.zh-CN.html)** · [年度数据 (CSV)](data/pair-zh-CN.csv) · [跨语言实验室 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/lab.html?lang=zh-CN)
 
 在 Google Books 以简体中文图书为主的语料中，*电脑* 在 1970–2022 年的观测期内第一次超过 *计算机* 是在 2013 年。四年后，*计算机* 重回首位。2020 年，*电脑* 再度领先。
 
@@ -102,11 +102,34 @@ stats = diagnose(report)["groups"][0]["leader_changes"]
 print(stats["changes"], stats["comparable_annual_transitions"])
 ```
 
-## 补充案例 · 名次相同，差距可以改变
+## 补充案例 · 英语中究竟换了几次名次？
 
-主 CSV 保留两项中文词频。[英文语料补充表](data/english-collections.csv)另列 *toward* 与 *towards* 的综合、美、英三组，以及 *color* 与 *colour* 的美、英和小说三组。把补充表保存为当前目录下的 `english-collections.csv`，运行 `trd english-collections.csv --endpoint 2022 --diagnostics` 即可离线复核。组名由语料代码和词对的第一项组成，如 `en-GB/toward`。JSON 中 `diagnostics.groups` 下的 `leader_changes` 列出首位更替次数和可比较的相邻年份对数。计算下表时，先在每组同一年内计算频率比，再求各十年的几何平均值。
+[对照三套语料和两个时段 ↗](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=zh-CN) · [四个词的逐年频率 (CSV)](data/english-four.csv) · [在 Google Books 查看原查询 ↗](https://books.google.com/ngrams/graph?content=toward%2Ctowards%2Ccolor%2Ccolour&year_start=1800&year_end=2022&corpus=en&smoothing=0)
 
-以英美图书中的 *toward* 与 *towards* 为例。每个比值都在同一语料内部计算，两次查询至少间隔 2.1 秒。代码也复核 *color* 与 *colour*。
+先看综合英语（English）。从 1800 到 2022 年，把 *toward*、*towards*、*color* 和 *colour* 按每年频率排序，相邻年份共可比较 222 次。其中 51 次至少有一个名次改变，16 次换了第一名。若只问两种写法谁更常见，就应分别比较各自的词对。
+
+2026 年 12 月 27 日，我们用这四个词直接查询 Google 图表。223 年的 892 个频率值与项目 CSV 逐项一致。下面按未取整的年度数值比较，每次换位记在后一年的名下。
+
+| 语料与时段 | *toward* 与 *towards* 换位 | *color* 与 *colour* 换位 | 四词排序改变 | 四词首位更替 |
+| --- | ---: | ---: | ---: | ---: |
+| English，1800–2022 | 7 | 5 | 51 | 16 |
+| American English，1800–2022 | 5 | 9 | 48 | 22 |
+| British English，1800–2022 | 0 | 0 | 11 | 10 |
+| English，1900–2022 | 7 | 0 | 29 | 16 |
+| American English，1900–2022 | 0 | 0 | 15 | 15 |
+| British English，1900–2022 | 0 | 0 | 9 | 8 |
+
+综合英语的 51 次排序改变中，12 次涉及词对内部换位，另有 39 次只发生在两组词之间。例如[从 1999 到 2000 年](https://computational-social-science.github.io/ngram-dynamics/i18n/english.html?ui=zh-CN&corpus=en&start=1800&roster=all&mode=rank&year=2000)，*towards* 超过 *color*，从第三名升到第二名。*toward* 仍排在 *towards* 前面，*color* 也仍排在 *colour* 前面。同一年多组交叉，完整排序改变只计一次。
+
+*color* 与 *colour* 的五次换位发生在 1879、1881、1883、1884 和 1885 年。从 1900 年开始看，五次都落在窗口之外。*toward* 与 *towards* 则在 1907、1908、1909、1910、1912、2020 和 2021 年换位。
+
+**为什么还要分出版地？** 如果问题是综合英语何时换位，直接看 English 就够了。要判断同一变化是否也见于美国和英国出版的图书，才需要分组。2019 到 2020 年，*toward* 与 *towards* 的频率比从 1.113 降至 0.812，而美国出版物中的比值从 3.414 升至 3.593，英国出版物中的比值也从 0.471 升至 0.494。综合英语还覆盖其他国家出版的图书，不能把两地的比值简单平均，也无法仅凭这些数据认定反转的成因。见 [Google 的语料定义](https://books.google.com/ngrams/info)。
+
+### 出版地分组后，领先幅度怎样变化？
+
+[早期示例的补充表](data/english-collections.csv)保留 1900–2022 年的六组序列，包括英语小说。保存为 `english-collections.csv`，运行 `trd english-collections.csv --endpoint 2022 --diagnostics` 即可离线复核。组名由语料代码和词对的第一项组成，如 `en-GB/toward`。输出中 `diagnostics.groups` 下的 `leader_changes` 给出首位更替次数和可比较的相邻年份对数。
+
+下面的程序只复核美、英两套语料。**分子领先年数**统计每一年的频率比是否大于 1。若一方始终领先，该列可以是 123 或 0，换位次数都是 0。末两列按语料分组，先求每一年的频率比，再取十年的几何平均。
 
 ```python
 import csv
@@ -142,7 +165,7 @@ for code in ("en-US", "en-GB"):
 | en-US | *color* / *colour* | 123 | 18.913 | 9.721 |
 | en-GB | *color* / *colour* | 0 | 0.036 | 0.680 |
 
-末两列是归档年度频率比的十年几何平均值。英国语料中 *towards* 连续 123 年领先，*toward* / *towards* 的后一个十年均值约为前一个的 4.92 倍。综合英语语料里的同一词对发生了 7 次首位更替。出版地域无法直接表明作者国籍或读者偏好。
+英国出版物中，*towards* 连续 123 年领先，但 *toward* 与 *towards* 的频率比在后一时段约为前一时段的 4.92 倍。出版地不能直接说明作者国籍或读者偏好。
 
 ![英美两套图书语料中两组英文词形的年度频率比](media/english-ratios.svg)
 

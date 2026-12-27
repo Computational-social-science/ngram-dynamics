@@ -1,0 +1,21 @@
+[
+  {
+    "corpus": "it",
+    "release": "20200217",
+    "order": 1,
+    "file": "1-00001-of-00002.gz",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/ita/1-00001-of-00002.gz",
+    "generation": "1584132413333193",
+    "md5": "33d3cd11bc97b358b8e27ca94424577b",
+    "size": 1841743543,
+    "sha256": "e51c87a6bb8a43dc2554c7f2bbe06fc97c7b5ded8c11d51afd1eb57f5a61ebe1",
+    "total_file": "totalcounts-1",
+    "total_url": "https://storage.googleapis.com/books/ngrams/books/20200217/ita/totalcounts-1",
+    "total_generation": "1594745557629157",
+    "total_md5": "fe29c441da68becacdd150290c3a6632",
+    "total_size": 12740,
+    "total_sha256": "5cb6904f59a2b24b4fb499702da09a33edd2d98056fa828e25ef91b172fdc449",
+    "index_url": "https://storage.googleapis.com/books/ngrams/books/20200217/ita/ita-1-ngrams_exports.html",
+    "index_sha256": "1e81fd4f82159a6390a8b07832874f777aeb250797e0bfac67fa9ea71da557ac"
+  }
+]

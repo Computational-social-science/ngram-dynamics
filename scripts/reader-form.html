@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-$style_hash'; script-src 'sha256-$script_hash'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>$role_label · Private language review</title>
+<style>$styles</style>
+</head>
+<body>
+<a class="skip" href="#review">Skip to cases</a>
+<header class="hero">
+  <div class="frame">
+    <div class="role">$role_label · Private packet <code>$packet_short</code></div>
+    <h1>Language review <span lang="zh-Hans">语言复核</span></h1>
+    <div class="instruction">
+      <p>Review your assigned cases independently. Check the contexts that support your judgment. Leave any case pending when evidence is insufficient or you choose to skip it. Download your CSV before closing this page.</p>
+      <p lang="zh-Hans">请独立复核分配给您的案例，勾选支持判断的语境。证据不足或选择跳过时，请保留“待定”。关闭页面前请下载 CSV。</p>
+    </div>
+  </div>
+</header>
+<main class="frame" id="review">
+  <noscript><p class="notice">CSV export requires JavaScript. You can review the contexts below and use your original blank CSV. <span lang="zh-Hans">下载 CSV 需要 JavaScript。您也可查看语境并填写原始空白 CSV。</span></p></noscript>
+  <p class="notice">Keep this page and the CSV private. Use your assigned pseudonym and omit names, contact details, and copied passages from your notes. The page does not save your work automatically. <span lang="zh-Hans">请将本页和 CSV 保留在私下。只使用分配的代号，勿在备注中填写姓名、联系方式或复制原文。页面不会自动保存。</span></p>
+  <nav aria-label="Review cases"><ul class="cases">$navigation</ul></nav>
+  <form id="opinions" data-columns="$columns" autocomplete="off" aria-label="$role_label">
+    $cases
+    <footer class="download">
+      <div><strong>Save your review</strong><br><span>Only your entered opinions and selections go in the CSV.</span></div>
+      <button type="submit" data-role="$role">Download CSV <span lang="zh-Hans">下载</span></button>
+      <p id="download-status" role="status" tabindex="-1"></p>
+    </footer>
+  </form>
+</main>
+<script>$script</script>
+</body>
+</html>

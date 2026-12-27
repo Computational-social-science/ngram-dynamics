@@ -1,0 +1,21 @@
+[
+  {
+    "corpus": "iw",
+    "release": "20200217",
+    "order": 1,
+    "file": "1-00000-of-00001.gz",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/heb/1-00000-of-00001.gz",
+    "generation": "1584138365709011",
+    "md5": "8a80c8a27e975b55e9a4d15f5c0499a7",
+    "size": 678825912,
+    "sha256": "bbd004fc03af5a8573bfbf957d2bc90e15a7d95327755dadce7c0b1b75cc48d1",
+    "total_file": "totalcounts-1",
+    "total_url": "https://storage.googleapis.com/books/ngrams/books/20200217/heb/totalcounts-1",
+    "total_generation": "1594745542869543",
+    "total_md5": "6fead2a6fd80e9a021c01d0e666315f8",
+    "total_size": 10971,
+    "total_sha256": "b72fb60d13f58e05b95ae52d8d122cfe42267075d1e1be208bbdb78177d1696b",
+    "index_url": "https://storage.googleapis.com/books/ngrams/books/20200217/heb/heb-1-ngrams_exports.html",
+    "index_sha256": "14c7d9942cceccf2c9284de536964a265fc38b9175d628bae121b10aa45091ec"
+  }
+]

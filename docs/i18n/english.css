@@ -1,0 +1,104 @@
+.four { font-variant-numeric: tabular-nums }
+.four [hidden] { display: none !important }
+.four .home-nav { gap: 10px 21px }
+.four .home-banner { padding-bottom: 92px }
+.four .intro { padding: clamp(32px,4vw,58px) 0 33px }
+.four .intro .kicker { color: #b7cbee }
+.four h1 { font-size: clamp(36px,4.75vw,62px); line-height: 1.12; letter-spacing: -.046em; margin: 12px 0 14px; font-weight: 720 }
+.four h1 b { font-weight: inherit }
+.four h1 span { color: var(--teal) }
+@supports (background-clip:text) {
+  .four h1 span { background: linear-gradient(105deg,var(--blue),var(--teal)); color: transparent; background-clip: text }
+}
+.four .intro p:not(.kicker) { color: var(--night-muted); max-width: 71ch; font-size: 18px }
+.four #chart { margin-top: -92px; border: 1px solid var(--line); background: #fff; border-radius: 16px; box-shadow: 0 12px 36px #1734530c; scroll-margin-top: 15px }
+.four .actions { display: grid; grid-template-columns: 1.25fr 1.15fr .95fr auto; gap: 12px 20px; align-items: end; border-bottom: 1px solid #d9e4ee }
+.four :is(.actions,.chart-note,.scrubber,#order-year,#statistics,#unavailable) { padding: 17px clamp(14px,2.7vw,32px) }
+.four label { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 600; min-width: 0 }
+.four :is(select,button) { font: 600 14px/1.4 var(--sans); color: var(--ink); background-color: white; border: 1px solid #bbcbdc; border-radius: 7px; padding: 8px 11px; min-width: 0; min-height: 39px; cursor: pointer }
+.four :is(select,button):hover:enabled { background-color: #eaf4fb; border-color: #80aac9 }
+.four button:disabled { opacity: .56; cursor: default }
+.four :is(select,button,input,a):focus-visible { outline: 3px solid #008e8a; outline-offset: 3px }
+.four .view { display: flex; gap: 2px; border: 1px solid #b9ccde; border-radius: 8px; padding: 2px }
+.four .view button { min-height: 33px; border: 0; padding: 5px 11px }
+.four .view button[aria-pressed=true] { color: white; background: #154e72 }
+.four .chart-note { display: flex; align-items: baseline; justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; font-size: 14px; padding-bottom: 2px; color: var(--muted) }
+.four .chart-note a { font-weight: 600; font-size: 13px }
+.four #plot-area { margin: 5px clamp(9px,1.9vw,27px) 0; touch-action: pan-y; cursor: crosshair }
+.four #lines { width: 100%; display: block; overflow: visible }
+.four #lines text { font-size: 12px; fill: #52677a }
+.four #lines .end-label { font-size: 14px; font-weight: 600; fill: currentColor }
+.four .ink { animation: four-trace 1.55s cubic-bezier(.24,.48,.3,1) both; transform-origin: left }
+@keyframes four-trace { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.four .scrubber { display: flex; align-items: center; gap: 15px; border-top: 1px solid #dbe6ef; margin-top: 12px; padding-bottom: 9px }
+.four .scrubber :is(output,button) { flex-shrink: 0 }
+.four .scrubber output { font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em }
+.four .scrubber input { width: 100%; min-width: 48px; margin: 0; padding: 0; accent-color: #146784 }
+.four #play-years { background: #174564; border-color: #164566; color: white; min-width: 75px }
+.four #play-years:hover { background: #20577d }
+.four #order-year { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; padding-top: 3px }
+.four .annual { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; line-height: 1.5; font-size: 15px }
+.four .annual small { color: var(--muted); font-size: 14px }
+.four #transition { padding: 0 clamp(14px,2.7vw,32px) 15px; font-size: 14px; color: #455f79 }
+.four #transition-csv { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600 }
+.four .annual b { font-size: 14px; color: #547089 }
+.four #statistics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; border-radius: 0 0 15px 15px; background: #eaf2f8; color: var(--muted); font-size: 14px; line-height: 1.3 }
+.four #statistics strong { display: block; color: #144b64; font-size: 26px; letter-spacing: -.03em; margin-bottom: 2px }
+.four main section:not(#chart) { max-width: 880px; margin: auto; padding-block: clamp(37px,4.9vw,68px) 0; scroll-margin-top: 12px }
+.four main h2 { text-wrap: balance; margin-block: 9px 17px }
+.four main section > p:not(.kicker),.four details p { color: #3d546a; line-height: 1.66; max-width: 81ch }
+.four p.collection { font-weight: 600; margin: 20px 0 5px }
+.four .event-line { display: grid; grid-template-columns: minmax(135px,1.05fr) minmax(0,3fr); gap: 9px 25px; align-items: baseline; border-top: 1px solid var(--line); padding-block: 13px }
+.four .event-line strong { font-size: 15px }
+.four .event-line > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted) }
+.four .event-line button { padding: 4px 9px; min-height: 33px; color: #104e68; background: #f3f8fc; font-size: 14px }
+.four .event-line button[aria-pressed=true] { color: #fff; background: #15587e }
+.four p.aside { margin-top: 15px; font-size: 15px }
+.four .ratios { margin-block: 20px; border-top: 1px solid var(--line) }
+.four .ratios :is(th,td) { padding: 12px 13px; font-size: 16px; text-align: end }
+.four .ratios th:first-child { text-align: start }
+.four .ratios tbody tr:first-child { background: #e3f0f6; color: #174963 }
+.four .ratios tbody tr:first-child > * { font-weight: 600 }
+.four .ratios tbody tr:first-child td:nth-child(3) { text-decoration: underline 2px; text-underline-offset: 4px }
+.four details { margin-top: 25px }
+.four summary { cursor: pointer; color: var(--brand); font-weight: 600 }
+.four #record { font-size: 14px; overflow-wrap: anywhere; margin-top: 10px }
+.four #record code { font-size: 12px; white-space: normal }
+@media(max-width: 950px) {
+  .four .actions { grid-template-columns: 1fr 1fr }
+  .four .view { justify-content: space-evenly }
+  .four .view button { flex: 1 }
+  .four .annual { font-size: 14px }
+  .four #order-year { grid-template-columns: repeat(2,1fr) }
+}
+@media(max-width: 660px) {
+  .four .intro p:not(.kicker) { font-size: 16px }
+  .four .home-nav { gap: 8px 15px; font-size: 13px }
+  .four .home-nav .repo { padding: 4px 6px }
+  .four .actions { gap: 10px }
+  .four .actions :is(button,select),.four .scrubber button { font-size: 13px; padding-inline: 6px }
+  .four .chart-note { font-size: 13px }
+  .four #lines .end-label { font-size: 12px }
+  .four .scrubber { display: grid; grid-template-columns: auto 1fr auto; gap: 9px }
+  .four .scrubber input { grid-column: 1/-1; grid-row: 1; height: 28px }
+  .four .scrubber output { font-size: 23px }
+  .four #play-years { justify-self: end; min-width: 57px }
+  .four #statistics { gap: 12px; font-size: 13px }
+  .four #statistics strong { font-size: 23px }
+  .four .annual { gap: 0 4px }
+  .four .annual small { flex-basis: 100%; padding-left: 18px }
+  .four .event-line { grid-template-columns: 1fr }
+  .four .ratios :is(th,td) { font-size: 14px; padding: 10px 5px; white-space: normal }
+}
+@media(max-width: 480px) {
+  .four .actions { grid-template-columns: minmax(0,1fr) }
+  .four .actions label { display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.7fr); align-items: center }
+  .four .actions select { width: 100% }
+  .four .chart-note { padding-top: 10px }
+  .four #lines text { font-size: 11px }
+  .four .intro { padding-block: 24px 27px }
+  .four .intro h1 { font-size: 32px }
+  .four .intro h1 span { display: block }
+}
+@media(prefers-reduced-motion: reduce) { .four .ink { animation: none } }
+@media print { .four .ink { animation: none } .four .scrubber button,.four .home-nav { display: none } .four #chart { break-inside: avoid } }

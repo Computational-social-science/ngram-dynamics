@@ -19,6 +19,7 @@ const dir = "docs/i18n/";
 const text = name => fs.readFileSync(path.join(root, name), "utf8");
 const homepage = text(dir + "index.html");
 const repo = "https://github.com/Computational-social-science/ngram-dynamics";
+const guideSite = "https://computational-social-science.github.io/ngram-dynamics/i18n/";
 const motion = text(dir + "guide-motion.css");
 const brand = homepage.match(/<a class="brand" [\s\S]*?<\/a>/)?.[0];
 if (!brand || !homepage.includes('class="home-banner"')) throw new Error("Check the current home page template");
@@ -27,6 +28,11 @@ const keys = ["nav", "languages", "skip", "chart", "cite", "explore", "reproduce
   "copy", "copied", "source"];
 const names = { en: "English", ...Object.fromEntries(Object.entries(stories).map(([id, story]) => [id, story.name])) };
 const inputs = JSON.parse(text(dir + "data/sources.json"));
+const labNames = {
+  "zh-CN": "跨语言实验室", fr: "Laboratoire des langues", de: "Sprachlabor",
+  es: "Laboratorio de lenguas", it: "Laboratorio linguistico",
+  ru: "Языковая лаборатория", he: "מעבדת שפות"
+};
 
 function navigation(lang, label, prefix = "") {
   const items = Object.entries(names).map(([id,name]) => {
@@ -100,6 +106,9 @@ function guideText(model, markedModule, md) {
     if (token.type !== "link" && token.type !== "image") return;
     if (token.type === "image" && !/^media\/[\w-]+\.svg$/.test(token.href)) throw new Error(`Unexpected image ${token.href}`);
     if (token.href === "../../README.md") token.href = "index.html";
+    if (token.href.startsWith(guideSite + "english.html?")) {
+      token.href = token.href.slice(guideSite.length);
+    }
     if (token.href === "../../LICENSE") token.href = repo + "/blob/main/LICENSE";
     if (/^\.\.\/(?:usage-frequency|temporal-rank)\.md$/.test(token.href)) token.href = repo + "/blob/main/docs/" + token.href.slice(3);
   }});
@@ -146,6 +155,7 @@ function localized(model, markedModule) {
   <link rel="stylesheet" href="guide-motion.css">
   <link rel="stylesheet" href="guide-explorer.css">
   <script defer src="guide-lead.js"></script>
+  <script defer src="pair-values.js"></script>
   <script defer src="guide-explorer.js"></script>
 </head>
 <body class="guide-page">
@@ -153,7 +163,7 @@ function localized(model, markedModule) {
 <header class="home-banner">
   <nav class="wrap home-nav" aria-label="${s.nav}">
     ${brand}
-    <a href="#explore">${s.chart}</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">${s.cite}</a>
+    <a href="#explore">${s.chart}</a><a href="lab.html?lang=${lang}">${labNames[lang]}</a><a href="#reproduce">Python &amp; CLI</a><a href="#cite">${s.cite}</a>
     <a class="repo" href="${repo}">GitHub ↗</a>
   </nav>
   ${navigation(lang,s.languages)}
@@ -197,7 +207,14 @@ function packageFiles(outputs) {
     files.set(name, fs.readFileSync(path.join(root,name)));
   }
   for (const file of ["guide.css","guide-motion.css","guide-lead.js","guide-explorer.css","guide-explorer.js",
-    "data/sources.json","data/english-collections.csv","media/english-ratios.svg"]) include(dir + file);
+    "pair-values.js","lab.html","lab.css","lab-model.js","lab-labels.js","lab.js","lab-data.js","lab-counts.js","review-data.js",
+    "english.html","english.css","english.js","english-four.js","data/english-four.csv",
+    "supplement-data.js","data/sources.json","data/english-collections.csv","media/english-ratios.svg"]) include(dir + file);
+  for (const group of inputs.cases) include(dir + "counts/" + group.corpus + ".json");
+  for (const name of ["language-lab.md","language-review.md","language-review.csv","language-supplements.json",
+    "edition-checks.json","proofs/language-lab/SharedEdges.lean","proofs/language-lab/lean-toolchain"]) {
+    include("docs/" + name);
+  }
   for (const id of Object.keys(names)) {
     include(dir + `README.${id}.md`);
     include(dir + `data/pair-${id}.csv`);

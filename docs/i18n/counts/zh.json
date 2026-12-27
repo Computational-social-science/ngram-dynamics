@@ -1,0 +1,21 @@
+[
+  {
+    "corpus": "zh",
+    "release": "20200217",
+    "order": 1,
+    "file": "1-00000-of-00001.gz",
+    "url": "https://storage.googleapis.com/books/ngrams/books/20200217/chi_sim/1-00000-of-00001.gz",
+    "generation": "1584136793457515",
+    "md5": "8374329dff334bdeee820558eb562cc6",
+    "size": 60833224,
+    "sha256": "6ab29862a8c904c261bb9d5a02a342285c4dbabf79cee5c4f8818076fd44fb86",
+    "total_file": "totalcounts-1",
+    "total_url": "https://storage.googleapis.com/books/ngrams/books/20200217/chi_sim/totalcounts-1",
+    "total_generation": "1594745445444954",
+    "total_md5": "7d4ee80d7fd8d29cd9c49dcb39772241",
+    "total_size": 7479,
+    "total_sha256": "f4a136b63419c0f34dfbfcf76f501ac80a745ad535f5cc9bda2666189a35e9f3",
+    "index_url": "https://storage.googleapis.com/books/ngrams/books/20200217/chi_sim/chi_sim-1-ngrams_exports.html",
+    "index_sha256": "cd676d9817f7cc9ceb515f4610e01574c1e7d06e32127e0ea23a91772a701f17"
+  }
+]
