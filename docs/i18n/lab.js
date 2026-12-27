@@ -79,6 +79,7 @@
     $('languages').setAttribute('aria-label', t.corpus);
     $('year').setAttribute('aria-label', t.year);
     $('ui').value = locale;
+    seasonLink();
     $('four-words').href = 'english.html?ui=' + (locale === 'zh-CN' ? 'zh-CN' : 'en');
   }
 
@@ -106,6 +107,12 @@
     return [focus];
   }
 
+  const seasonNames = {en:'Four seasons','zh-CN':'四季排名',fr:'Quatre saisons',de:'Vier Jahreszeiten',es:'Cuatro estaciones',it:'Quattro stagioni',ru:'Времена года',he:'ארבע עונות'};
+  function seasonLink() {
+    $('seasons').textContent = seasonNames[locale];
+    $('seasons').href = 'seasons.html?' + new URLSearchParams({lang, ui:locale === 'zh-CN' ? locale : 'en',
+      edition:edition === 'v3' ? 'current' : edition});
+  }
   function changeSeries(requested, keepYear) {
     stop();
     if (edition === 'v3' && ['three', 'all'].includes(scope)) scope = scope === 'three' ? 'pair' : 'eight';
@@ -113,6 +120,7 @@
       opt.disabled = edition === 'v3' && ['three', 'all'].includes(opt.value);
     }
     $('scope').value = scope;
+    seasonLink();
     $('edition').value = edition;
     $('guide').href = lang === 'en' ? 'index.html' : 'README.' + lang + '.html';
     for (const a of links) {

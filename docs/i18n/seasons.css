@@ -1,0 +1,33 @@
+.seasons #plot { display:block; width:100%; touch-action:pan-y }
+.seasons .actions { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.seasons .block { padding:36px 0; border-bottom:1px solid var(--line) }
+.seasons h2 { margin:8px 0 15px; font-size:clamp(24px,3vw,34px); line-height:1.18 }
+.seasons .block p:not(.kicker) { max-width:84ch; line-height:1.65 }
+.seasons .columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px }
+.seasons table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; table-layout:fixed }
+.seasons td,.seasons th { text-align:center; padding:10px 3px; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+.seasons th:first-child { text-align:start }
+.seasons caption,.seasons summary { text-align:start; font-weight:700; padding:16px 0 9px }
+.seasons summary { cursor:pointer }
+.seasons #order-year { min-height:74px }
+.seasons .term { padding:8px; overflow-wrap:anywhere; font-weight:700 }
+.seasons #plot text { font:13px Arial,sans-serif; fill:#485e72 }
+.seasons .matrix-value { background:#e5f2f7 }
+.seasons #runs { max-height:360px; overflow:auto }
+@media(max-width:860px){.seasons .columns { grid-template-columns:1fr }.seasons .actions { grid-template-columns:repeat(2,minmax(0,1fr)) }}
+@media(max-width:460px){.seasons table{font-size:12px}.seasons .actions{gap:12px 8px}.seasons #order-year{grid-template-columns:1fr 1fr}}
+
+.seasons #plot { height:auto; max-height:none; max-width:none }
+.seasons .actions label { display:flex; flex-direction:column; align-items:stretch; gap:5px }
+.seasons .actions select { width:100% }
+.seasons .block table :is(td,th) { white-space:normal; overflow-wrap:anywhere; padding-inline:3px; line-height:1.4 }
+.seasons #matrix th:first-child { width:31% }
+.seasons #matrix th:last-child { width:17% }
+.seasons .term { display:flex; flex-wrap:wrap; gap:5px; align-items:center }
+.seasons .term svg { width:24px; height:10px; flex-shrink:0 }
+.seasons .term bdi { unicode-bidi:isolate }
+@media(max-width:480px) {
+  .seasons #order-year .term { padding:4px 0; font-size:14px }
+  .seasons .actions select { padding-inline:4px }
+  .seasons .block table { margin-inline:0; min-width:0; width:100% }
+}

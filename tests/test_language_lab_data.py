@@ -87,7 +87,7 @@ def run_offline_check(command):
     return result.stdout
 
 
-@pytest.mark.parametrize("script", ["build_language_lab.py", "build_lab_counts.py", "build_english_example.py"])
+@pytest.mark.parametrize("script", ["build_language_lab.py", "build_lab_counts.py", "build_english_example.py", "build_seasons.py"])
 def test_published_lab_checks_without_raw_archives(script):
     run_offline_check([sys.executable, str(BUILDER.parent / script), "--check"])
 
@@ -101,4 +101,4 @@ def test_lab_javascript_numerical_suites():
     assert match is not None, f"Unrecognized Node.js version: {version!r}"
     if int(match[1]) < 18:
         pytest.skip(f"The lab's node --test runner requires Node.js 18 or later. Found {version}")
-    run_offline_check([node, "--test", "tests/english_example.test.cjs", "tests/language_lab.test.cjs"])
+    run_offline_check([node, "--test", "tests/english_example.test.cjs", "tests/language_lab.test.cjs", "tests/season_ranks.test.cjs"])

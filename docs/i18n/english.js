@@ -104,6 +104,7 @@
       document.documentElement.lang = 'zh-CN';
       document.title = '四个英文词的排名变化 · Ngram Dynamics';
       for (const node of document.querySelectorAll('[data-zh]')) node.textContent = node.dataset.zh;
+      $('seasons').href = 'seasons.html?ui=zh-CN&lang=zh-CN';
       $('locale').lang = 'en';
       $('locale').textContent = 'English';
       $('back').href = 'lab.html?lang=en&ui=zh-CN';

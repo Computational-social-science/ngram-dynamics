@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four seasons · Ngram Dynamics</title>
+<link rel="stylesheet" href="../explorer.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="english.css">
+<link rel="stylesheet" href="seasons.css">
+<script defer src="pair-values.js"></script>
+<script defer src="season-model.js"></script>
+<script defer src="seasons-data.js"></script>
+<script defer src="seasons.js"></script>
+</head>
+<body class="guide-page four seasons">
+<a class="skip" href="#chart" data-zh="跳到图表">Skip to chart</a>
+<header class="home-banner">
+<nav class="wrap home-nav" aria-label="Ngram Dynamics">
+<a class="brand" href="index.html"><svg width="34" height="24" viewBox="0 0 48 30" fill="none" aria-hidden="true"><path d="M1 24 16 6 32 24 47 6" stroke="#58ebcd" stroke-width="4"/><path d="M1 6 16 24 32 6 47 24" stroke="#75afff" stroke-width="4"/></svg>Ngram Dynamics</a>
+<a id="lab" href="lab.html" data-zh="跨语言实验室">Language lab</a>
+<a href="#stability" data-zh="稳定性">Stability</a>
+<a id="english" href="english.html" data-zh="出版地对照">Publication regions</a>
+<a class="repo" id="locale" href="?ui=zh-CN">简体中文</a>
+</nav>
+<div class="wrap intro">
+<p class="kicker">Google Books &nbsp; / &nbsp; 1970–2022</p>
+<h1><b data-zh="春夏秋冬，">Four seasons.</b> <span data-zh="谁排在前面？">Which ranks first?</span></h1>
+<p data-zh="同一语料内，按四个词形在图书中的年度频率排序。词义、词形和分词仍待复核，这些年度记录无法揭示一年中的季节变化。">Rank four literal forms by annual book frequency in one collection. Senses, inflections and word boundaries await review. Annual data cannot show cycles within a year.</p>
+</div></header>
+<main class="wrap">
+<section id="chart" aria-label="Google Books">
+<p id="unavailable"><a href="data/seasons.csv">CSV</a> · <a href="../seasons.md">Methods</a></p>
+<div id="workspace" hidden>
+<div class="actions">
+<label><span data-zh="语料">Collection</span><select id="lang"></select></label>
+<label><span data-zh="版本">Edition</span><select id="edition"><option value="current" data-zh="当前归档">Current archive</option><option>2019</option><option>2012</option></select></label>
+<label><span data-zh="居中窗口">Centered window</span><select id="radius"><option value="0" data-zh="逐年">Annual</option><option value="1" data-zh="3 年">3 years</option><option value="3" data-zh="7 年">7 years</option></select></label>
+<label><span data-zh="分析时段">Analysis window</span><select id="period"><option value="full" data-zh="全部年份">Full series</option><option value="shared">1970–2008</option><option value="recent" data-zh="最后 20 年">Last 20 years</option></select></label>
+</div>
+<div class="chart-note"><strong id="domain"></strong><a id="source" data-zh="原始查询 ↗">Viewer query ↗</a></div>
+<svg id="plot" role="img" aria-label="Annual ranks"></svg>
+<div class="scrubber"><output id="at" for="year"></output><input id="year" type="range" aria-label="Year"><button id="play" data-zh="播放">Play</button><button id="next" data-zh="下次换位">Next change</button></div>
+<div id="order-year" aria-live="polite"></div>
+<div id="statistics"></div>
+</div></section>
+<section class="block" id="stability">
+<p class="kicker" data-zh="01　/　可比年份">01　/　Comparable years</p>
+<h2 data-zh="改变窗口或版本，结论还一样吗？">Do changes persist across windows and editions?</h2>
+<p data-zh="第一张表固定版本，第二张表固定平滑窗口。每张表只比较三行都能确定名次的相邻年份。分歧指与首行相比，只有一方发生首位更替的年份数。">Hold the edition fixed in the first table and smoothing fixed in the second. Each table uses only consecutive years resolved in all three rows. Disagreements count transitions where only one series changes leader relative to the first row.</p>
+<div class="columns"><div id="smooth"></div><div id="editions"></div></div>
+<p id="exclusions"></p>
+</section>
+<section class="block">
+<p class="kicker" data-zh="02　/　排名动力学">02　/　Rank dynamics</p>
+<h2 data-zh="哪些词交换了名次？">Which words traded places?</h2>
+<div class="columns"><div id="matrix"></div><div id="diversity"></div></div>
+<p data-zh="矩阵记录两个词先后顺序颠倒的次数，同一次只看上三角。每对相邻年份的逆序对数是 Kendall 距离，取值 0–6。波动按每个词每次可比过渡的平均绝对名次变化计算。">The matrix counts pairwise reversals. Read the upper triangle once. Inversions per transition give the Kendall distance from 0 to 6. Movement is the mean absolute change in position per eligible transition for each word.</p>
+<details><summary data-zh="逐段查看领先时长">Inspect every observed lead</summary><div id="runs"></div></details>
+<p data-zh="每个窗口内的年度频率必须齐全且为正。用未取整的和排序，并列或窗口不完整时留空。断点会截断领先时长。不同语料中的名次不能说明各语种的偏好。">Every input fraction must be present and positive. Rank the exact window sums. Ties and incomplete windows leave gaps, which end observed runs. Rankings cannot establish preferences across languages.</p>
+<a id="save" download data-zh="下载当前排名 CSV">Download selected ranks ↓ CSV</a> · <a href="data/seasons.csv" download data-zh="年度频率 CSV">Annual fractions ↓ CSV</a> · <a href="../seasons.md" data-zh="方法与限制">Methods</a> · <a href="../season-review.csv" data-zh="复核表">Review ledger</a>
+</section></main></body></html>

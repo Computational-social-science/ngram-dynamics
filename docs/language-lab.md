@@ -1,6 +1,6 @@
 # What changes when a word takes the lead?
 
-[Open the eight-language lab](i18n/lab.html) · [Compare the four English words](i18n/english.html) · [Read the review protocol](language-review.md)
+[Rank four seasons across eight collections](i18n/seasons.html) · [Open the eight-language lab](i18n/lab.html) · [Compare the four English words](i18n/english.html) · [Read the review protocol](language-review.md)
 
 A word can rise without overtaking another word. A four-word ranking can also change while both pairs retain their internal order. Choose the corpus, the forms and the years before interpreting a reversal. All results below describe observed book frequencies. The counts of years are descriptive. They do not measure independent replications, statistical significance, author nationality or reader preference.
 
@@ -34,6 +34,20 @@ In pooled English, 12 of the 51 changes in the full ranking include a reversal w
 In pooled English, *color* and *colour* exchange ranks in 1879, 1881, 1883, 1884 and 1885. Starting in 1900 removes all five changes. The other pair switches in 1907, 1908, 1909, 1910, 1912, 2020 and 2021. In the regional 1900–2022 comparison, 123 years ahead and zero years ahead each mean zero reversals within the pair.
 
 For a question about pooled English, use the pooled collection. The regional comparison asks whether the same pattern appears within each place of publication. In 2019–2020 the frequency ratio *toward* / *towards* falls from 1.113 to 0.812 in pooled English. It rises from 3.414 to 3.593 in US books and from 0.471 to 0.494 in books published in Great Britain. [Google defines English](https://books.google.com/ngrams/info) across publication countries. These two regional series cannot supply all publication weights. A change in composition is one possible explanation. The series alone cannot identify its contribution.
+
+## Can two regions reproduce the pooled series?
+
+In the [annual table](i18n/data/english-four.csv) each of the four pooled values lies between its two regional values in 2019, 2020 and 2021. This prompted an exploratory follow-up. Can the same US and British weights reproduce both *toward* and *towards* within a year?
+
+Let P, U and B denote pooled, US and British frequencies per million, and let a and b denote *toward* and *towards*. A common linear mixture requires (Pₐ − Bₐ)(Uᵦ − Bᵦ) = (Pᵦ − Bᵦ)(Uₐ − Bₐ). This follows by eliminating the common weight. [Algebraic check](proofs/language-lab/SeasonRanks.lean)
+
+| Year | Left product | Right product |
+| --- | ---: | ---: |
+| 2019 | −7,018.57 | −4,749.76 |
+| 2020 | −5,404.00 | −1,745.50 |
+| 2021 | −6,211.40 | −5,358.06 |
+
+The products, in squared per-million units, differ in all three years. The intervals remain separate when each recorded frequency is perturbed by up to 0.001 per million in either direction. This is a numerical sensitivity check with an illustrative tolerance. It supplies no sampling error estimate. The failure precedes and follows 2020, so it cannot by itself explain the reversal. [Google’s pooled collection](https://books.google.com/ngrams/info) includes other publication regions. Their weights and the contributions of book selection and usage remain unknown.
 
 ## Compare only supported transitions
 

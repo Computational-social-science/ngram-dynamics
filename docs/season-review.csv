@@ -1,0 +1,9 @@
+language,corpus,spring,summer,autumn,winter,review_question,reader_a,reader_b,adjudication,evidence_reference
+en,en,spring,summer,autumn,winter,"Distinguish spring as a season from a source of water, a coil or a verb. Check autumn against regional use of fall.",pending,pending,pending,
+zh-CN,zh,春天,夏天,秋天,冬天,Check seasonal senses word segmentation and regional alternatives.,pending,pending,pending,
+fr,fr,printemps,été,automne,hiver,Distinguish summer from the past participle of être in été. Check all four forms in context.,pending,pending,pending,
+de,de,Frühling,Sommer,Herbst,Winter,Check exact capitalized forms against inflection compounds and metaphorical uses.,pending,pending,pending,
+es,es,primavera,verano,otoño,invierno,Check seasonal senses against figurative and proper-name uses across regional varieties.,pending,pending,pending,
+it,it,primavera,estate,autunno,inverno,Check estate as a season against homographic specialized and metaphorical uses.,pending,pending,pending,
+ru,ru,весна,лето,осень,зима,Check inflected case forms and seasonal senses against titles and metaphorical uses.,pending,pending,pending,
+he,iw,אביב,קיץ,סתיו,חורף,Check unvocalized forms and word boundaries; אביב can be a place name or part of one.,pending,pending,pending,
